@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="color150dmx.png">
+ <information>
+  <name>TC-3</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Farbwechsler mit einem Kanal</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <colors>
+  <item name="Schwarz" value="0" valueend="0" r="0" g="0" b="0"/>
+  <item name="Weiß" value="6" valueend="6" r="255" g="255" b="255"/>
+  <item name="Türkis" value="16" valueend="16" r="0" g="128" b="128"/>
+  <item name="Grün" value="32" valueend="32" r="0" g="255" b="0"/>
+  <item name="Gelb" value="48" valueend="48" r="255" g="255" b="0"/>
+  <item name="Rot" value="64" valueend="64" r="255" g="0" b="0"/>
+  <item name="Pink" value="80" valueend="80" r="255" g="0" b="255"/>
+  <item name="Orange" value="96" valueend="96" r="255" g="128" b="0"/>
+  <item name="Blau" value="112" valueend="112" r="0" g="0" b="255"/>
+  <item name="Weiß" value="128" valueend="128" r="254" g="254" b="254"/>
+ </colors>
+</device>

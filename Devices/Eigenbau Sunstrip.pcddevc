@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PowerStick.png">
+ <information>
+  <name>Powerstick</name>
+  <vendor>Eigenbau</vendor>
+  <author>Peter</author>
+  <description>Toms Lichtbar</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer1" name="DIMMER1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer2" name="DIMMER2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="dimmer3" name="DIMMER3" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer4" name="DIMMER4" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="dimmer5" name="DIMMER5" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer6" name="DIMMER6" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer7" name="DIMMER7" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer8" name="DIMMER8" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="dimmer9" name="DIMMER9" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="dimmer0" name="DIMMER0" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

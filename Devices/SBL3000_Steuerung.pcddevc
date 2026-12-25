@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="kls200.png">
+ <information>
+  <name>SBL3000 (Steuerung)</name>
+  <vendor>SBL</vendor>
+  <author>Christian Nöding</author>
+  <description>Vierfach-RGB-LED-Spots</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Modus" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="dimmer" name="Dimmer/Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="10" MaxValue="255"/>
+</device>

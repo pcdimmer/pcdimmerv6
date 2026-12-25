@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="TriPhase.PNG">
+ <information>
+  <name>Tri-Phase (4 channel)</name>
+  <vendor>American DJ</vendor>
+  <author>Geert Dierckx</author>
+  <description>Tri Phase-4channels</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Color" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special1" name="Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

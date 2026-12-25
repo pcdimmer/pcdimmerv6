@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="prohead250.png">
+ <information>
+  <name>iMove5S Split Mode</name>
+  <vendor>JB systems</vendor>
+  <author>Geert Dierckx</author>
+  <description>Simple Moving head non-dimmeable</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="shutter" name="Shutter/shake" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="GoboSelection" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="color1" name="Color" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <colors>
+  <item name="White" value="0" valueend="7" r="255" g="255" b="255"/>
+  <item name="Green" value="8" valueend="15" r="0" g="255" b="0"/>
+  <item name="Magenta" value="23" valueend="30" r="128" g="0" b="128"/>
+  <item name="Light Blue" value="31" valueend="37" r="0" g="255" b="255"/>
+  <item name="Amber" value="38" valueend="45" r="255" g="128" b="64"/>
+  <item name="Red" value="46" valueend="52" r="255" g="0" b="0"/>
+  <item name="Blue" value="61" valueend="67" r="0" g="0" b="255"/>
+  <item name="UV Purple" value="68" valueend="75" r="0" g="0" b="128"/>
+  <item name="Light Green" value="76" valueend="82" r="0" g="255" b="128"/>
+  <item name="Orange" value="91" valueend="97" r="255" g="128" b="0"/>
+  <item name="Yellow" value="106" valueend="112" r="255" g="255" b="0"/>
+  <item name="Pink" value="121" valueend="127" r="255" g="0" b="128"/>
+  <item name="Rainbow" value="128" valueend="255" r="0" g="0" b="0"/>
+ </colors>
+</device>

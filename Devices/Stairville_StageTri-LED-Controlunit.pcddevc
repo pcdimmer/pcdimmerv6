@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="deckenlampe2.png">
+ <information>
+  <name>Stage Tri-LED Bar (Control)</name>
+  <vendor>Stairville</vendor>
+  <author>Max Pabel</author>
+  <description>Stairville Stage Tri-LED Bar 14-Kanal Modus (Hauptsteuerung)</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="dimmer" name="Master" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="10" MaxValue="255"/>
+</device>

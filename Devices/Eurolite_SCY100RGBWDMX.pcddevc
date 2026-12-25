@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="quadgem.png">
+ <information>
+  <name>LED SCY-100 RGBW DMX</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>LED-Fächer mit 7 Linsen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="moves" name="Bewegungen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="gobo1" name="Gobo1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo2" name="Gobo 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="shutter" name="Strobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="special1" name="Spezial" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

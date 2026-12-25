@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>SC-250</name>
+  <vendor>Futurelight</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit Gobo- und Farbrad sowie Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="gobo1rot" name="Gobo-Rotation" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <strobe ChannelName="dimmer" OffValue="63" MinValue="96" MaxValue="127"/>
+ <dimmer OffValue="32" MaxValue="63"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="191" LeftMaxValue="128" OffValue="192" RightMinValue="193" RightMaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Türkis" value="8" valueend="8" r="0" g="128" b="128"/>
+  <item name="Rot" value="16" valueend="16" r="255" g="0" b="0"/>
+  <item name="Cyan" value="24" valueend="24" r="0" g="255" b="255"/>
+  <item name="Hellgrün" value="32" valueend="32" r="0" g="255" b="0"/>
+  <item name="Magenta" value="40" valueend="40" r="128" g="0" b="128"/>
+  <item name="Gelb" value="56" valueend="56" r="255" g="255" b="0"/>
+  <item name="Grün" value="64" valueend="64" r="0" g="128" b="0"/>
+  <item name="Pink" value="72" valueend="72" r="255" g="0" b="255"/>
+  <item name="Blau" value="80" valueend="80" r="0" g="0" b="255"/>
+  <item name="Orange" value="88" valueend="88" r="255" g="128" b="0"/>
+  <item name="UV-Filter" value="96" valueend="96" r="128" g="0" b="128"/>
+  <item name="Rot/Blau" value="104" valueend="104" r="254" g="1" b="147"/>
+  <item name="Gelb/Grün" value="112" valueend="112" r="198" g="255" b="0"/>
+  <item name="Hellblau/Magenta" value="120" valueend="120" r="224" g="166" b="255"/>
+ </colors>
+</device>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="par36.png">
+ <information>
+  <name>Pinspot T-36 10D 10mm</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>R,G,B,Dimmer,Flash</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="R" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="Strobo" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="11" MaxValue="255"/>
+</device>

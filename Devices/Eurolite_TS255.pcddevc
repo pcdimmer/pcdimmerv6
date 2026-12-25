@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>TS-255</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit Gobo- und Farbrad sowie Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="gobo1rot" name="GOBO1ROT" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="16" MaxValue="249"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="140" LeftMaxValue="255" OffValue="0" RightMinValue="5" RightMaxValue="120"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="49" r="255" g="255" b="255"/>
+  <item name="Rot" value="50" valueend="79" r="255" g="0" b="0"/>
+  <item name="Gelb" value="80" valueend="109" r="255" g="255" b="0"/>
+  <item name="Violett" value="110" valueend="139" r="128" g="0" b="128"/>
+  <item name="Grün" value="140" valueend="169" r="0" g="255" b="0"/>
+  <item name="Orange" value="170" valueend="209" r="255" g="128" b="0"/>
+  <item name="Blau" value="210" valueend="249" r="0" g="0" b="255"/>
+  <item name="Pink" value="250" valueend="255" r="255" g="0" b="255"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="39" filename="Open.png"/>
+  <item name="Pik" value="40" valueend="79" filename="pik.png"/>
+  <item name="Punkte" value="80" valueend="119" filename="dotcircle2.png"/>
+  <item name="Spirale" value="120" valueend="149" filename="Star3CP.png"/>
+  <item name="Balken" value="150" valueend="169" filename="R15020142.png"/>
+  <item name="Dreieck" value="170" valueend="219" filename="Triangle3.png"/>
+  <item name="Stern" value="220" valueend="249" filename="Star2.png"/>
+  <item name="Wirbel" value="250" valueend="255" filename="TailSpin.png"/>
+ </gobos>
+</device>

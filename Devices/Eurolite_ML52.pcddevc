@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>ML52</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>LED-Par mit 7 Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special1" name="Makro" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="SPEED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special2" name="Modus" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch6="255"/>
+</device>

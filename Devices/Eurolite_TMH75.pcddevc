@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Washer.png">
+ <information>
+  <name>LED TMH-75</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Hybrid Moving-Head Spot/Wash COB</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="gobo1" name="Goborad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="gobo1rot" name="GoboRotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special1" name="SPECIAL1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="dimmer" name="COB-LED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special2" name="Reset-Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="16" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="17" type="a" name="Amber" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="18" type="uv" name="UV" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="19" type="color2" name="Farbmakros" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="20" type="special3" name="HCL-LEDs" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128" ch5="0" ch6="0" ch7="0" ch9="0" ch10="0" ch20="255"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="10" LeftMaxValue="115" OffValue="117" RightMinValue="120" RightMaxValue="225"/>
+ <prisma SingleValue="0" TripleValue="30"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="15" r="255" g="255" b="255"/>
+  <item name="Cyan" value="16" valueend="31" r="0" g="255" b="255"/>
+  <item name="Neongrün" value="32" valueend="47" r="0" g="255" b="0"/>
+  <item name="Magenta" value="48" valueend="63" r="255" g="0" b="255"/>
+  <item name="Gelb" value="64" valueend="79" r="255" g="255" b="0"/>
+  <item name="Blau" value="80" valueend="95" r="0" g="0" b="255"/>
+  <item name="Grün" value="96" valueend="111" r="0" g="128" b="0"/>
+  <item name="Rot" value="112" valueend="127" r="255" g="0" b="0"/>
+ </colors>
+ <colors2>
+  <item name="Schwarz" value="0" valueend="9" r="0" g="0" b="0"/>
+  <item name="Rot" value="10" valueend="23" r="255" g="0" b="0"/>
+  <item name="Grün" value="24" valueend="47" r="0" g="255" b="0"/>
+  <item name="Blau" value="48" valueend="71" r="0" g="0" b="255"/>
+  <item name="Weiß" value="72" valueend="95" r="255" g="255" b="255"/>
+  <item name="Amber" value="96" valueend="119" r="255" g="128" b="0"/>
+  <item name="UV" value="120" valueend="143" r="128" g="0" b="128"/>
+  <item name="Rot/Grün" value="144" valueend="167" r="240" g="240" b="0"/>
+  <item name="Grün/Blau" value="168" valueend="191" r="1" g="254" b="203"/>
+  <item name="Rot/Blau" value="192" valueend="215" r="185" g="1" b="254"/>
+  <item name="Rot/Grün/Blau/Weiß" value="216" valueend="239" r="249" g="249" b="249"/>
+  <item name="Alle" value="240" valueend="255" r="238" g="238" b="238"/>
+ </colors2>
+ <gobos>
+  <item name="Offen" value="0" valueend="18"/>
+  <item name="Gobo 1" value="19" valueend="37"/>
+  <item name="Gobo 2" value="38" valueend="56"/>
+  <item name="Gobo 3" value="57" valueend="75"/>
+  <item name="Gobo 4" value="76" valueend="94"/>
+  <item name="Gobo 5" value="95" valueend="113"/>
+  <item name="Gobo 6" value="114" valueend="127"/>
+ </gobos>
+</device>

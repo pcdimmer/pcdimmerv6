@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>LED PAR 64 (36x3W - 3ch)</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>36x3Watt im 3ch-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="quadgem.png">
+ <information>
+  <name>Quad Gem (4ch)</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Vierstrahliges Effektgerät</description>
+ </information>
+ <channels>
+  <function channel="0" type="extra" name="Modus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="gobo1" name="Pattern/Chase" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="speed" name="SPEED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

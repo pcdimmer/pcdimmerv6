@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Blinder.png">
+ <information>
+  <name>Blinder 2x4</name>
+  <vendor>Matrix</vendor>
+  <author>Matrix</author>
+  <description>Standard Dimmerpack</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <matrix xcount="2" ycount="4" ordertype="1"/>
+</device>

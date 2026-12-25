@@ -1,0 +1,29 @@
+MAINICON ICON "../../setup/PC_DIMMER.ico"
+1 24 "PCDimmer6.manifest"
+LOGO RCDATA "Logo.png"
+TEXTE RCDATA "../lang/Texte.txt"
+WINDOWS10DARK VCLSTYLE "../../build/Windows10Dark.vsf"
+
+1 VERSIONINFO
+FILEVERSION 6,0,0,0
+PRODUCTVERSION 6,0,0,0
+FILEFLAGSMASK 0x3FL
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040704B0"
+    BEGIN
+      VALUE "FileDescription", "PC_DIMMER 6\0"
+      VALUE "FileVersion", "6.0.0\0"
+      VALUE "ProductName", "PC_DIMMER 6\0"
+      VALUE "ProductVersion", "6.0.0\0"
+      VALUE "LegalCopyright", "GNU General Public License\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0407, 1200
+  END
+END

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="FR_750W.png">
+ <information>
+  <name>FR 750W</name>
+  <vendor>Theaterlampen</vendor>
+  <author>amptrax.de</author>
+  <description>FR 750W</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

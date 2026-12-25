@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PowerStick2.png">
+ <information>
+  <name>Mega Tri Bar (7ch)</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Kanäle: R,G,B,Makro,Geschwindigkeit,Strobo,Dimmer</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="R" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special1" name="Programme" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+</device>

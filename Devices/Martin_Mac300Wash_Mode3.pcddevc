@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="wash2.png">
+ <information>
+  <name>MAC 300 Wash (Modus 3)</name>
+  <vendor>Martin</vendor>
+  <author>Christian Nöding</author>
+  <description>Washlight</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="r" name="Cyan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="g" name="Magenta" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="b" name="Yellow" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="frost" name="Frost" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="speed" name="PanTilt Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special1" name="EffektSpeed" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch7="128" ch8="128"/>
+ <shutter ChannelName="shutter" OpenValue="20" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="20" MinValue="50" MaxValue="72"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="CTC 5500-2900K" value="26" valueend="26" r="255" g="251" b="240"/>
+  <item name="Pink 312" value="52" valueend="52" r="255" g="0" b="255"/>
+  <item name="UV" value="78" valueend="78" r="128" g="0" b="128"/>
+  <item name="Rot 308" value="104" valueend="104" r="255" g="0" b="0"/>
+  <item name="Grün 206" value="130" valueend="130" r="0" g="255" b="0"/>
+  <item name="Blau 108" value="156" valueend="156" r="0" g="0" b="255"/>
+ </colors>
+</device>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>VaryScan 4 575 HMI (8 Kanal)</name>
+  <vendor>JBLighting</vendor>
+  <author>Christian Nöding</author>
+  <description>VaryScan 4 Compact Plus 575 HMI</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="dimmer" name="Shutter / Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="extra" name="Effektrad" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="0" LeftMaxValue="255" OffValue="0" RightMinValue="0" RightMaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="7" r="255" g="255" b="255"/>
+  <item name="Rot" value="16" valueend="23" r="255" g="0" b="0"/>
+  <item name="Gelb" value="32" valueend="39" r="255" g="255" b="0"/>
+  <item name="Pink" value="48" valueend="55" r="255" g="0" b="255"/>
+  <item name="Grün" value="64" valueend="71" r="0" g="255" b="0"/>
+  <item name="Orange" value="80" valueend="87" r="255" g="128" b="0"/>
+  <item name="Blau" value="96" valueend="103" r="0" g="0" b="255"/>
+  <item name="Türkis" value="112" valueend="119" r="0" g="128" b="128"/>
+ </colors>
+</device>

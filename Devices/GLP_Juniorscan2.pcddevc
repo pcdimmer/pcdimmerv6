@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>Junior Scan 2</name>
+  <vendor>GLP</vendor>
+  <author>GLP</author>
+  <description>Junior Scan 2</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="COLOR" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="GOGO" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="speed" name="SPEED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="moves" name="MOVES" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="LASER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="special1" name="SPEZIAL" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <colors>
+  <item name="Weiß/Offen" value="0" valueend="3" r="255" g="255" b="255"/>
+  <item name="Weiß/Blau" value="4" valueend="7" r="198" g="187" b="255"/>
+  <item name="Dark Blue" value="8" valueend="11" r="0" g="0" b="128"/>
+  <item name="Blau/Grün" value="12" valueend="15" r="128" g="255" b="128"/>
+  <item name="Grün" value="16" valueend="19" r="0" g="255" b="0"/>
+  <item name="Grün/Gelb" value="20" valueend="23" r="196" g="186" b="0"/>
+  <item name="Gelb" value="24" valueend="27" r="255" g="255" b="0"/>
+  <item name="Gelb/Blue" value="28" valueend="31" r="80" g="254" b="233"/>
+  <item name="Blau" value="32" valueend="35" r="0" g="0" b="255"/>
+  <item name="Blau/Lila" value="36" valueend="39" r="126" g="5" b="199"/>
+  <item name="Lavender Blue" value="40" valueend="43" r="0" g="0" b="255"/>
+  <item name="Lila/Magenta" value="44" valueend="47" r="245" g="5" b="180"/>
+  <item name="Magenta" value="48" valueend="51" r="255" g="6" b="94"/>
+  <item name="Magenta/Light Blue" value="52" valueend="55" r="255" g="0" b="255"/>
+  <item name="Light Blue" value="56" valueend="59" r="0" g="255" b="255"/>
+  <item name="Light Blue/Fire" value="60" valueend="63" r="0" g="0" b="255"/>
+  <item name="Fire" value="64" valueend="67" r="0" g="0" b="0"/>
+  <item name="Fire/Turquiose" value="68" valueend="71" r="0" g="0" b="0"/>
+  <item name="Turquiose" value="72" valueend="75" r="0" g="255" b="0"/>
+  <item name="Turquiose/Pink" value="76" valueend="79" r="0" g="255" b="0"/>
+  <item name="Pink" value="80" valueend="83" r="255" g="0" b="255"/>
+  <item name="Pink/Canary" value="84" valueend="87" r="0" g="0" b="0"/>
+  <item name="Canary" value="88" valueend="91" r="0" g="0" b="0"/>
+  <item name="Canary/Golden Amber" value="92" valueend="95" r="0" g="0" b="0"/>
+  <item name="Golden Amber" value="96" valueend="99" r="0" g="0" b="0"/>
+  <item name="Golden Amber/Red" value="100" valueend="103" r="255" g="0" b="0"/>
+  <item name="Red" value="104" valueend="107" r="255" g="0" b="0"/>
+  <item name="Red/Blue" value="108" valueend="111" r="0" g="255" b="255"/>
+  <item name="Blue" value="112" valueend="115" r="0" g="0" b="255"/>
+  <item name="Blue/Grün" value="116" valueend="119" r="0" g="255" b="0"/>
+  <item name="Grün" value="120" valueend="123" r="0" g="255" b="0"/>
+  <item name="Grün/Multicolor" value="124" valueend="127" r="0" g="0" b="0"/>
+  <item name="Multicolor 1" value="128" valueend="131" r="255" g="255" b="255"/>
+  <item name="Multicolor1&amp;2" value="132" valueend="135" r="0" g="0" b="0"/>
+  <item name="Multicolor 2" value="136" valueend="139" r="0" g="0" b="0"/>
+  <item name="Rotation" value="140" valueend="253" r="255" g="255" b="255"/>
+  <item name="Farbwechsel Low" value="254" valueend="254" r="0" g="0" b="0"/>
+  <item name="Farbwechsel Fast" value="255" valueend="255" r="0" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Gobo 1" value="8" valueend="15" filename="R15020128.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Worms4.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="Turbine.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="dot2circle.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="R15020142.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="pik.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="pik.png"/>
+  <item name="Gobo 8" value="64" valueend="71" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="72" valueend="79" filename="Gobo09.png"/>
+  <item name="Gobo 10" value="80" valueend="87" filename="Gobo10.png"/>
+  <item name="Gobo 11" value="88" valueend="95" filename="Gobo11.png"/>
+  <item name="Gobo 12" value="96" valueend="103" filename="Gobo12.png"/>
+  <item name="Gobo 13" value="104" valueend="111" filename="Gobo13.png"/>
+  <item name="Gobo 14" value="112" valueend="119" filename="Gobo14.png"/>
+  <item name="Gobo 15" value="120" valueend="127" filename="Gobo15.png"/>
+  <item name="Gobo 16" value="128" valueend="135" filename="Gobo16.png"/>
+  <item name="Gobo 17" value="136" valueend="143" filename="Gobo17.png"/>
+  <item name="Gobo 18" value="144" valueend="151" filename="Gobo18.png"/>
+  <item name="Gobo 19" value="152" valueend="159" filename="Gobo19.png"/>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Rotation Low" value="254" valueend="254" filename="leer.png"/>
+  <item name="Rotation Fast" value="255" valueend="255"/>
+ </gobos>
+</device>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="nebelmaschine.png">
+ <information>
+  <name>N10 4er Set</name>
+  <vendor>Eurolite</vendor>
+  <author>Peter</author>
+  <description>Nebelmaschinen 4erSet</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Nebel 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="Nebel 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special3" name="Nebel 3" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special4" name="Nebel 4" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

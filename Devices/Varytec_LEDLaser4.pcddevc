@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="color150dmx.png">
+ <information>
+  <name>LED-Laser 4</name>
+  <vendor>Varytec</vendor>
+  <author>Christian Nöding</author>
+  <description>LED-RGB-Laser</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="On/Off" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="special2" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="American_DJ-Revo_IV.png">
+ <information>
+  <name>Revo IV 4ch</name>
+  <vendor>American DJ</vendor>
+  <author>sky</author>
+  <description>LED-Effektstrahler mit 256 LEDs</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Funktion" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="pan" name="Muster/Chase" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="tilt" name="Farbe/Chase" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="shutter" name="Stroboskopeffekt" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <initvalues ch0="150" ch1="125" ch2="125" ch3="50"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+ <colors>
+  <item name="Muster" value="10" valueend="29" r="128" g="128" b="0"/>
+  <item name="Muster" value="30" valueend="49" r="255" g="255" b="128"/>
+  <item name="Muster" value="50" valueend="79" r="255" g="255" b="0"/>
+  <item name="Muster" value="80" valueend="99" r="223" g="254" b="5"/>
+  <item name="Chase" value="100" valueend="129" r="128" g="255" b="128"/>
+  <item name="Chase" value="130" valueend="169" r="128" g="255" b="0"/>
+  <item name="Chase" value="170" valueend="199" r="0" g="255" b="0"/>
+  <item name="Chase" value="202" valueend="239" r="0" g="255" b="128"/>
+ </colors>
+</device>

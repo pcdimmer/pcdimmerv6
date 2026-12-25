@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Par56silber.png">
+ <information>
+  <name>Switch</name>
+  <vendor>Generic</vendor>
+  <author>Christian Nöding</author>
+  <description>Stellt einen normalen Switchkanal dar</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

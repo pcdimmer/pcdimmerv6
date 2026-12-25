@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="color150dmx.png">
+ <information>
+  <name>LaserSim</name>
+  <vendor>Zoidberg</vendor>
+  <author>Christian Nöding</author>
+  <description>Lasersimulator durch einen Beamer</description>
+ </information>
+ <channels>
+  <function channel="0" type="iris" name="Element" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="special3" name="Skalierung X" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="extra" name="Skalierung Y" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="gobo1" name="Elemente" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="gobo2rot" name="AutoRotate" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="zoom" name="Zoom" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="moves" name="Animation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="special1" name="Autorotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="16" type="special2" name="Autorotation (Alle)" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="248" CloseValue="8"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="128" LeftMaxValue="255" OffValue="128" RightMinValue="128" RightMaxValue="255"/>
+</device>

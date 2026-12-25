@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Par56silber.png">
+ <information>
+  <name>LED Wash Ultra Bright RGB (6ch)</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>LED Wash im 6-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="color2" name="Farbmakros" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special1" name="Functions" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

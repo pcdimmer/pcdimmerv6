@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="washlight.png">
+ <information>
+  <name>Orbit I</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>LED Wash</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="b" name="Blau" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special1" name="Makros" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="panfine" name="Pan Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="tiltfine" name="Tilt Fine" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="0" ch6="127" ch7="127" ch8="0" ch9="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

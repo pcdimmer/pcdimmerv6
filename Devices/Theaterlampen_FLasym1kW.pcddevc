@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="FLasym_1kW.png">
+ <information>
+  <name>FLasym 1kW</name>
+  <vendor>Theaterlampen</vendor>
+  <author>amptrax.de</author>
+  <description>FLasym 1kW</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

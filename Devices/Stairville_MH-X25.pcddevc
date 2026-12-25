@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>MH-X25</name>
+  <vendor>Stairville</vendor>
+  <author>Hans-Werner</author>
+  <description>Moving Head</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PANFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TILTFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="SPEED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="COLORWHEEL" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1rot" name="GOBO1ROT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="extra" name="EXTRA" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special1" name="SPECIAL1" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <colors>
+  <item name="weiß" value="1" valueend="4" r="255" g="255" b="255"/>
+  <item name="gelb" value="5" valueend="9" r="255" g="255" b="0"/>
+  <item name="pink" value="10" valueend="14" r="255" g="0" b="255"/>
+  <item name="grün" value="15" valueend="19" r="0" g="255" b="0"/>
+  <item name="peachblow" value="20" valueend="24" r="255" g="128" b="0"/>
+  <item name="blau" value="25" valueend="29" r="0" g="0" b="255"/>
+  <item name="kelly" value="30" valueend="34" r="192" g="220" b="192"/>
+  <item name="rot" value="35" valueend="39" r="255" g="0" b="0"/>
+  <item name="dark blue" value="40" valueend="44" r="0" g="0" b="128"/>
+  <item name="white or yellow" value="45" valueend="56" r="255" g="255" b="255"/>
+  <item name="yellow or pink" value="57" valueend="65" r="255" g="255" b="0"/>
+  <item name="pink or green" value="66" valueend="74" r="255" g="0" b="255"/>
+  <item name="peachblow or blue" value="84" valueend="92" r="192" g="220" b="192"/>
+  <item name="blue or kelly" value="93" valueend="101" r="0" g="0" b="0"/>
+  <item name="kelly or read" value="102" valueend="110" r="192" g="220" b="192"/>
+  <item name="red or darkblue" value="111" valueend="119" r="0" g="0" b="128"/>
+  <item name="darkblue or white" value="120" valueend="127" r="0" g="0" b="128"/>
+  <item name="pos. rainbow w. increasind speed" value="128" valueend="191" r="0" g="0" b="0"/>
+  <item name="neg. rainbow w. increasind speed" value="192" valueend="255" r="0" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Gobo 1" value="0" valueend="7" filename="Open2.png"/>
+  <item name="Gobo 2" value="8" valueend="15" filename="DotCircle6Red.png"/>
+  <item name="Gobo 3" value="16" valueend="23" filename="JetFan.png"/>
+  <item name="Gobo 4" value="24" valueend="31" filename="Movec0013.png"/>
+  <item name="Gobo 5" value="32" valueend="39" filename="Cross6.png"/>
+  <item name="Gobo 6" value="40" valueend="47" filename="Clouds.png"/>
+  <item name="Gobo 7" value="48" valueend="55" filename="MultiBeam.png"/>
+  <item name="Gobo 8" value="56" valueend="63" filename="R15010515.png"/>
+ </gobos>
+</device>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="MH-X25.png">
+ <information>
+  <name>MH-X25 neu</name>
+  <vendor>Stairville</vendor>
+  <author>Peter</author>
+  <description>Moving Head</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PAN 16bit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TILT 16bit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="P/T Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="gobo1" name="Gobo-Rad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1rot" name="Gobo-Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special1" name="Besondere Funktionen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special2" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="8" MaxValue="215"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="148" LeftMaxValue="231" OffValue="0" RightMinValue="64" RightMaxValue="147"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="4" r="255" g="255" b="255"/>
+  <item name="Gelb" value="5" valueend="9" r="255" g="255" b="0"/>
+  <item name="Pink" value="10" valueend="14" r="255" g="0" b="255"/>
+  <item name="Grün" value="15" valueend="19" r="0" g="255" b="0"/>
+  <item name="Peachblow" value="20" valueend="24" r="215" g="115" b="91"/>
+  <item name="Hellblau" value="25" valueend="29" r="143" g="197" b="250"/>
+  <item name="Gelbgrün" value="30" valueend="34" r="128" g="255" b="0"/>
+  <item name="Rot" value="35" valueend="39" r="255" g="0" b="0"/>
+  <item name="Dunkelblau" value="40" valueend="44" r="0" g="0" b="255"/>
+  <item name="Übergang Weiß-&gt;Gelb" value="45" valueend="54" r="255" g="255" b="128"/>
+  <item name="Übergang Gelb-&gt;Pink" value="55" valueend="64" r="255" g="128" b="128"/>
+  <item name="Übergang Pink-&gt;Grün" value="65" valueend="73" r="255" g="100" b="0"/>
+  <item name="Übergang Grün-&gt;Peachblow" value="74" valueend="83" r="128" g="0" b="64"/>
+  <item name="Übergang Peachblow-&gt;Hellblau" value="84" valueend="82" r="118" g="0" b="254"/>
+  <item name="Übergang Hellblau-&gt;Gelbgrün" value="93" valueend="101" r="255" g="128" b="64"/>
+  <item name="Übergang Gelbgrün-&gt;Rot" value="102" valueend="110" r="128" g="0" b="0"/>
+  <item name="Übergang Rot-&gt;Dunkelblau" value="111" valueend="119" r="64" g="0" b="128"/>
+  <item name="Übergang Dunkelblau-&gt;Weiß" value="120" valueend="127" r="0" g="255" b="255"/>
+  <item name="Regenbogeneffekt IUZS" value="128" valueend="191" r="192" g="192" b="192"/>
+  <item name="Regenbogeneffekt GUZS" value="192" valueend="255" r="128" g="128" b="128"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Offen1.png"/>
+  <item name="Gobo 2 (Lochring)" value="8" valueend="15" filename="Ring Violett.png"/>
+  <item name="Gobo 3 (Broken Glass)" value="16" valueend="23" filename="Broken Glas MH-X.png"/>
+  <item name="Gobo 4 (Feuerkreisel)" value="24" valueend="31" filename="Kreisel.png"/>
+  <item name="Gobo 5 (Biohazard)" value="32" valueend="39" filename="Biohazard.png"/>
+  <item name="Gobo 6 (Rose)" value="40" valueend="47" filename="Rose1.png"/>
+  <item name="Gobo 7 (Netz)" value="48" valueend="55" filename="BrokenGlass2.png"/>
+  <item name="Gobo 8 (Galaxy)" value="56" valueend="63" filename="Galaxy.png"/>
+  <item name="Gobo 8 shake (Galaxy)" value="64" valueend="71" filename="Galaxy.png"/>
+  <item name="Gobo 7 shake (Netz)" value="72" valueend="79" filename="BrokenGlass2.png"/>
+  <item name="Gobo 6 shake (Rose)" value="80" valueend="87" filename="Rose1.png"/>
+  <item name="Gobo 5 shake (Biohazard)" value="88" valueend="95" filename="Biohazard.png"/>
+  <item name="Gobo 4 shake (Kreisel)" value="96" valueend="103" filename="Kreisel.png"/>
+  <item name="Gobo 3 shake (Broken Glass)" value="104" valueend="111" filename="Broken Glas MH-X.png"/>
+  <item name="Gobo 2 shake (Lochring)" value="112" valueend="119" filename="Ring Violett.png"/>
+  <item name="Offen" value="120" valueend="127" filename="Offen1.png"/>
+  <item name="Regenbogeneffekt IUZS" value="128" valueend="191" filename="Durchlauf.png"/>
+  <item name="Regenbogeneffekt GUZS" value="192" valueend="255" filename="Durchlauf rückwärts.png"/>
+ </gobos>
+</device>

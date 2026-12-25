@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="color150dmx.png">
+ <information>
+  <name>Color 150/DMX</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Farbwechsler mit 8 Farben</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <colors>
+  <item name="Weiß" value="26" r="255" g="255" b="255"/>
+  <item name="Rot" value="52" r="255" g="0" b="0"/>
+  <item name="Blau" value="78" r="0" g="0" b="255"/>
+  <item name="Grün" value="104" r="0" g="255" b="0"/>
+  <item name="Gelb" value="130" r="255" g="255" b="0"/>
+  <item name="Orange" value="156" r="255" g="128" b="0"/>
+  <item name="Pink" value="182" r="255" g="0" b="255"/>
+  <item name="Magenta" value="208" r="128" g="0" b="128"/>
+ </colors>
+</device>

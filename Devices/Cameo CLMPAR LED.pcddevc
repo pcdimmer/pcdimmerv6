@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="kls200.png">
+ <information>
+  <name>CLMPAR1 9Kanal RGB1</name>
+  <vendor>Cameo</vendor>
+  <author>Peter</author>
+  <description>CLM LEDPARs</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Red" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Green" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blue" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

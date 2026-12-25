@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="varyscanp6.png">
+ <information>
+  <name>Varyscan P6 (HogMode)</name>
+  <vendor>JBLighting</vendor>
+  <author>Christian Nöding</author>
+  <description>DDF ist für Hog Mode</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="extra" name="Lampenfunktionen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1" name="Gobo 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special3" name="n/a" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="gobo2" name="Gobo 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="gobo1rot" name="Gobopositionierung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special1" name="Durchgangsfilter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="special3" name="n/a" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="16" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="17" type="prismarot" name="Prismapositionierung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="18" type="special3" name="n/a" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="19" type="moves" name="Bewegung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="20" type="special2" name="Effekte" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="21" type="frost" name="Dimmerfunktion" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <shutter ChannelName="shutter" OpenValue="16" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="16" MinValue="0" MaxValue="191"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="223" LeftMaxValue="192" OffValue="224" RightMinValue="225" RightMaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Rot" value="8" valueend="8" r="255" g="0" b="0"/>
+  <item name="Gelb" value="16" valueend="16" r="255" g="255" b="0"/>
+  <item name="Magenta" value="24" valueend="24" r="255" g="0" b="255"/>
+  <item name="Grün" value="32" valueend="32" r="0" g="255" b="0"/>
+  <item name="Orange" value="40" valueend="40" r="255" g="128" b="0"/>
+  <item name="Blau" value="48" valueend="48" r="0" g="0" b="255"/>
+  <item name="Türkis" value="56" valueend="56" r="0" g="128" b="128"/>
+ </colors>
+</device>

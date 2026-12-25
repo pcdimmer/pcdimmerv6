@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="600RGBV.png">
+ <information>
+  <name>LED MS-2</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Moonflower mit 8-Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Modus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special3" name="Librate" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special4" name="Flash" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="special5" name="Farbmodus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="special6" name="LED Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="255"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="128" MaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="25" r="255" g="255" b="255"/>
+  <item name="Weiß 2" value="26" valueend="50" r="254" g="255" b="255"/>
+  <item name="Purpur" value="51" valueend="75" r="128" g="0" b="128"/>
+  <item name="Blau" value="76" valueend="100" r="0" g="0" b="255"/>
+  <item name="Cyan" value="101" valueend="125" r="0" g="255" b="255"/>
+  <item name="Grün" value="126" valueend="150" r="0" g="255" b="0"/>
+  <item name="Gelb" value="151" valueend="175" r="255" g="255" b="0"/>
+  <item name="Rot" value="176" valueend="200" r="255" g="0" b="0"/>
+ </colors>
+</device>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>Mac250 Entour</name>
+  <vendor>Martin</vendor>
+  <author>Christian Nöding</author>
+  <description>Headmover mit vielfältigen Funktionen</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="Goborad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo2rot" name="Goborotation (Fine)" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo2" name="Goborad 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="panfine" name="Pan Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="tiltfine" name="Tilt Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="speed" name="Pan/Tilt Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special1" name="Effektgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch9="127" ch11="127"/>
+ <shutter ChannelName="shutter" OpenValue="20" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="20" MinValue="50" MaxValue="69"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="0" LeftMaxValue="255" OffValue="0" RightMinValue="0" RightMaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="CTC" value="11" valueend="11" r="255" g="255" b="202"/>
+  <item name="Gelb" value="22" valueend="22" r="255" g="255" b="0"/>
+  <item name="Blau" value="33" valueend="33" r="0" g="0" b="255"/>
+  <item name="Pink" value="44" valueend="44" r="255" g="0" b="255"/>
+  <item name="Grün" value="55" valueend="55" r="0" g="255" b="0"/>
+  <item name="Blau" value="66" valueend="66" r="0" g="0" b="254"/>
+  <item name="Rot" value="77" valueend="77" r="255" g="0" b="0"/>
+  <item name="Magenta" value="88" valueend="88" r="255" g="0" b="128"/>
+  <item name="Blau" value="99" valueend="99" r="0" g="0" b="253"/>
+  <item name="Orange" value="110" valueend="110" r="255" g="128" b="0"/>
+  <item name="Dunkelgrün" value="121" valueend="121" r="0" g="128" b="0"/>
+  <item name="Violett" value="132" valueend="132" r="128" g="0" b="128"/>
+  <item name="Weiß" value="143" valueend="143" r="254" g="254" b="254"/>
+ </colors>
+</device>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PowerStick2.png">
+ <information>
+  <name>Vector Pixel BAR 18x 15W RGBWA</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>90ch-Mode LED-Bar mit 18 RGBWA-Pixeln</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="a" name="Amber" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <matrix xcount="18" ycount="1" ordertype="1"/>
+</device>

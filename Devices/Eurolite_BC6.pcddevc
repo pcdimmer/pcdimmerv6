@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="sunray.png">
+ <information>
+  <name>BC 6</name>
+  <vendor>Eurolite</vendor>
+  <author>Daniel</author>
+  <description>Effekt</description>
+ </information>
+ <channels>
+  <function channel="0" type="option" name="OPTION" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün/Gelb" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="b" name="Blau/Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="extra" name="Effekte" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special1" name="Farbüberblendung" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="moves" name="Rotationsgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="moves" name="Rotationsgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="255" ch5="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+</device>

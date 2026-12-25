@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>SBL3000 (Einzellampe)</name>
+  <vendor>SBL</vendor>
+  <author>Christian Nöding</author>
+  <description>Kanäle: R,G,B</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="el60g.png">
+ <information>
+  <name>EL-150R DMX v2</name>
+  <vendor>Laserworld</vendor>
+  <author>Christian Nöding</author>
+  <description>Laser mit steuerbarer X/Y-Ablenkeinheit</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Steuerung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="extra" name="Muster" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="speed" name="Punktgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special2" name="Liniengeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="zoom" name="Größe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

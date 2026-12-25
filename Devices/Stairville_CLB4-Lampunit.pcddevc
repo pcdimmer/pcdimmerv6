@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="leddevil.png">
+ <information>
+  <name>Compact Light Bar CLB4 (Lampe)</name>
+  <vendor>Stairville</vendor>
+  <author>Max Pabel</author>
+  <description>Stairville CLB4 Light-Bar 14-Kanal Modus (Lampe)</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

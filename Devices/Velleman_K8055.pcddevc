@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="schuko.png">
+ <information>
+  <name>K8055 USB Box</name>
+  <vendor>Velleman</vendor>
+  <author>Christian Nöding</author>
+  <description>USB Input-/Output-Box</description>
+ </information>
+ <channels>
+  <function channel="0" type="moves" name="Digital 1" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="speed" name="Digital 2" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="gobo1" name="Digital 3" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1rot" name="Digital 4" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="gobo2" name="Digital 5" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="gobo2rot" name="Digital 6" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="gobo3" name="Digital 7" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="extra" name="Digital 8" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="8" type="iris" name="Analog 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="shutter" name="Analog 2" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="248" CloseValue="8"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="128" LeftMaxValue="255" OffValue="128" RightMinValue="128" RightMaxValue="255"/>
+</device>

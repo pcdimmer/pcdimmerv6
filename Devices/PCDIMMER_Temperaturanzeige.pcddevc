@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Par56silber.png">
+ <information>
+  <name>Temperaturanzeige</name>
+  <vendor>PC_DIMMER</vendor>
+  <author>Christian Nöding</author>
+  <description>Zeigt Temperaturen im K4 an</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="T2_MSB" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="special2" name="T2_LSB" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="special3" name="T3_MSB" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="special4" name="T3_LSB" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special5" name="T1_Current" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="special6" name="T1_Min" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="special7" name="T1_Mean" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="special8" name="T1_Max" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="8" type="special9" name="Heizung an" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

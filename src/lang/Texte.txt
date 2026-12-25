@@ -1,0 +1,1371 @@
+﻿# Alle Texte des Programms, eine Zeile je Text, eine Spalte je Sprache (docs\Sprachen.md).
+# Fehlt eine Spalte, erscheint der deutsche Text. %d, %s … müssen in gleicher Reihenfolge bleiben.
+de | en | fr
+Deutsch | English | Français
+
+# App.Calibration
+oben links | top left | haut gauche
+oben rechts | top right | haut droite
+unten rechts | bottom right | bas droite
+unten links | bottom left | bas gauche
+Lege links mit "Neu" einen Bereich an. Danach ziehst du hier seine vier Ecken. | Click "New" on the left to create a zone. Then drag its four corners here. | Créez une zone à gauche avec « Nouveau ». Déplacez ensuite ici ses quatre coins.
+Bewegung kalibrieren | Calibrate movement | Calibrer le mouvement
+Gerät | Fixture | Appareil
+Bereiche (der markierte gilt) | Zones (the selected one applies) | Zones (sélection = active)
+Neu | New | Nouveau
+Löschen | Delete | Supprimer
+Name | Name | Nom
+Ecken ziehen: Der Scheinwerfer fährt mit | Drag the corners: the fixture follows | Déplacez les coins : le projecteur suit
+Pan %
+Tilt %
+Probefahrt im eingegrenzten Bereich | Test run inside the limited zone | Essai dans la zone délimitée
+Lampe dabei einschalten | Switch the lamp on | Allumer la lampe
+Kopieren | Copy | Copier
+Einfügen | Paste | Coller
+Die vier Ecken merken, auch für ein anderes Gerät | Remember the four corners, also for another fixture | Mémoriser les quatre coins, aussi pour un autre appareil
+Ecken zurücksetzen | Reset corners | Réinitialiser les coins
+Übernehmen | Apply | Appliquer
+Abbrechen | Cancel | Annuler
+Blackout ist eingeschaltet, deshalb bleibt das Gerät dunkel. | Blackout is on, so the fixture stays dark. | Le blackout est actif, l'appareil reste donc éteint.
+Die Gesamthelligkeit steht auf null, deshalb bleibt das Gerät dunkel. | The master level is at zero, so the fixture stays dark. | L'intensité générale est à zéro, l'appareil reste donc éteint.
+Es ist noch kein DMX-Ausgang eingerichtet. | No DMX output has been set up yet. | Aucune sortie DMX n'est encore configurée.
+Pfeiltasten verschieben die markierte Ecke ganz fein, mit Umschalt noch feiner. Im Viereck ziehen verschiebt alle Ecken. | The arrow keys move the selected corner very finely, even finer with Shift. Dragging inside the shape moves all corners. | Les flèches déplacent très finement le coin sélectionné, encore plus finement avec Maj. Glisser dans le quadrilatère déplace tous les coins.
+Ohne Kalibrierung | Without calibration | Sans calibrage
+ganzer Bewegungsbereich | full range of movement | toute l'amplitude
+Ecke %d: %s | Corner %d: %s | Coin %d : %s
+Mitte des Vierecks | Centre of the shape | Centre du quadrilatère
+Bereich %d | Zone %d | Zone %d
+Das Projekt enthält keinen Scheinwerfer mit Pan und Tilt. | The project contains no fixture with pan and tilt. | Le projet ne contient aucun projecteur avec pan et tilt.
+
+# App.Channels
+Kanal %d.%d | Channel %d.%d | Canal %d.%d
+·   frei | ·   free | ·   libre
+·   Wert %d (%d %%) | ·   Value %d (%d %%) | ·   Valeur %d (%d %%)
+·   mehrere Geräte auf dieser Adresse! | ·   several fixtures at this address! | ·   plusieurs appareils à cette adresse !
+Nichts gefunden. | Nothing found. | Aucun résultat.
+In diesem Universum ist kein Gerät eingerichtet. | There is no fixture in this universe. | Aucun appareil dans cet univers.
+Kanalübersicht | Channel overview | Vue des canaux
+Suchen: Gerät, Kanal, Adresse | Search: fixture, channel, address | Rechercher : appareil, canal, adresse
+Nur belegte Kanäle | Used channels only | Canaux occupés
+Universum %d | Universe %d | Univers %d
+Die Zahlen sind die Werte, die gerade ausgegeben werden · Klick auf eine Kachel wählt das Gerät aus | The numbers are the values being sent right now · Click a tile to select the fixture | Les nombres sont les valeurs envoyées en ce moment · Un clic sur une case sélectionne l'appareil
+
+# App.ControlPanel
+Wähle in der Bühnenansicht oder in den Gruppen Geräte aus, um sie hier zu bedienen. | Select fixtures on the stage or in the groups to control them here. | Sélectionnez des appareils sur le plateau ou dans les groupes pour les commander ici.
+Fertiger Effekt … | Ready-made effect … | Effet prêt à l'emploi …
+Feuer, Kerze, Gewitter und mehr für die ausgewählten Geräte | Fire, candle, thunderstorm and more for the selected fixtures | Feu, bougie, orage et plus pour les appareils sélectionnés
+Aus Szene entfernen | Remove from scene | Retirer de la scène
+Nimmt die ausgewählten Geräte ganz aus der Szene "%s" | Removes the selected fixtures completely from the scene "%s" | Retire entièrement les appareils sélectionnés de la scène « %s »
+Geräte loslassen | Release fixtures | Libérer les appareils
+Verwirft die Einstellungen der ausgewählten Geräte. Sie kommen dann nicht mit in die Szene. | Discards the settings of the selected fixtures. They will then not be part of the scene. | Annule les réglages des appareils sélectionnés. Ils ne feront alors pas partie de la scène.
+Stopp | Stop | Arrêt
+links %d %% | left %d %% | gauche %d %%
+rechts %d %% | right %d %% | droite %d %%
+Klick wählt einen Pixel, Ziehen mehrere, mit Strg kommen weitere dazu. | A click selects one pixel, dragging selects several, Ctrl adds more. | Un clic sélectionne un pixel, glisser en sélectionne plusieurs, Ctrl en ajoute d'autres.
+In der Bühnenansicht: Alt gedrückt halten und klicken oder ziehen. | On the stage: hold Alt and click or drag. | Sur le plateau : maintenir Alt et cliquer ou glisser.
+Dimmer (ganzes Gerät) | Dimmer (whole fixture) | Dimmer (appareil entier)
+Dimmer
+%d Geräte | %d fixtures | %d appareils
+Änderungen wirken auf alle ausgewählten Geräte | Changes apply to all selected fixtures | Les modifications s'appliquent à tous les appareils sélectionnés
+Weiß-LED mitmischen | Mix in the white LED | Ajouter la LED blanche
+Doppelklick: Mitte. Pfeiltasten: fein, mit Umschalt sehr fein. | Double-click: centre. Arrow keys: fine, very fine with Shift. | Double-clic : centre. Flèches : fin, très fin avec Maj.
+Einzelne Kanäle zeigen | Show single channels | Afficher chaque canal
+(Kanalwert) | (channel value) | (valeur du canal)
+%d von %d ohne Bereich | %d of %d without zone | %d sur %d sans zone
+
+# App.Controller
+Neues Projekt | New project | Nouveau projet
+- Musik | - Music | - Musique
+Universum und Adresse beginnen bei 1. | Universe and address start at 1. | L'univers et l'adresse commencent à 1.
+Die Geräte passen nicht in das Universum (letzte Adresse wäre %d). | The fixtures do not fit into the universe (the last address would be %d). | Les appareils ne tiennent pas dans l'univers (la dernière adresse serait %d).
+Adresse %d bis %d ist schon durch "%s" belegt. | Addresses %d to %d are already used by "%s". | Les adresses %d à %d sont déjà utilisées par « %s ».
+Die Anzahl muss mindestens 1 sein. | The number must be at least 1. | Le nombre doit être d'au moins 1.
+%d × %s hinzufügen | Add %d × %s | Ajouter %d × %s
+"%s" löschen | Delete "%s" | Supprimer « %s »
+%d Geräte löschen | Delete %d fixtures | Supprimer %d appareils
+Wähle zuerst die Geräte für die Gruppe aus. | First select the fixtures for the group. | Sélectionnez d'abord les appareils du groupe.
+Gruppe "%s" anlegen | Create group "%s" | Créer le groupe « %s »
+Gruppe "%s" löschen | Delete group "%s" | Supprimer le groupe « %s »
+Es ist kein Ordner für eigene Geräte festgelegt. | No folder for your own fixtures has been set. | Aucun dossier n'est défini pour vos propres appareils.
+Mitgelieferte Geräte lassen sich nicht löschen. | Built-in fixtures cannot be deleted. | Les appareils fournis ne peuvent pas être supprimés.
+Die Gerätedatei lässt sich nicht löschen: | The fixture file cannot be deleted: | Impossible de supprimer le fichier d'appareil :
+Gerätetyp "%s" ändern | Change fixture type "%s" | Modifier le type d'appareil « %s »
+An den ausgewählten Geräten ist nichts eingestellt, was sich speichern ließe. | Nothing has been set on the selected fixtures that could be saved. | Rien n'est réglé sur les appareils sélectionnés, il n'y a rien à enregistrer.
+Stelle zuerst mindestens eine Eigenschaft ein. Die Szene speichert alle geänderten Werte. | First set at least one property. The scene stores all changed values. | Réglez d'abord au moins une propriété. La scène enregistre toutes les valeurs modifiées.
+Szene "%s" anlegen | Create scene "%s" | Créer la scène « %s »
+Es gibt keine geänderten Werte, die übernommen werden könnten. | There are no changed values to apply. | Il n'y a aucune valeur modifiée à appliquer.
+Szene "%s" ändern | Change scene "%s" | Modifier la scène « %s »
+Geräte aus Szene "%s" entfernen | Remove fixtures from scene "%s" | Retirer des appareils de la scène « %s »
+Geräte verschieben | Move fixtures | Déplacer des appareils
+Das Gerät ragt über Kanal 512 hinaus. | The fixture extends beyond channel 512. | L'appareil dépasse le canal 512.
+Teilt sich Adressen mit "%s". | Shares addresses with "%s". | Partage des adresses avec « %s ».
+%s "%s" anlegen | Create %s "%s" | Créer : %s « %s »
+Szene | Scene | Scène
+Sequenz | Sequence | Séquence
+Effekt | Effect | Effet
+Lichtpunkte | Light points | Points lumineux
+Cueliste | Cue list | Liste de cues
+Zeitleiste | Timeline | Timeline
+Audioszene | Audio scene | Scène audio
+Bewegung | Movement | Mouvement
+Punkt 1 | Point 1 | Point 1
+Punkt 2 | Point 2 | Point 2
+Licht 1 | Light 1 | Lumière 1
+Licht 2 | Light 2 | Lumière 2
+Musik | Music | Musique
+(Kopie) | (copy) | (copie)
+%s "%s" löschen | Delete %s "%s" | Supprimer : %s « %s »
+%s: Schritte hinzufügen | %s: add steps | %s : ajouter des pas
+Stelle zuerst unter "Programmieren" ein Bild ein. Der Schritt speichert alle direkt eingestellten Werte. | First create a look under "Programming". The step stores all values that are set manually. | Créez d'abord un état lumineux sous « Programmation ». Le pas enregistre toutes les valeurs réglées à la main.
+Schritt | Step | Pas
+%s: Schritt ersetzen | %s: replace step | %s : remplacer le pas
+Auf der Bühne läuft gerade nichts. Starte zuerst Szenen oder Sequenzen oder stelle etwas direkt ein. Der Cue merkt sich, was gerade läuft. | Nothing is running on stage right now. First start scenes or sequences, or set something manually. The cue remembers what is running at that moment. | Rien n'est actif sur le plateau. Lancez d'abord des scènes ou des séquences, ou réglez quelque chose à la main. Le cue mémorise ce qui est actif.
+%s: Cue aufnehmen | %s: record cue | %s : enregistrer un cue
+, Bild | , look | , état
+Cue
+Sequenz, %d Schritte | Sequence, %d steps | Séquence, %d pas
+%d Lichtpunkte | %d light points | %d points lumineux
+Cue %d: %s | Cue %d: %s | Cue %d : %s
+Cueliste, %d Cues | Cue list, %d cues | Liste de cues, %d cues
+Zeitleiste, | Timeline, | Timeline,
+wartet auf Timecode | waiting for timecode | attend le timecode
+(Pause) | (paused) | (pause)
+Audioszene, noch ohne Datei | Audio scene, no file yet | Scène audio, pas encore de fichier
+Die Datei wurde nicht gefunden: | The file was not found: | Fichier introuvable :
+Audioszene anlegen | Create audio scene | Créer une scène audio
+Audioszenen anlegen | Create audio scenes | Créer des scènes audio
+Die Zeitleiste ist nicht mehr vorhanden. | The timeline no longer exists. | La timeline n'existe plus.
+Auf eine Lichtspur passen Szenen, Sequenzen, Effekte und Lichtpunkte. | A light track takes scenes, sequences, effects and light points. | Une piste lumière accepte des scènes, séquences, effets et points lumineux.
+Licht | Light | Lumière
+%s: Spur hinzufügen | %s: add track | %s : ajouter une piste
+%s: %s einfügen | %s: insert %s | %s : insérer %s
+%s: Musik einfügen | %s: insert music | %s : insérer de la musique
+Füge zuerst ein Musikstück ein. | First insert a piece of music. | Insérez d'abord un morceau de musique.
+Die Musikdatei lässt sich nicht lesen. | The music file cannot be read. | Le fichier audio est illisible.
+In dieser Musik ist kein gleichmäßiger Takt zu finden. Du kannst das Tempo von Hand eintragen. | No steady beat can be found in this music. You can enter the tempo by hand. | Aucun rythme régulier n'a été trouvé dans cette musique. Vous pouvez saisir le tempo à la main.
+%s: Takt erkennen | %s: detect beat | %s : détecter le rythme
+%s: Aufnahme | %s: recording | %s : enregistrement
+Aufnahme | Recording | Enregistrement
+solange gedrückt | while held | tant que maintenu
+beendet alles andere | stops everything else | arrête tout le reste
+GO
+Zurück | Back | Retour
+Pause | Pause | Pause
+Start | Start | Lecture
+Blackout
+Alles beenden | Stop everything | Tout arrêter
+Takt | Beat | Rythme
+%.0f BPM
+Gesamt | Master | Général
+Seite "%s" anlegen | Create page "%s" | Créer la page « %s »
+Seite "%s" löschen | Delete page "%s" | Supprimer la page « %s »
+
+# App.Controls
+am Gerät: Pan %.1f %%   Tilt %.1f %% | on the fixture: Pan %.1f %%   Tilt %.1f %% | sur l'appareil : Pan %.1f %%   Tilt %.1f %%
+Pan %.1f %%   Tilt %.1f %%
+Pixel anklicken, um sie einzeln zu setzen | Click pixels to set them individually | Cliquer sur des pixels pour les régler un à un
+%d von %d Pixeln gewählt | %d of %d pixels selected | %d pixels sur %d sélectionnés
+ganzes Gerät | whole fixture | appareil entier
+
+# App.DeviceEditor
+RGB
+RGBW
+Dimmer, RGB, Strobe
+Dimmer, RGBW, Strobe
+Dimmer, RGBWA+UV, Strobe
+Moving Head Spot
+Moving Head Wash
+Offen, dann Strobe | Open, then strobe | Ouvert, puis strobe
+Geschlossen, offen, Strobe | Closed, open, strobe | Fermé, ouvert, strobe
+Drehung: links, Stopp, rechts | Rotation: left, stop, right | Rotation : gauche, arrêt, droite
+Dimmer, dann Strobe | Dimmer, then strobe | Dimmer, puis strobe
+Rad mit gleich großen Plätzen … | Wheel with equal slots … | Roue à positions égales …
+weiß | white | blanc
+grün | green | vert
+türkis | turquoise | turquoise
+hellgrün | light green | vert clair
+Bild wählen | Choose picture | Choisir une image
+Suchen | Search | Rechercher
+Kein passendes Bild. | No matching picture. | Aucune image correspondante.
+ganzer Kanal | whole channel | canal entier
+Geräteeditor | Fixture editor | Éditeur d'appareils
+Speichern | Save | Enregistrer
+Rückgängig | Undo | Annuler l'action
+Gerätebild wählen | Choose fixture picture | Choisir l'image de l'appareil
+Hersteller | Manufacturer | Fabricant
+Gerätename | Fixture name | Nom de l'appareil
+Leuchtfelder (waagerecht × senkrecht) | Light cells (horizontal × vertical) | Cellules (horizontal × vertical)
+Zeilenweise | Row by row | Ligne par ligne
+Zeilen im Zickzack | Rows in zigzag | Lignes en zigzag
+Spaltenweise | Column by column | Colonne par colonne
+Spalten im Zickzack | Columns in zigzag | Colonnes en zigzag
+DMX-Kanäle wie im Handbuch | DMX channels as in the manual | Canaux DMX comme dans la notice
+Wähle eine Vorlage oder füge die Kanäle in der Reihenfolge des Handbuchs hinzu. | Choose a template or add the channels in the order given in the manual. | Choisissez un modèle ou ajoutez les canaux dans l'ordre de la notice.
+Kanal | Channel | Canal
+Mit einer Vorlage beginnen | Start with a template | Commencer avec un modèle
+Einen Platz nach vorn | Move one place up | Avancer d'une place
+Einen Platz nach hinten | Move one place down | Reculer d'une place
+Kanal entfernen, alle folgenden rücken auf | Remove channel, all following ones move up | Supprimer le canal, les suivants remontent
+Wähle links einen Kanal aus. | Select a channel on the left. | Sélectionnez un canal à gauche.
+Kanalart | Channel type | Type de canal
+Bezeichnung | Label | Désignation
+Feinkanal (16 Bit) | Fine (16 bit) | Canal fin (16 bits)
+Grundstellung | Default position | Position de base
+Weich überblenden (sonst springen) | Fade smoothly (otherwise jump) | Fondu progressif (sinon saut)
+Bereiche: Grenzen ziehen, Klick stellt den Kanalwert ein | Ranges: drag the borders, a click sets the channel value | Plages : glisser les limites, un clic règle la valeur
+Bereich | Range | Plage
+Bereich entfernen | Remove range | Supprimer la plage
+Beginnt hier | Starts here | Début ici
+Der gewählte Bereich beginnt beim eingestellten Kanalwert | The selected range starts at the current channel value | La plage sélectionnée commence à la valeur actuelle du canal
+Endet hier | Ends here | Fin ici
+Der gewählte Bereich endet beim eingestellten Kanalwert | The selected range ends at the current channel value | La plage sélectionnée se termine à la valeur actuelle du canal
+Ohne Bereiche ist der ganze Kanal ein einfacher Regler von 0 bis 255. Lege Bereiche an, wenn der Kanal abschnittsweise Verschiedenes tut. | Without ranges the whole channel is a simple fader from 0 to 255. Create ranges if the channel does different things in different sections. | Sans plages, le canal entier est un simple curseur de 0 à 255. Créez des plages si le canal a plusieurs fonctions selon la valeur.
+Von | From | De
+Bis | To | À
+Funktion | Function | Fonction
+Name (freiwillig) | Name (optional) | Nom (facultatif)
+Umgekehrt: am Anfang schnell bzw. hell | Reversed: fast or bright at the start | Inversé : rapide ou clair au début
+Farbe | Colour | Couleur
+Gobobild | Gobo image | Image gobo
+Vorschau: So wird das Gerät bedient | Preview: how the fixture is controlled | Aperçu : commande de l'appareil
+Sobald es Kanäle gibt, erscheinen hier die Bedienelemente. | The controls appear here as soon as there are channels. | Les commandes apparaissent ici dès qu'il y a des canaux.
+Am angeschlossenen Gerät testen | Test on the connected fixture | Tester sur l'appareil connecté
+Universum | Universe | Univers
+DMX-Adresse | DMX address | Adresse DMX
+Farbräder und CMY | Colour wheels and CMY | Roues de couleurs et CMJ
+Gobos und Prisma | Gobos and prism | Gobos et prisme
+Optik | Optics | Optique
+Weitere | More | Autres
+Feinkanal zum gewählten Kanal | Fine channel for the selected channel | Canal fin du canal sélectionné
+Freier Platz (ohne Funktion) | Free slot (no function) | Emplacement libre (sans fonction)
+%d  frei | %d  free | %d  libre
+ohne Funktion | no function | sans fonction
+%d  %s fein | %d  %s fine | %d  %s fin
+zu Kanal %d | for channel %d | du canal %d
+16 Bit | 16 bit | 16 bits
+%d Bereiche | %d ranges | %d plages
+Kanal %d | Channel %d | Canal %d
+Beginne links mit einer Vorlage (Blatt-Symbol) oder füge die Kanäle einzeln hinzu. | Start on the left with a template (sheet icon) or add the channels one by one. | Commencez à gauche avec un modèle (icône feuille) ou ajoutez les canaux un par un.
+Dieser Kanal liefert die Feinstufen für "%s". Einstellungen stehen bei Kanal %d. | This channel provides the fine steps for "%s". The settings are at channel %d. | Ce canal fournit les pas fins de « %s ». Les réglages se trouvent au canal %d.
+Dieser Platz hat keine Funktion. Er bleibt immer auf 0. Bei einem anderen Kanal kannst du ihn als Feinkanal eintragen. | This slot has no function. It always stays at 0. You can enter it as the fine channel of another channel. | Cet emplacement n'a pas de fonction. Il reste toujours à 0. Vous pouvez l'indiquer comme canal fin d'un autre canal.
+Grundstellung (0–100 %) | Default position (0–100 %) | Position de base (0–100 %)
+Grundstellung (0–255) | Default position (0–255) | Position de base (0–255)
+Neues Gerät | New fixture | Nouvel appareil
+Schließe das Gerät an und stelle seine Startadresse ein. | Connect the fixture and set its start address. | Connectez l'appareil et réglez son adresse de départ.
+Dieses Universum oder diese Adresse gibt es nicht. Richte zuerst einen DMX-Ausgang ein. | This universe or address does not exist. First set up a DMX output. | Cet univers ou cette adresse n'existe pas. Configurez d'abord une sortie DMX.
+Das Gerät folgt der Vorschau und dem Balken. | The fixture follows the preview and the bar. | L'appareil suit l'aperçu et la barre.
+Feinkanal | Fine channel | Canal fin
+Wähle zuerst einen Kanal aus, der noch keinen Feinkanal hat, zum Beispiel Pan. | First select a channel that has no fine channel yet, for example pan. | Sélectionnez d'abord un canal sans canal fin, par exemple Pan.
+Position | Position | Position
+Hier ist kein Platz. Verkleinere zuerst einen anderen Bereich. | There is no room here. First make another range smaller. | Pas de place ici. Réduisez d'abord une autre plage.
+8 bis 63 | 8 to 63 | 8 à 63
+Rad mit gleich großen Plätzen | Wheel with equal slots | Roue à positions égales
+Wie viele Plätze hat das Rad, und bei welchem Kanalwert endet der letzte? Zum Beispiel: 8 bis 63 | How many slots does the wheel have, and at which channel value does the last one end? For example: 8 to 63 | Combien de positions la roue a-t-elle, et à quelle valeur se termine la dernière ? Par exemple : 8 à 63
+Rad | Wheel | Roue
+Gib zwei Zahlen ein, zum Beispiel: 8 bis 63 | Enter two numbers, for example: 8 to 63 | Saisissez deux nombres, par exemple : 8 à 63
+Offen | Open | Ouvert
+Platz | Slot | Position
+Farbe des Bereichs | Colour of the range | Couleur de la plage
+Gobobild wählen | Choose gobo image | Choisir l'image gobo
+Die Änderungen am Gerät sind noch nicht gespeichert. | The changes to the fixture have not been saved yet. | Les modifications de l'appareil ne sont pas encore enregistrées.
+Verwerfen | Discard | Abandonner
+Weiter bearbeiten | Continue editing | Continuer
+Im geöffneten Projekt gibt es %d Geräte dieses Typs. Soll die Änderung auch dort gelten? Szenen behalten ihre Werte. | The open project contains %d fixtures of this type. Should the change apply there too? Scenes keep their values. | Le projet ouvert contient %d appareils de ce type. Appliquer aussi la modification au projet ? Les scènes gardent leurs valeurs.
+Projekt nicht ändern | Leave project unchanged | Ne pas modifier le projet
+
+# App.Dialogs
+OK
+Über PC_DIMMER | About PC_DIMMER | À propos de PC_DIMMER
+Version
+Lichtsteuerung für kleine Bühnen und Feste | Lighting control for small stages and events | Commande d'éclairage pour petites scènes et fêtes
+Freie Software unter der GNU General Public License | Free software under the GNU General Public License | Logiciel libre sous licence GNU GPL
+Schließen | Close | Fermer
+Lizenz lesen | Read licence | Lire la licence
+Suchen: Name oder Kategorie | Search: name or category | Rechercher : nom ou catégorie
+Es gibt noch nichts zum Auswählen. Lege zuerst unter "Programmieren" Szenen an. | There is nothing to choose from yet. First create scenes under "Programming". | Il n'y a encore rien à choisir. Créez d'abord des scènes sous « Programmation ».
+Szenen | Scenes | Scènes
+Sequenzen | Sequences | Séquences
+Effekte | Effects | Effets
+Cuelisten | Cue lists | Listes de cues
+Zeitleisten | Timelines | Timelines
+Audioszenen | Audio scenes | Scènes audio
+Musik|* | Music|* | Musique|*
+Kategorie (freiwillig, ordnet die Tasten) | Category (optional, sorts the buttons) | Catégorie (facultatif, classe les touches)
+Einblenden (Sekunden) | Fade in (seconds) | Fondu d'entrée (s)
+Ausblenden (Sekunden) | Fade out (seconds) | Fondu de sortie (s)
+Nur die gerade eingestellten Werte speichern | Save only the values set right now | Enregistrer seulement les valeurs réglées
+Das ganze sichtbare Bühnenbild speichern | Save everything visible on the stage | Enregistrer tout ce qui est visible sur le plateau
+Gib der Szene einen Namen. | Give the scene a name. | Donnez un nom à la scène.
+Die Zeiten müssen Zahlen zwischen 0 und 3600 sein, zum Beispiel 1,5. | The times must be numbers between 0 and 3600, for example 1.5. | Les durées doivent être des nombres entre 0 et 3600, par exemple 1,5.
+Kanäle | channels | canaux
+× %d Zellen = %d | × %d cells = %d | × %d cellules = %d
+Geräte hinzufügen | Add fixtures | Ajouter des appareils
+Suchen: Hersteller oder Gerät | Search: manufacturer or fixture | Rechercher : fabricant ou appareil
+Kein passendes Gerät. Mit "Neu" kannst du es selbst beschreiben. | No matching fixture. With "New" you can describe it yourself. | Aucun appareil correspondant. Avec « Nouveau », vous pouvez le décrire vous-même.
+Ändern | Edit | Modifier
+Kopie | Copy | Copie
+Eigenes Gerät löschen | Delete own fixture | Supprimer votre appareil
+Anzahl | Number | Nombre
+Gleich als Gruppe anlegen | Create as a group as well | Créer aussi un groupe
+Belegung des Universums (Anklicken setzt die Startadresse) | Universe usage (a click sets the start address) | Occupation de l'univers (un clic fixe l'adresse de départ)
+Hinzufügen | Add | Ajouter
+%s · %d Kanäle | %s · %d channels | %s · %d canaux
+Gerät löschen | Delete fixture | Supprimer l'appareil
+"%s" aus deiner Gerätebibliothek löschen? Projekte, die das Gerät schon benutzen, funktionieren weiter. | Delete "%s" from your fixture library? Projects that already use the fixture keep working. | Supprimer « %s » de votre bibliothèque ? Les projets qui utilisent déjà l'appareil continuent de fonctionner.
+Wähle links ein Gerät aus. | Select a fixture on the left. | Sélectionnez un appareil à gauche.
+Die Anzahl muss zwischen 1 und 200 liegen. | The number must be between 1 and 200. | Le nombre doit être compris entre 1 et 200.
+Gib einen Namen ein. | Enter a name. | Saisissez un nom.
+Das Universum muss mindestens 1 sein. | The universe must be at least 1. | L'univers doit être d'au moins 1.
+Die Adresse muss zwischen 1 und 512 liegen. | The address must be between 1 and 512. | L'adresse doit être comprise entre 1 et 512.
+Betroffene Geräte kommen automatisch an die nächste freie Stelle. | Affected fixtures are moved to the next free address automatically. | Les appareils concernés sont placés automatiquement à la prochaine adresse libre.
+Stelle am Gerät die DMX-Adresse %d ein. | Set the DMX address %d on the fixture. | Réglez l'adresse DMX %d sur l'appareil.
+Stelle an den Geräten die DMX-Adressen %d, %d%s ein. | Set the DMX addresses %d, %d%s on the fixtures. | Réglez les adresses DMX %d, %d%s sur les appareils.
+Bei nur einem Interface kann alles so bleiben. Mit fester Seriennummer bleibt die Zuordnung auch an einer anderen USB-Buchse gleich. | With a single interface everything can stay as it is. With a fixed serial number the assignment stays the same even on another USB port. | Avec une seule interface, rien à changer. Avec un numéro de série fixe, l'affectation reste la même sur une autre prise USB.
+Bei nur einem USB-Interface kann alles so bleiben, sonst wähle hier seinen Anschluss. Der Name steht auch im Geräte-Manager von Windows unter "Anschlüsse". | With a single USB interface everything can stay as it is, otherwise choose its port here. The name is also shown in the Windows Device Manager under "Ports". | Avec une seule interface USB, rien à changer, sinon choisissez ici son port. Le nom figure aussi dans le Gestionnaire de périphériques de Windows sous « Ports ».
+Art-Net
+Art-Net (Netzwerk) | Art-Net (network) | Art-Net (réseau)
+Die Art-Net-Adresse beginnt bei 0 und muss mit der Einstellung am Gerät übereinstimmen (Net × 256 + Subnet × 16 + Universe). | The Art-Net address starts at 0 and must match the setting on the device (Net × 256 + Subnet × 16 + Universe). | L'adresse Art-Net commence à 0 et doit correspondre au réglage de l'appareil (Net × 256 + Subnet × 16 + Universe).
+DE-Interface
+DE-Interface / FX5 (USB)
+Nodle U1
+Nodle U1 / R4S (USB)
+DMX4ALL
+DMX4ALL (USB oder seriell) | DMX4ALL (USB or serial) | DMX4ALL (USB ou série)
+Enttec Pro
+Enttec DMX USB Pro
+Enttec Open
+Enttec Open DMX USB
+Eurolite Pro
+Eurolite USB-DMX512-PRO
+Eurolite Pro 2
+Eurolite USB-DMX512-PRO MK2
+MiniDMX
+MiniDMX (seriell) | MiniDMX (serial) | MiniDMX (série)
+Ausgeschaltet | Switched off | Désactivée
+Läuft, %d Pakete gesendet | Running, %d packets sent | Active, %d paquets envoyés
+Verbindet … | Connecting … | Connexion …
+Nicht gestartet | Not started | Non démarrée
+DMX-Ausgänge | DMX outputs | Sorties DMX
+Noch kein Ausgang. Füge unten dein DMX-Interface hinzu. | No output yet. Add your DMX interface below. | Aucune sortie. Ajoutez votre interface DMX ci-dessous.
+Entfernen | Remove | Supprimer
+Ausgang eingeschaltet | Output switched on | Sortie activée
+IP-Adresse (255.255.255.255 = an alle) | IP address (255.255.255.255 = to all) | Adresse IP (255.255.255.255 = à tous)
+Im Netz suchen | Search network | Chercher (réseau)
+Ab Universum | From universe | Dès l'univers
+Anzahl Universen | Number of universes | Nombre d'univers
+Erste Art-Net-Adresse | First Art-Net address | 1re adresse Art-Net
+Automatisch | Automatic | Automatique
+(nicht angeschlossen) | (not connected) | (non connectée)
+Anschluss | Port | Port
+Neu suchen | Search again | Actualiser
+Interface
+Interfaces suchen | Find interfaces | Chercher
+Interface-Nummer | Interface number | N° d'interface
+Automatisch (nach Nummer) | Automatic (by number) | Automatique (par numéro)
+Dieser Ausgang hat eine eigene Zuordnung der Universen. Sie wird ersetzt, sobald du hier Universum, Anzahl oder Adresse änderst. | This output has its own universe mapping. It is replaced as soon as you change universe, number or address here. | Cette sortie a sa propre affectation des univers. Elle est remplacée dès que vous changez ici l'univers, le nombre ou l'adresse.
+Mit "Suchen" erscheinen hier die gefundenen Geräte. | Click "Search" to list the devices found here. | Avec « Chercher », les appareils trouvés apparaissent ici.
+Bitte prüfe die Zahlen: Universum und Anzahl beginnen bei 1 | Please check the numbers: universe and number start at 1 | Vérifiez les nombres : l'univers et le nombre commencent à 1
+, die Art-Net-Adresse bei 0. | , the Art-Net address at 0. | , l'adresse Art-Net à 0.
+, es sind höchstens 8 Interfaces möglich. | , at most 8 interfaces are possible. | , 8 interfaces au maximum.
+DMX-Ausgang ändern | Change DMX output | Modifier la sortie DMX
+DMX-Ausgang hinzufügen | Add DMX output | Ajouter une sortie DMX
+Ausgang "%s" entfernen | Remove output "%s" | Supprimer la sortie « %s »
+Suche läuft … | Searching … | Recherche …
+· Art-Net-Adresse | · Art-Net address | · adresse Art-Net
+Seriennummer | Serial number | Numéro de série
+Kein Interface gefunden. Ist es eingesteckt? | No interface found. Is it plugged in? | Aucune interface trouvée. Est-elle branchée ?
+Nichts gefunden. Ist das Gerät eingeschaltet und im selben Netz? Die Windows-Firewall kann die Antworten ebenfalls blockieren. | Nothing found. Is the device switched on and in the same network? The Windows firewall can also block the replies. | Aucun résultat. L'appareil est-il allumé et sur le même réseau ? Le pare-feu Windows peut aussi bloquer les réponses.
+
+# App.Flow
+Klicke mindestens zwei Punkte an | Click at least two points | Cliquez au moins deux points
+Wähle links einen Ablauf aus oder lege mit "Neu" einen an. | Select a playback on the left or create one with "New". | Sélectionnez un enchaînement à gauche ou créez-en un avec « Nouveau ».
+Sequenz: Szenen laufen nacheinander ab. | Sequence: scenes run one after the other. | Séquence : les scènes se succèdent.
+Fertiger Effekt: Feuer, Kerze, Gewitter und mehr mit einem Klick. | Ready-made effect: fire, candle, thunderstorm and more with one click. | Effet prêt à l'emploi : feu, bougie, orage et plus en un clic.
+Bewegung und Effekt: Kreise mit Moving Heads, Helligkeits- und Farbwellen. | Movement and effect: circles with moving heads, waves of brightness and colour. | Mouvement et effet : cercles avec des lyres, vagues de luminosité et de couleur.
+Lichtpunkte: farbige Punkte auf der Bühne färben die Geräte in ihrer Nähe. | Light points: coloured points on the stage tint the fixtures near them. | Points lumineux : des points colorés sur le plateau teintent les appareils proches.
+Cueliste: der Ablauf einer Vorstellung, Taste für Taste. | Cue list: the course of a performance, key by key. | Liste de cues : le déroulement d'un spectacle, touche après touche.
+Zeitleiste: Licht passend zur Musik, wie in einem Schnittprogramm. | Timeline: light to match the music, as in a video editor. | Timeline : la lumière calée sur la musique, comme dans un logiciel de montage.
+Audioszene: spielt eine Audiodatei ab, ohne das Licht zu verändern. | Audio scene: plays an audio file without changing the light. | Scène audio : lit un fichier audio sans modifier la lumière.
+Starten | Start | Lancer
+Kategorie | Category | Catégorie
+Einblenden (s) | Fade in (s) | Entrée (s)
+Einblenden | Fade in | Fondu d'entrée
+Ausblenden (s) | Fade out (s) | Sortie (s)
+Ausblenden | Fade out | Fondu de sortie
+Auswahl übernehmen | Use selection | Prendre la sélection
+Zeigen | Show | Montrer
+Alle | All | Tous
+Noch keine Schritte. "Szenen" fügt fertige Szenen als Schritte ein, "Werte" speichert, was gerade direkt eingestellt ist. | No steps yet. "Scenes" adds existing scenes as steps, "Values" stores what is set manually right now. | Aucun pas. « Scènes » ajoute des scènes existantes comme pas, « Valeurs » enregistre ce qui est réglé à la main.
+Werte | Values | Valeurs
+Schritt bearbeiten | Edit step | Modifier le pas
+Schritt ersetzen | Replace step | Remplacer le pas
+Überblenden (s) | Fade (s) | Fondu (s)
+Halten (s) | Hold (s) | Maintien (s)
+Dauer (Schläge) | Length (beats) | Durée (temps)
+Reihenfolge | Order | Ordre
+Vorwärts,Rückwärts,"Hin und her",Zufällig | Forwards,Backwards,"Back and forth",Random | Avant,Arrière,Aller-retour,Aléatoire
+Durchläufe (0 = endlos) | Runs (0 = endless) | Passages (0 = sans fin)
+Durchläufe | Runs | Passages
+Geschwindigkeit | Speed | Vitesse
+Dem Takt folgen | Follow the beat | Suivre le rythme
+Helligkeit | Brightness | Luminosité
+Stimmung | Mood | Ambiance
+Eigene Figur: Klick setzt einen Punkt, Ziehen verschiebt, Rechtsklick entfernt | Own shape: a click adds a point, dragging moves it, a right-click removes it | Figure libre : un clic ajoute un point, glisser le déplace, un clic droit le supprime
+Größe Pan | Pan size | Amplitude pan
+Größe Tilt | Tilt size | Amplitude tilt
+Feste Mitte statt aktueller Position | Fixed centre instead of current position | Centre fixe au lieu de la position actuelle
+Mitte | Centre | Centre
+Mitte Pan | Pan centre | Centre pan
+Mitte Tilt | Tilt centre | Centre tilt
+Dunkelster Wert | Darkest value | Valeur minimale
+Hellster Wert | Brightest value | Valeur maximale
+Geräte dafür einschalten (Dimmer auf) | Switch the fixtures on (dimmer up) | Allumer les appareils (dimmer ouvert)
+Einschalten | Switch on | Allumer
+Versatz zwischen den Geräten | Offset between the fixtures | Décalage entre les appareils
+Versatz | Offset | Décalage
+Umlauf (s) | Cycle (s) | Cycle (s)
+Umlauf | Cycle | Cycle
+in Schlägen | in beats | en temps
+Gespiegelt (Flügel) | Mirrored (wings) | En miroir (ailes)
+Spiegeln | Mirror | Miroir
+Rückwärts | Backwards | Sens inverse
+Richtung | Direction | Sens
+Alle Geräte gleich | All fixtures the same | Tous identiques
+Gleichlauf | In unison | Synchronisme
+Stärke | Strength | Force
+Wie weit die Lampen dabei dunkler werden | How far the lamps get darker | De combien les lampes s'assombrissent
+Tempo | Tempo | Tempo
+Dauer (s) | Duration (s) | Durée (s)
+Dauer | Duration | Durée
+Lege mit "Lichtpunkt" einen Punkt an und ziehe ihn auf der Bühne umher. | Create a point with "Light point" and drag it around the stage. | Créez un point avec « Point lumineux » et déplacez-le sur le plateau.
+Lichtpunkt | Light point | Point lumineux
+Reichweite | Reach | Portée
+Weiß dazu | Add white | Ajout de blanc
+Amber dazu | Add amber | Ajout d'ambre
+Starte alles, was im ersten Bild laufen soll, und klicke dann auf "Bild aufnehmen". Danach stellst du das nächste Bild ein und nimmst es auf. | Start everything that should run in the first look, then click "Record look". Then set up the next look and record it. | Lancez tout ce qui doit être actif dans le premier état, puis cliquez sur « Enregistrer l'état ». Réglez ensuite l'état suivant et enregistrez-le.
+Bild aufnehmen | Record look | Enregistrer l'état
+Inhalt wählen … | Choose content … | Contenu …
+Cue ersetzen | Replace cue | Remplacer le cue
+Name des Cues | Name of the cue | Nom du cue
+Stichwort / Notiz | Cue word / note | Réplique / note
+wie die Szenen | as in the scenes | comme les scènes
+Automatisch weiter nach (s) | Continue after (s) | Suite auto après (s)
+wartet auf GO | waits for GO | attend GO
+Nach dem letzten Cue wieder von vorn beginnen | Start again after the last cue | Recommencer après le dernier cue
+Wiederholen | Redo | Rétablir
+Im Bereich "Show" schaltet GO oder die Leertaste zum nächsten Cue. | Under "Show", GO or the space bar moves to the next cue. | Sous « Spectacle », GO ou la barre d'espace passe au cue suivant.
+Austauschen … | Replace … | Remplacer …
+Beginn | Start | Début
+Länge | Length | Longueur
+Beginn in der Datei | Start within the file | Début dans le fichier
+Lautstärke | Volume | Volume
+Takt der Musik | Beat of the music | Rythme de la musique
+Takt erkennen | Detect beat | Détecter
+Tempo (BPM) | Tempo (BPM) | Tempo (BPM)
+kein Takt | no beat | aucun
+Erster Schlag | First beat | Premier temps
+Schläge je Takt | Beats per bar | Temps / mesure
+Timecode
+Folgt MIDI-Timecode (MTC) | Follows MIDI timecode (MTC) | Suit le timecode MIDI (MTC)
+Timecode am Anfang | Timecode at start | Timecode au début
+Ton | Sound | Son
+Lautstärke der ganzen Zeitleiste | Volume of the whole timeline | Volume de toute la timeline
+Gesamtlautstärke | Overall volume | Volume général
+Ausgabe über (dieser Rechner) | Output device (this computer) | Sortie audio (cet ordinateur)
+Licht früher (ms) | Light early (ms) | Avance (ms)
+Gleicht träge Scheinwerfer oder eine verzögerte Tonanlage aus; negativ = später | Compensates for slow fixtures or a delayed sound system; negative = later | Compense des projecteurs lents ou une sono retardée ; négatif = plus tard
+Datei | File | Fichier
+Datei wählen … | Choose file … | Choisir …
+Grundlautstärke | Base volume | Volume de base
+Panorama (links / rechts) | Panorama (left / right) | Panorama (gauche / droite)
+Panorama | Panorama | Panorama
+Die Szene spielt die Datei einmal ab und ändert kein Licht. Sie lässt sich starten wie jede andere Szene: im Bereich "Show", in Cuelisten und über die Fernbedienung. | The scene plays the file once and does not change any light. It can be started like any other scene: under "Show", in cue lists and by remote control. | La scène lit le fichier une fois sans modifier la lumière. Elle se lance comme toute autre scène : sous « Spectacle », dans les listes de cues et par télécommande.
+noch keine Datei | no file yet | pas encore de fichier
+Kein Block markiert | No block selected | Aucun bloc sélectionné
+%d Blöcke | %d blocks | %d blocs
+Der MIDI-Eingang muss unter "Fernbedienung" eingeschaltet sein. Nach dem Starten wartet die Zeitleiste auf den Timecode. | The MIDI input must be switched on under "Remote control". After starting, the timeline waits for the timecode. | L'entrée MIDI doit être activée sous « Télécommande ». Après le lancement, la timeline attend le timecode.
+Die Zeitleiste läuft nach ihrer eigenen Uhr. | The timeline runs on its own clock. | La timeline suit sa propre horloge.
+Szene oder Ablauf | Scene or playback | Scène ou enchaînement
+Block austauschen | Replace block | Remplacer le bloc
+Standardgerät von Windows | Windows default device | Périphérique par défaut de Windows
+%s Schläge | %s beats | %s temps
+%s s überblenden, %s s halten | %s s fade, %s s hold | %s s fondu, %s s maintien
+Durchlauf: %.1f s | One run: %.1f s | Un passage : %.1f s
+und bleibt so (Vorschau schneller) | and stays like that (preview is faster) | et reste ainsi (aperçu accéléré)
+Wirkt auf alle Geräte | Applies to all fixtures | S'applique à tous les appareils
+Wirkt auf %d Geräte | Applies to %d fixtures | S'applique à %d appareils
+Beenden | Stop | Arrêter
+Szenen als Schritte einfügen | Insert scenes as steps | Insérer des scènes comme pas
+Art | Type | Type
+Form | Shape | Forme
+Figur | Figure | Figure
+Farben | Colours | Couleurs
+Wähle zuerst auf der Bühne die Geräte aus. | First select the fixtures on the stage. | Sélectionnez d'abord les appareils sur le plateau.
+Geräte | Fixtures | Appareils
+Punkt | Point | Point
+Lichtpunkt verschieben | Move light point | Déplacer le point lumineux
+Was läuft in diesem Cue? | What runs in this cue? | Qu'est-ce qui est actif dans ce cue ?
+Inhalt des Cues | Content of the cue | Contenu du cue
+Lauflicht-Assistent | Chaser wizard | Assistant chenillard
+Muster | Pattern | Motif
+Gleichzeitig an | On at once | Allumés ensemble
+Farben (Klick ändert, Rechtsklick entfernt) | Colours (click changes, right-click removes) | Couleurs (clic : modifier, clic droit : supprimer)
+Hintergrund | Background | Fond
+Leer = dunkel | Empty = dark | Vide = éteint
+Überblenden (Sekunden) | Fade (seconds) | Fondu (secondes)
+Halten (Sekunden) | Hold (seconds) | Maintien (secondes)
+LED-Leisten Feld für Feld ansteuern | Control LED bars cell by cell | Commander les barres LED cellule par cellule
+Anlegen und starten | Create and start | Créer et lancer
+Gib dem Lauflicht einen Namen. | Give the chaser a name. | Donnez un nom au chenillard.
+Die Zeiten müssen Zahlen zwischen 0 und 3600 sein, zum Beispiel 0,5. | The times must be numbers between 0 and 3600, for example 0.5. | Les durées doivent être des nombres entre 0 et 3600, par exemple 0,5.
+"Gleichzeitig an" muss mindestens 1 sein. | "On at once" must be at least 1. | « Allumés ensemble » doit être d'au moins 1.
+Wähle zuerst auf der Bühne die Geräte für das Lauflicht aus. Mit gedrückter Maustaste kannst du mehrere einrahmen. | First select the fixtures for the chaser on the stage. Hold the mouse button and drag to frame several. | Sélectionnez d'abord sur le plateau les appareils du chenillard. Glissez avec la souris pour en encadrer plusieurs.
+Lauflicht | Chaser | Chenillard
+Für die %d ausgewählten Geräte | For the %d selected fixtures | Pour les %d appareils sélectionnés
+
+# App.MainForm
+PC_DIMMER-Projekt (*.pcd6)|*.pcd6 | PC_DIMMER project (*.pcd6)|*.pcd6 | Projet PC_DIMMER (*.pcd6)|*.pcd6
+PC_DIMMER-Projekte (*.pcd6, *.pcdproj)|*.pcd6;*.pcdproj;*.pcdbkup| | PC_DIMMER projects (*.pcd6, *.pcdproj)|*.pcd6;*.pcdproj;*.pcdbkup| | Projets PC_DIMMER (*.pcd6, *.pcdproj)|*.pcd6;*.pcdproj;*.pcdbkup|
+|Projekt aus Version 4 (*.pcdproj, *.pcdbkup)|*.pcdproj;*.pcdbkup | |Project from version 4 (*.pcdproj, *.pcdbkup)|*.pcdproj;*.pcdbkup | |Projet de la version 4 (*.pcdproj, *.pcdbkup)|*.pcdproj;*.pcdbkup
+Einrichten | Setup | Installation
+Programmieren | Programming | Programmation
+Abläufe | Playbacks | Enchaînements
+Show | Show | Spectacle
+Neues Projekt (Strg+N) | New project (Ctrl+N) | Nouveau projet (Ctrl+N)
+Projekt öffnen (Strg+O) | Open project (Ctrl+O) | Ouvrir un projet (Ctrl+O)
+Speichern (Strg+S), mit Umschalt unter neuem Namen | Save (Ctrl+S), with Shift under a new name | Enregistrer (Ctrl+S), avec Maj sous un nouveau nom
+Alle laufenden Szenen und Abläufe ausblenden | Fade out all running scenes and playbacks | Éteindre en fondu toutes les scènes et tous les enchaînements actifs
+Ausgänge | Outputs | Sorties
+DMX-Ausgänge einrichten | Set up DMX outputs | Configurer les sorties DMX
+Fernbedienung: Handy, MIDI, X-Touch und Stream Deck | Remote control: phone, MIDI, X-Touch and Stream Deck | Télécommande : téléphone, MIDI, X-Touch et Stream Deck
+Kanalübersicht: alle DMX-Werte der Universen (F8) | Channel overview: all DMX values of the universes (F8) | Vue des canaux : toutes les valeurs DMX des univers (F8)
+Gesamthelligkeit (Grandmaster) | Master level (grandmaster) | Intensité générale (grand master)
+Alles dunkel, solange eingeschaltet (F12) | Everything dark while switched on (F12) | Tout éteint tant que c'est activé (F12)
+Gerät hinzufügen | Add fixture | Ajouter un appareil
+Ausgewählte Geräte löschen (Entf) | Delete selected fixtures (Del) | Supprimer les appareils sélectionnés (Suppr)
+Füge zuerst deine Scheinwerfer hinzu. Danach kannst du sie rechts auf der Bühne an ihren Platz ziehen. | First add your fixtures. Then you can drag them to their place on the stage on the right. | Ajoutez d'abord vos projecteurs. Vous pourrez ensuite les placer à droite sur le plateau.
+Gruppe löschen | Delete group | Supprimer le groupe
+Werte bearbeiten | Edit values | Modifier les valeurs
+Name und Zeiten … | Name and times … | Nom et durées …
+Gruppen | Groups | Groupes
+Ausgewählte Geräte als Gruppe speichern | Save selected fixtures as a group | Enregistrer les appareils sélectionnés comme groupe
+Wähle Geräte aus und lege mit + eine Gruppe an. | Select fixtures and create a group with +. | Sélectionnez des appareils et créez un groupe avec +.
+Als Szene speichern | Save as scene | Enregistrer comme scène
+nur selektierte Geräte | selected fixtures only | appareils sélectionnés seulement
+Beim Speichern und Aktualisieren zählen nur die Geräte, die gerade ausgewählt sind | When saving and updating, only the currently selected fixtures count | À l'enregistrement et à la mise à jour, seuls comptent les appareils sélectionnés
+Szene aktualisieren | Update scene | Mettre à jour la scène
+Einstellungen loslassen | Release settings | Libérer les réglages
+Beendet die direkte Bedienung, laufende Szenen sind wieder zu sehen | Ends manual control, running scenes are visible again | Termine la commande manuelle, les scènes actives sont de nouveau visibles
+Werte der markierten Szene zum Bearbeiten laden | Load the values of the selected scene for editing | Charger les valeurs de la scène sélectionnée pour les modifier
+Name, Kategorie und Zeiten | Name, category and times | Nom, catégorie et durées
+Markierte Szene löschen | Delete selected scene | Supprimer la scène sélectionnée
+Stelle rechts Farben und Positionen ein und speichere sie als Szene. | Set colours and positions on the right and save them as a scene. | Réglez à droite les couleurs et les positions, puis enregistrez-les comme scène.
+Drehung (°) | Rotation (°) | Rotation (°)
+Dimmkurve | Dimmer curve | Courbe du dimmer
+Pan umkehren | Invert pan | Inverser pan
+Tilt umkehren | Invert tilt | Inverser tilt
+Bewegungsbereich | Movement zone | Zone de mouvement
+Kalibrieren … | Calibrate … | Calibrer …
+Bewegung auf vier Eckpunkte eingrenzen, der Scheinwerfer fährt dabei mit | Limit the movement to four corners, the fixture follows as you go | Limiter le mouvement à quatre coins, le projecteur suit en direct
+Gerätetyp bearbeiten | Edit fixture type | Modifier le type d'appareil
+Fertiger Effekt: Feuer, Gewitter, Sterne … | Ready-made effect: fire, thunderstorm, stars … | Effet prêt à l'emploi : feu, orage, étoiles …
+Lauflicht-Assistent … | Chaser wizard … | Assistant chenillard …
+Leere Sequenz | Empty sequence | Séquence vide
+Bewegung oder Effekt | Movement or effect | Mouvement ou effet
+Lichtpunkte (Knotensteuerung) | Light points | Points lumineux
+Zeitleiste mit Musik | Timeline with music | Timeline avec musique
+Audioszene (nur Ton) … | Audio scene (sound only) … | Scène audio (son seul) …
+Markierten Ablauf kopieren | Copy selected playback | Copier l'enchaînement sélectionné
+Markierten Ablauf löschen (Entf) | Delete selected playback (Del) | Supprimer l'enchaînement sélectionné (Suppr)
+Takt (BPM) | Beat (BPM) | BPM
+Tippen | Tap | Taper
+Im Takt der Musik antippen | Tap to the beat of the music | Taper au rythme de la musique
+Hier entstehen Lauflichter, Bewegungen, Effekte, Cuelisten und Audioszenen. Wähle auf der Bühne Geräte aus und klicke auf "Neu". | This is the place for chasers, movements, effects, cue lists and audio scenes. Select fixtures on the stage and click "New". | C'est ici que naissent chenillards, mouvements, effets, listes de cues et scènes audio. Sélectionnez des appareils sur le plateau et cliquez sur « Nouveau ».
+Bewegungen und Effekte | Movements and effects | Mouvements et effets
+Rückgängig: | Undo: | Annuler :
+(Strg+Z) | (Ctrl+Z) | (Ctrl+Z)
+Wiederholen: | Redo: | Rétablir :
+(Strg+Y) | (Ctrl+Y) | (Ctrl+Y)
+Wähle ein Gerät aus, um Adresse und Eigenschaften zu ändern. | Select a fixture to change its address and properties. | Sélectionnez un appareil pour modifier son adresse et ses propriétés.
+ganzer Bereich | full range | amplitude entière
+%s %s, %d Kanäle | %s %s, %d channels | %s %s, %d canaux
+Drehung, Dimmkurve und Umkehrung gelten für alle ausgewählten Geräte. | Rotation, dimmer curve and inversion apply to all selected fixtures. | La rotation, la courbe et l'inversion s'appliquent à tous les appareils sélectionnés.
+Gerätetyp geändert. Er steht auch in deiner Gerätebibliothek. | Fixture type changed. It is also in your fixture library. | Type d'appareil modifié. Il figure aussi dans votre bibliothèque.
+Gerät umbenennen | Rename fixture | Renommer l'appareil
+Adresse nicht möglich: Das Gerät braucht %d Kanäle und muss zwischen 1 und %d beginnen. | Address not possible: the fixture needs %d channels and must start between 1 and %d. | Adresse impossible : l'appareil occupe %d canaux et doit commencer entre 1 et %d.
+DMX-Adresse ändern | Change DMX address | Modifier l'adresse DMX
+Gerät drehen | Rotate fixture | Pivoter l'appareil
+Geräteeigenschaften ändern | Change fixture properties | Modifier les propriétés de l'appareil
+Für diese Geräte ist "%s" noch nicht angelegt, sie bleiben unverändert: %s | "%s" has not been created for these fixtures yet, they stay unchanged: %s | « %s » n'existe pas encore pour ces appareils, ils restent inchangés : %s
+Aktiv: %d   ·   Direkt eingestellte Werte: %d   ·   Universen: %d | Active: %d   ·   Manual values: %d   ·   Universes: %d | Actifs : %d   ·   Valeurs manuelles : %d   ·   Univers : %d
+Ziehen verschiebt Geräte · Mausrad zoomt · rechte Maustaste bewegt die Ansicht · Doppelklick zeigt alles | Drag to move fixtures · Mouse wheel zooms · Right mouse button moves the view · Double-click shows everything | Glisser déplace les appareils · Molette : zoom · Bouton droit : déplacer la vue · Double-clic : tout afficher
+Geräte anklicken oder mit der Maus einrahmen · Strg fügt hinzu · Alt wählt einzelne Pixel · Strg+A wählt alle | Click fixtures or frame them with the mouse · Ctrl adds · Alt selects single pixels · Ctrl+A selects all | Cliquer les appareils ou les encadrer · Ctrl ajoute · Alt choisit des pixels · Ctrl+A sélectionne tout
+Blöcke ziehen · Ränder ändern die Länge, die runden Anfasser das Ein- und Ausblenden · Mausrad zoomt · rechte Maustaste: Menü und Verschieben | Drag blocks · Edges change the length, the round handles the fades · Mouse wheel zooms · Right mouse button: menu and panning | Glisser les blocs · Bords : longueur, poignées rondes : fondus · Molette : zoom · Bouton droit : menu et déplacement
+Klick auf das Dreieck startet und beendet · Änderungen wirken sofort, auch während der Ablauf läuft | Click the triangle to start and stop · Changes take effect at once, even while running | Un clic sur le triangle lance et arrête · Les modifications agissent aussitôt, même en marche
+Eine Taste startet, ein zweiter Druck beendet · Leertaste schaltet die Cueliste weiter | One press of a button starts, a second press stops · The space bar moves the cue list on | Une pression lance, une seconde arrête · La barre d'espace fait avancer la liste de cues
+Ausgang gestört | Output error | Sortie en erreur
+Ausgabe läuft | Output running | Sortie active
+Kein Ausgang | No output | Aucune sortie
+Gespeichert: | Saved: | Enregistré :
+Das Projekt wurde geändert. Möchtest du es vorher speichern? | The project has been changed. Do you want to save it first? | Le projet a été modifié. Voulez-vous d'abord l'enregistrer ?
+Nicht speichern | Do not save | Ne pas enregistrer
+Projekt aus Version 4 übernommen | Project imported from version 4 | Projet de la version 4 importé
+Hinweise zum Projekt | Notes on the project | Remarques sur le projet
+Gerätebibliothek | Fixture library | Bibliothèque d'appareils
+PC_DIMMER wurde beim letzten Mal nicht richtig beendet. Möchtest du die automatische Sicherung wiederherstellen? | PC_DIMMER was not closed properly last time. Do you want to restore the automatic backup? | PC_DIMMER n'a pas été fermé correctement la dernière fois. Voulez-vous restaurer la sauvegarde automatique ?
+Wiederherstellen | Restore | Restaurer
+Musik gehört in den Bereich "Abläufe": Dort entsteht aus jeder Datei eine Audioszene. | Music belongs under "Playbacks": there every file becomes an audio scene. | La musique se place sous « Enchaînements » : chaque fichier y devient une scène audio.
+Gruppe | Group | Groupe
+Wähle zuerst auf der Bühne die Geräte für die Gruppe aus. | First select the fixtures for the group on the stage. | Sélectionnez d'abord sur le plateau les appareils du groupe.
+Name der Gruppe | Name of the group | Nom du groupe
+Nur selektierte Geräte | Selected fixtures only | Appareils sélectionnés seulement
+Es ist kein Gerät ausgewählt. Wähle zuerst die Geräte aus, die in die Szene sollen, oder schalte "nur selektierte Geräte" aus. | No fixture is selected. First select the fixtures that belong in the scene, or switch off "selected fixtures only". | Aucun appareil n'est sélectionné. Sélectionnez d'abord ceux de la scène ou désactivez « appareils sélectionnés seulement ».
+Szene nur mit den ausgewählten Geräten gespeichert. Die Einstellungen bleiben aktiv, bis du sie loslässt. | Scene saved with the selected fixtures only. The settings stay active until you release them. | Scène enregistrée avec les seuls appareils sélectionnés. Les réglages restent actifs jusqu'à ce que vous les libériez.
+Szene gespeichert. Die Einstellungen bleiben aktiv, bis du sie loslässt. | Scene saved. The settings stay active until you release them. | Scène enregistrée. Les réglages restent actifs jusqu'à ce que vous les libériez.
+Szene aktualisiert, nur mit den ausgewählten Geräten. | Scene updated, with the selected fixtures only. | Scène mise à jour, avec les seuls appareils sélectionnés.
+Szene aktualisiert. | Scene updated. | Scène mise à jour.
+Geräte mit Schloss sind von Hand eingestellt und folgen nicht. Ein Klick auf das Schloss gibt das Gerät frei. | Fixtures with a lock are set manually and do not follow. Click the lock to release the fixture. | Les appareils avec un cadenas sont réglés à la main et ne suivent pas. Un clic sur le cadenas libère l'appareil.
+
+# App.Midi
+Ein anderes Programm benutzt das Gerät. | Another program is using the device. | Un autre programme utilise l'appareil.
+Das Gerät lässt sich nicht öffnen (Fehler %d). | The device cannot be opened (error %d). | Impossible d'ouvrir l'appareil (erreur %d).
+
+# App.Moods
+Fertiger Effekt | Ready-made effect | Effet prêt à l'emploi
+Dafür ist mindestens ein Gerät mit Dimmer oder Farbmischung nötig. | This needs at least one fixture with a dimmer or colour mixing. | Il faut au moins un appareil avec dimmer ou mélange de couleurs.
+Es ist nichts ausgewählt, der Effekt gilt deshalb für alle Lampen. Ein Klick startet ihn sofort. | Nothing is selected, so the effect applies to all lamps. A click starts it immediately. | Rien n'est sélectionné, l'effet s'applique donc à toutes les lampes. Un clic le lance aussitôt.
+Für das ausgewählte Gerät. Ein Klick startet den Effekt sofort. | For the selected fixture. A click starts the effect immediately. | Pour l'appareil sélectionné. Un clic lance l'effet aussitôt.
+Für die %d ausgewählten Geräte. Ein Klick startet den Effekt sofort. | For the %d selected fixtures. A click starts the effect immediately. | Pour les %d appareils sélectionnés. Un clic lance l'effet aussitôt.
+
+# App.Panel
+Ein- und ausschalten | Switch on and off | Activer et désactiver
+Nur solange gedrückt | Only while held | Seulement tant que maintenu
+Starten und alles andere beenden | Start and stop everything else | Lancer et arrêter tout le reste
+Regler (Helligkeit bzw. Stärke) | Fader (brightness or strength) | Curseur (luminosité ou force)
+Cueliste: GO | Cue list: GO | Liste de cues : GO
+Cueliste: zurück | Cue list: back | Liste de cues : retour
+Takt antippen | Tap the beat | Taper le rythme
+Gesamthelligkeit | Master level | Intensité générale
+Taste belegen | Assign button | Affecter la touche
+Beschriftung (leer = Name) | Label (empty = name) | Libellé (vide = nom)
+keine Farbe | no colour | aucune couleur
+Taste entfernen | Remove button | Supprimer la touche
+nicht nötig | not needed | non nécessaire
+Auswählen … | Choose … | Choisir …
+Farbe der Taste | Colour of the button | Couleur de la touche
+Seite des Kontrollpanels | Page of the control panel | Page du panneau de contrôle
+Spalten | Columns | Colonnes
+Zeilen | Rows | Lignes
+Gib der Seite einen Namen. | Give the page a name. | Donnez un nom à la page.
+Möglich sind 1 bis %d Spalten und 1 bis %d Zeilen. | Possible are 1 to %d columns and 1 to %d rows. | Possible : 1 à %d colonnes et 1 à %d lignes.
+Taste verschieben | Move button | Déplacer la touche
+Neue Seite anlegen | Create new page | Créer une page
+Name und Raster der Seite | Name and grid of the page | Nom et grille de la page
+Seite löschen | Delete page | Supprimer la page
+Tasten einrichten: Klick belegt, Ziehen verschiebt | Set up buttons: click assigns, dragging moves | Configurer les touches : un clic affecte, glisser déplace
+Nächster Cue (Leertaste) | Next cue (space bar) | Cue suivant (barre d'espace)
+Cueliste beenden | Stop cue list | Arrêter la liste de cues
+Hier erscheinen deine Szenen und Abläufe als große Tasten. Lege sie unter "Programmieren" und "Abläufe" an. | Your scenes and playbacks appear here as large buttons. Create them under "Programming" and "Playbacks". | Vos scènes et enchaînements apparaissent ici sous forme de grandes touches. Créez-les sous « Programmation » et « Enchaînements ».
+Seite | Page | Page
+Kontrollpanel | Control panel | Panneau de contrôle
+Name der neuen Seite | Name of the new page | Nom de la nouvelle page
+Seite des Kontrollpanels ändern | Change page of the control panel | Modifier la page du panneau de contrôle
+Diese Cueliste ist noch leer. | This cue list is still empty. | Cette liste de cues est encore vide.
+Unter "Abläufe" kannst du Bilder aufnehmen. | You can record looks under "Playbacks". | Vous pouvez enregistrer des états sous « Enchaînements ».
+Bereit | Ready | Prêt
+Ende der Liste | End of the list | Fin de la liste
+Als Nächstes: | Next: | Suivant :
+weiter in %.1f s | continues in %.1f s | suite dans %.1f s
+
+# App.Remote
+Pult-Taste | Console button | Touche du pupitre
+Taste %s | Button %s | Touche %s
+Regler %s | Fader %s | Curseur %s
+Motorregler | Motor fader | Curseur motorisé
+Programm %s | Program %s | Programme %s
+(Kanal %s) | (channel %s) | (canal %s)
+
+# App.RemoteDialog
+Eigenschaft von Geräten | Property of fixtures | Propriété d'appareils
+Weise einem Regler oder einer Taste eine Funktion zu: „Anlernen“ drücken und ihn einmal bewegen. | Assign a function to a fader or button: press “Learn” and move it once. | Affecter une fonction à un curseur ou une touche : cliquer sur « Apprendre » et l'actionner une fois.
+Zuordnung | Assignment | Affectation
+Eigenschaft | Property | Propriété
+Gilt für | Applies to | S'applique à
+die gerade ausgewählten Geräte | the currently selected fixtures | les appareils actuellement sélectionnés
+Endlosregler (meldet nur Schritte) | Endless encoder (sends steps only) | Encodeur sans fin (n'envoie que des pas)
+auswählen … | choose … | choisir …
+Bitte wähle noch eine Szene oder einen Ablauf aus. | Please choose a scene or a playback as well. | Choisissez encore une scène ou un enchaînement.
+der Gruppe | of group | du groupe
+der ausgewählten Geräte | of the selected fixtures | des appareils sélectionnés
+Handy und Tablet | Phone and tablet | Téléphone et tablette
+MIDI-Geräte | MIDI devices | Appareils MIDI
+Stream Deck
+TRACK
+Regler zeigen die Eigenschaften der ausgewählten Geräte | Faders show the properties of the selected fixtures | Les curseurs montrent les propriétés des appareils sélectionnés
+PAN
+ein Regler je Gerät | one fader per fixture | un curseur par appareil
+EQ
+ein Regler je Gruppe | one fader per group | un curseur par groupe
+SEND
+ein Regler je Szene oder Ablauf | one fader per scene or playback | un curseur par scène ou enchaînement
+PLUG-IN
+ein Regler je Taste des Kontrollpanels | one fader per button of the control panel | un curseur par touche du panneau de contrôle
+Drehknopf | Rotary knob | Encodeur
+fein einstellen, drücken = loslassen | fine adjustment, press = release | réglage fin, appuyer = libérer
+REC / SOLO / MUTE
+solange gedrückt 100 % / 66 % / 33 % | 100 % / 66 % / 33 % while held | 100 % / 66 % / 33 % tant que maintenu
+SELECT
+0 %, Gerät auswählen bzw. Ablauf starten | 0 %, select fixture or start playback | 0 %, sélectionner l'appareil ou lancer
+BANK / CHANNEL
+acht bzw. einen Zug weiter | move by eight or by one strip | avancer de huit voies ou d'une voie
+Jogwheel | Jog wheel | Molette
+nächstes oder voriges Gerät | next or previous fixture | appareil suivant ou précédent
+MAIN-Regler | MAIN fader | Curseur MAIN
+PLAY / REWIND
+Cueliste: GO / zurück | Cue list: GO / back | Liste de cues : GO / retour
+STOP
+alles beenden | stop everything | tout arrêter
+F1 bis F8 | F1 to F8 | F1 à F8
+die ersten acht Tasten des Kontrollpanels | the first eight buttons of the control panel | les huit premières touches du panneau de contrôle
+GLOBAL / CANCEL
+alle Geräte auswählen / direkte Werte löschen | select all fixtures / clear manual values | sélectionner tous les appareils / effacer les valeurs manuelles
+CLICK / UNDO
+Takt antippen / Rückgängig | Tap the beat / undo | Taper le rythme / annuler
+Fernbedienung | Remote control | Télécommande
+Bedienung im Browser erlauben | Allow control from a browser | Autoriser la commande par navigateur
+Handy oder Tablet mit demselben WLAN verbinden und den Code mit der Kamera öffnen. Oder die Adresse im Browser eintippen und mit der PIN anmelden. | Connect a phone or tablet to the same Wi-Fi and open the code with the camera. Or type the address into the browser and log in with the PIN. | Connectez un téléphone ou une tablette au même Wi-Fi et ouvrez le code avec l'appareil photo. Ou saisissez l'adresse dans le navigateur et le code PIN.
+Adresse | Address | Adresse
+Neue PIN | New PIN | Nouveau PIN
+Auf diesem PC öffnen | Open on this PC | Ouvrir sur ce PC
+Netzwerkanschluss dieses PCs | Network connection of this PC | Connexion réseau de ce PC
+Beim ersten Einschalten fragt Windows, ob PC_DIMMER im Netzwerk erreichbar sein darf. Bitte für „private Netzwerke“ erlauben. Mit einer neuen PIN müssen sich alle Geräte neu anmelden. | The first time, Windows asks whether PC_DIMMER may be reached in the network. Please allow it for “private networks”. With a new PIN all devices have to log in again. | La première fois, Windows demande si PC_DIMMER peut être joint sur le réseau. Autorisez-le pour les « réseaux privés ». Avec un nouveau PIN, tous les appareils doivent se reconnecter.
+Kein MIDI-Gerät angeschlossen. Neue Geräte erscheinen hier von selbst. | No MIDI device connected. New devices appear here automatically. | Aucun appareil MIDI connecté. Les nouveaux appareils apparaissent ici d'eux-mêmes.
+Verwendung | Usage | Utilisation
+nicht benutzen | do not use | ne pas utiliser
+frei belegen | assign freely | affectation libre
+Bedienpult (Mackie Control, X-Touch über USB) | Console (Mackie Control, X-Touch via USB) | Pupitre (Mackie Control, X-Touch par USB)
+Ein Bedienpult richtet seine Regler von selbst nach den ausgewählten Geräten. Alle anderen Geräte belegst du unten frei. | A console sets up its faders automatically for the selected fixtures. All other devices are assigned freely below. | Un pupitre adapte lui-même ses curseurs aux appareils sélectionnés. Tous les autres s'affectent librement ci-dessous.
+Zuordnungen in diesem Projekt | Assignments in this project | Affectations de ce projet
+Noch nichts zugeordnet. | Nothing assigned yet. | Encore aucune affectation.
+Anlernen | Learn | Apprendre
+Behringer X-Touch über Netzwerk | Behringer X-Touch via network | Behringer X-Touch par le réseau
+Am X-Touch (SELECT des ersten Zugs beim Einschalten halten) die Betriebsart „Xctl“ und den Anschluss „Network“ einstellen und als Gegenstelle die Adresse dieses PCs eintragen. Über USB geht es auch: dann Betriebsart „MC“ und unter „MIDI-Geräte“ als Bedienpult wählen. | On the X-Touch (hold SELECT of the first strip while switching on) set the mode to “Xctl” and the connection to “Network”, and enter the address of this PC as the remote station. It also works via USB: then set the mode to “MC” and choose it as console under “MIDI devices”. | Sur le X-Touch (maintenir SELECT de la première voie à l'allumage), régler le mode « Xctl » et la connexion « Network », puis saisir l'adresse de ce PC. Cela marche aussi par USB : régler alors le mode « MC » et le choisir comme pupitre sous « Appareils MIDI ».
+Elgato Stream Deck benutzen | Use Elgato Stream Deck | Utiliser un Stream Deck d'Elgato
+Helligkeit der Tasten | Brightness of the keys | Luminosité des touches
+Das Stream Deck zeigt die Tasten des Kontrollpanels aus dem Bereich „Show“. Hat das Kontrollpanel mehrere Seiten oder mehr Tasten als das Gerät, blättert die letzte Taste weiter. | The Stream Deck shows the buttons of the control panel under “Show”. If the control panel has several pages or more buttons than the device, the last key moves on to the next page. | Le Stream Deck montre les touches du panneau de contrôle sous « Spectacle ». S'il a plusieurs pages ou plus de touches que l'appareil, la dernière touche passe à la page suivante.
+Regler: kurz drücken schaltet ein und aus, gedrückt halten dimmt – beim nächsten Mal in die andere Richtung. | Faders: a short press switches on and off, holding dims – next time in the other direction. | Curseurs : une pression courte allume et éteint, maintenir fait varier – la fois suivante dans l'autre sens.
+Beende vorher das Programm „Stream Deck“ von Elgato (auch unten rechts neben der Uhr), sonst schreiben beide Programme gleichzeitig auf die Tasten. | First close Elgato's “Stream Deck” program (also next to the clock at the bottom right), otherwise both programs write to the keys at the same time. | Fermez d'abord le programme « Stream Deck » d'Elgato (aussi en bas à droite près de l'horloge), sinon les deux programmes écrivent en même temps sur les touches.
+nicht benutzt | not used | non utilisé
+frei belegt | assigned freely | affectation libre
+Bedienpult | Console | Pupitre
+(ohne Rückmeldung, kein Ausgang) | (no feedback, no output) | (sans retour, pas de sortie)
+Stelle zuerst oben bei deinem MIDI-Gerät die Verwendung „frei belegen“ ein. | First set the usage of your MIDI device to “assign freely” above. | Réglez d'abord ci-dessus l'utilisation de votre appareil MIDI sur « affectation libre ».
+Bewege jetzt den Regler oder drücke die Taste … | Now move the fader or press the button … | Actionnez maintenant le curseur ou la touche …
+Zuordnung ändern | Change assignment | Modifier l'affectation
+Zuordnung entfernen | Remove assignment | Supprimer l'affectation
+Bitte einen anderen Port eintragen. | Please enter another port. | Saisissez un autre port.
+Bereit. Noch kein Gerät verbunden. | Ready. No device connected yet. | Prêt. Aucun appareil connecté.
+Ein Gerät ist verbunden. | One device is connected. | Un appareil est connecté.
+%d Geräte sind verbunden. | %d devices are connected. | %d appareils sont connectés.
+Verbunden: | Connected: | Connecté :
+Wartet auf ein X-Touch … | Waiting for an X-Touch … | En attente d'un X-Touch …
+Kein Stream Deck gefunden. Es wird beim Anstecken automatisch erkannt. | No Stream Deck found. It is detected automatically when plugged in. | Aucun Stream Deck trouvé. Il est reconnu automatiquement au branchement.
+
+# App.StageView
+Die Bühnenansicht kann nicht gezeichnet werden (Direct2D) | The stage view cannot be drawn (Direct2D) | Impossible de dessiner la vue du plateau (Direct2D)
+Noch keine Geräte. Unter "Einrichten" auf "Gerät hinzufügen" klicken. | No fixtures yet. Under "Setup" click "Add fixture". | Aucun appareil. Sous « Installation », cliquez sur « Ajouter un appareil ».
+Publikum | Audience | Public
+1 Gerät ist durch Handbedienung blockiert  ·  Freigeben | 1 fixture is blocked by manual control  ·  Release | 1 appareil est bloqué par la commande manuelle  ·  Libérer
+%d Geräte sind durch Handbedienung blockiert  ·  Alle freigeben | %d fixtures are blocked by manual control  ·  Release all | %d appareils sont bloqués par la commande manuelle  ·  Tout libérer
+%d blockiert  ·  Freigeben | %d blocked  ·  Release | %d bloqués  ·  Libérer
+Verwirft die Handbedienung der blockierten Geräte, sie folgen dann wieder dem laufenden Ablauf | Discards the manual control of the blocked fixtures, they then follow the running playback again | Annule la commande manuelle des appareils bloqués, ils suivent alors de nouveau l'enchaînement actif
+Von Hand eingestellt, folgt deshalb nicht dem laufenden Ablauf. Klick gibt das Gerät frei. | Set manually, so it does not follow the running playback. A click releases the fixture. | Réglé à la main, ne suit donc pas l'enchaînement actif. Un clic libère l'appareil.
+Von Hand eingestellt. Szenen und Abläufe wirken hier erst nach dem Freigeben. Klick gibt das Gerät frei. | Set manually. Scenes and playbacks only take effect here after releasing. A click releases the fixture. | Réglé à la main. Les scènes et enchaînements n'agissent ici qu'après libération. Un clic libère l'appareil.
+
+# App.StreamDeck
+Kein Zugriff: | No access: | Pas d'accès :
+
+# App.Surface
+AU | SE | SE
+GE | FI | AP
+GR | GR | GR
+AB | PB | EN
+PA | PA | PA
+li %d | L %d | G %d
+re %d | R %d | D %d
+
+# App.Timeline
+Spuren | Tracks | Pistes
+Datei fehlt: | File missing: | Fichier manquant :
+Ziehe Szenen und Abläufe aus der Liste rechts auf eine Spur. Musik kommt über "Musik" oder aus dem Explorer. | Drag scenes and playbacks from the list on the right onto a track. Add music with "Music" or from the Explorer. | Glissez des scènes et des enchaînements de la liste de droite sur une piste. La musique s'ajoute avec « Musique » ou depuis l'Explorateur.
+Block einfügen | Insert block | Insérer un bloc
+Teilen | Split | Couper
+Blöcke löschen | Delete blocks | Supprimer des blocs
+Verdoppeln | Duplicate | Dupliquer
+Marke setzen | Set marker | Placer un repère
+Marke | Marker | Repère
+Spur | Track | Piste
+Name der Spur | Name of the track | Nom de la piste
+Spur umbenennen | Rename track | Renommer la piste
+Name der Marke | Name of the marker | Nom du repère
+Marke umbenennen | Rename marker | Renommer le repère
+Musikdatei zuordnen | Assign music file | Affecter un fichier audio
+Marke umbenennen … | Rename marker … | Renommer le repère …
+Marke löschen | Delete marker | Supprimer le repère
+Marke am Abspielstrich setzen (M) | Set marker at the playhead (M) | Placer un repère à la tête de lecture (M)
+Wiederholung aufheben | Clear loop | Supprimer la boucle
+Neue Lichtspur | New light track | Nouvelle piste lumière
+Neue Musikspur | New music track | Nouvelle piste musique
+Umbenennen … | Rename … | Renommer …
+Spur löschen | Delete track | Supprimer la piste
+Am Abspielstrich teilen (S) | Split at the playhead (S) | Couper à la tête de lecture (S)
+Verdoppeln (Strg+D) | Duplicate (Ctrl+D) | Dupliquer (Ctrl+D)
+Kopieren (Strg+C) | Copy (Ctrl+C) | Copier (Ctrl+C)
+Löschen (Entf) | Delete (Del) | Supprimer (Suppr)
+Andere Datei zuordnen … | Assign another file … | Affecter un autre fichier …
+Einfügen (Strg+V) | Paste (Ctrl+V) | Coller (Ctrl+V)
+Musik einfügen … | Insert music … | Insérer de la musique …
+Auswahl wiederholen | Loop selection | Répéter la sélection
+Wiederholung | Loop | Boucle
+Spur stumm schalten | Mute track | Couper le son de la piste
+Blöcke verschieben | Move blocks | Déplacer des blocs
+Anfang ändern | Change start | Modifier le début
+Ende ändern | Change end | Modifier la fin
+Spurhöhe | Track height | Hauteur de piste
+Spur verschieben | Move track | Déplacer la piste
+Marke verschieben | Move marker | Déplacer le repère
+Auf eine Spur ziehen | Drag onto a track | Glisser sur une piste
+Suchen: Name, Kategorie, Art | Search: name, category, type | Rechercher : nom, catégorie, type
+Suche leeren (Esc) | Clear search (Esc) | Effacer la recherche (Échap)
+Speichere zuerst unter "Programmieren" eine Szene. | First save a scene under "Programming". | Enregistrez d'abord une scène sous « Programmation ».
+Zum Anfang (Pos1) | To the start (Home) | Au début (Début)
+Abspielen und anhalten (Leertaste) | Play and pause (space bar) | Lecture et pause (barre d'espace)
+Beenden und Licht ausblenden | Stop and fade out the light | Arrêter et éteindre en fondu
+Aufnehmen: Was du währenddessen startest, wird zu Blöcken auf der markierten Spur | Record: whatever you start meanwhile becomes blocks on the selected track | Enregistrer : ce que vous lancez pendant ce temps devient des blocs sur la piste sélectionnée
+Wiederholen. Den Bereich ziehst du ganz oben über dem Zeitlineal auf. | Loop. Drag the range at the very top above the time ruler. | Boucle. Tracez la zone tout en haut, au-dessus de la règle.
+Einrasten | Snap | Aimant
+Blöcke rasten an Rändern, Marken und Takten ein (Alt: vorübergehend aus) | Blocks snap to edges, markers and beats (Alt: temporarily off) | Les blocs s'aimantent aux bords, repères et temps (Alt : désactivé provisoirement)
+Blöcke am Abspielstrich teilen (S) | Split blocks at the playhead (S) | Couper les blocs à la tête de lecture (S)
+Alles zeigen | Show everything | Tout afficher
+Lichtspur | Light track | Piste lum.
+Weitere Lichtspur | Another light track | Autre piste lumière
+Musikdatei einfügen | Insert music file | Insérer un fichier audio
+Timecode steht | Timecode stopped | Timecode arrêté
+Aufnahme: Starte Szenen über Fernbedienung, Kontrollpanel oder die Listen | Recording: start scenes by remote control, control panel or the lists | Enregistrement : lancez des scènes par télécommande, panneau de contrôle ou listes
+
+# App.Web
+PC_DIMMER antwortet gerade nicht. | PC_DIMMER is not responding at the moment. | PC_DIMMER ne répond pas pour le moment.
+Zu viele falsche Versuche. Bitte eine halbe Minute warten. | Too many wrong attempts. Please wait half a minute. | Trop d'essais erronés. Attendez une demi-minute.
+Diese PIN stimmt nicht. | This PIN is wrong. | Ce code PIN est faux.
+Zu viele Geräte sind angemeldet. | Too many devices are logged in. | Trop d'appareils sont connectés.
+nicht vorhanden | not available | introuvable
+Bitte neu anmelden. | Please log in again. | Reconnectez-vous.
+Unverständliche Anfrage | Request not understood | Requête incompréhensible
+Dieses Element gibt es nicht mehr. | This item no longer exists. | Cet élément n'existe plus.
+Unbekannter Befehl | Unknown command | Commande inconnue
+
+# App.Xctl
+Der Netzwerkanschluss %d ist belegt. Läuft noch ein anderes Programm für das X-Touch, zum Beispiel das alte PC_DIMMER? | Network port %d is in use. Is another program for the X-Touch still running, for example the old PC_DIMMER? | Le port réseau %d est occupé. Un autre programme pour le X-Touch est-il ouvert, par exemple l'ancien PC_DIMMER ?
+
+# PCD.Curves
+Linear | Linear | Linéaire
+Schalter | Switch | Interrupteur
+Viertelsinus | Quarter sine | Quart de sinus
+Exponentiell | Exponential | Exponentielle
+Doppelt exponentiell | Double exponential | Double exponentielle
+Kubisch | Cubic | Cubique
+Treppenstufen | Steps | Escalier
+Logarithmisch (LED) | Logarithmic (LED) | Logarithmique (LED)
+Gamma 2,2 (LED) | Gamma 2.2 (LED) | Gamma 2,2 (LED)
+
+# PCD.DeviceLibrary
+Gerätedatei "%s" übersprungen: %s | Fixture file "%s" skipped: %s | Fichier d'appareil « %s » ignoré : %s
+
+# PCD.Engine
+Das Element ist nicht mehr vorhanden | The item no longer exists | L'élément n'existe plus
+Die Cueliste ist nicht mehr vorhanden | The cue list no longer exists | La liste de cues n'existe plus
+Die Cueliste "%s" hat noch keine Cues. | The cue list "%s" has no cues yet. | La liste de cues « %s » n'a pas encore de cues.
+Der Audioszene "%s" ist noch keine Datei zugeordnet. | No file has been assigned to the audio scene "%s" yet. | Aucun fichier n'est affecté à la scène audio « %s ».
+Die Datei der Audioszene "%s" wurde nicht gefunden: %s | The file of the audio scene "%s" was not found: %s | Le fichier de la scène audio « %s » est introuvable : %s
+Die Zeitleiste ist nicht mehr vorhanden | The timeline no longer exists | La timeline n'existe plus
+Das Projekt enthält diesen Gerätetyp nicht mehr. | The project no longer contains this fixture type. | Le projet ne contient plus ce type d'appareil.
+Das Projekt enthält schon einen Gerätetyp mit diesem Namen. | The project already contains a fixture type with this name. | Le projet contient déjà un type d'appareil portant ce nom.
+
+# PCD.FixtureType
+Ohne Funktion | No function | Sans fonction
+Regelbereich | Control range | Plage de réglage
+Auswahl | Selection | Sélection
+Geschlossen | Closed | Fermé
+Strobe
+Strobe zufällig | Strobe random | Strobe aléatoire
+Strobe pulsierend | Strobe pulsing | Strobe pulsé
+Dreht links | Turns left | Tourne à gauche
+Dreht rechts | Turns right | Tourne à droite
+Shake
+Programm | Program | Programme
+Musiksteuerung | Sound control | Commande par la musique
+Reset
+Sonstiges | Other | Divers
+Shutter / Strobe
+Rot | Red | Rouge
+Grün | Green | Vert
+Blau | Blue | Bleu
+Weiß | White | Blanc
+Amber | Amber | Ambre
+UV
+Cyan
+Magenta
+Gelb | Yellow | Jaune
+Pan
+Tilt
+Farbrad | Colour wheel | Roue de couleurs
+Farbrad 2 | Colour wheel 2 | Roue de couleurs 2
+Gobo
+Gobo 2
+Gobo-Drehung | Gobo rotation | Rotation gobo
+Gobo-Drehung 2 | Gobo rotation 2 | Rotation gobo 2
+Prisma | Prism | Prisme
+Prisma-Drehung | Prism rotation | Rotation prisme
+Iris
+Fokus | Focus | Focus
+Zoom
+Frost
+Nebel | Fog | Fumée
+Normal | Normal | Normal
+Aus | Off | Arrêt
+An | On | Marche
+: Geschwindigkeit | : speed | : vitesse
+Gib dem Gerät einen Namen. | Give the fixture a name. | Donnez un nom à l'appareil.
+Das Gerät hat noch keine Kanäle. | The fixture has no channels yet. | L'appareil n'a pas encore de canaux.
+Das Gerät belegt %d Kanäle, mehr als ein Universum. | The fixture uses %d channels, more than one universe. | L'appareil occupe %d canaux, plus qu'un univers.
+Kanal %d ist nicht belegt und bleibt immer 0. | Channel %d is not used and always stays at 0. | Canal %d : libre, reste toujours à 0.
+Kanal %d (%s): | Channel %d (%s): | Canal %d (%s) :
+"%s" und "%s" überschneiden sich. | "%s" and "%s" overlap. | « %s » et « %s » se chevauchent.
+%d bis %d ist nicht beschrieben. | %d to %d is not described. | %d à %d n'est pas décrit.
+%d bis 255 ist nicht beschrieben. | %d to 255 is not described. | %d à 255 n'est pas décrit.
+Es fehlt ein "Regelbereich" von dunkel bis hell. | A "Control range" from dark to bright is missing. | Il manque une « Plage de réglage » de sombre à clair.
+Regelt der Kanal auch die Helligkeit? Dann wähle als Kanalart "Dimmer". | Does the channel also control the brightness? Then choose "Dimmer" as channel type. | Le canal règle-t-il aussi la luminosité ? Choisissez alors le type « Dimmer ».
+Ohne den Bereich "Offen" kann das Programm den Shutter nicht selbst öffnen. | Without the range "Open" the program cannot open the shutter by itself. | Sans la plage « Ouvert », le programme ne peut pas ouvrir lui-même le shutter.
+Das ist keine PC_DIMMER-Gerätedatei. | This is not a PC_DIMMER fixture file. | Ce n'est pas un fichier d'appareil PC_DIMMER.
+Die Gerätedatei enthält keine Kanäle. | The fixture file contains no channels. | Le fichier d'appareil ne contient aucun canal.
+Die Gerätedatei enthält keine gültigen Kanäle. | The fixture file contains no valid channels. | Le fichier d'appareil ne contient aucun canal valide.
+Gerätetyp ohne Schlüssel | Fixture type without key | Type d'appareil sans clé
+Ungültige Kanalzahl (%d) | Invalid number of channels (%d) | Nombre de canaux non valide (%d)
+Ungültiger Kanaleintrag | Invalid channel entry | Entrée de canal non valide
+Kanalnummer von "%s" liegt außerhalb des Geräts | Channel number of "%s" is outside the fixture | Le numéro de canal de « %s » est hors de l'appareil
+Doppelter Kanalschlüssel "%s" | Duplicate channel key "%s" | Clé de canal en double « %s »
+Der Gerätetyp enthält keine Kanäle | The fixture type contains no channels | Le type d'appareil ne contient aucun canal
+
+# PCD.Flow
+Von links nach rechts | From left to right | De gauche à droite
+Von rechts nach links | From right to left | De droite à gauche
+Hin und her | Back and forth | Aller-retour
+Von außen nach innen | From outside to inside | De l'extérieur vers l'intérieur
+Von innen nach außen | From inside to outside | De l'intérieur vers l'extérieur
+Abwechselnd | Alternating | En alternance
+Auffüllen | Fill up | Remplissage
+Zufällig | Random | Aléatoire
+Farbwechsel aller Geräte | Colour change of all fixtures | Changement de couleur général
+Die Sequenz "%s" hat noch keine Schritte. | The sequence "%s" has no steps yet. | La séquence « %s » n'a pas encore de pas.
+Der Effekt "%s" braucht mindestens ein Gerät mit Pan und Tilt. | The effect "%s" needs at least one fixture with pan and tilt. | L'effet « %s » nécessite au moins un appareil avec pan et tilt.
+Der Effekt "%s" braucht mindestens ein Gerät mit Dimmer. | The effect "%s" needs at least one fixture with a dimmer. | L'effet « %s » nécessite au moins un appareil avec dimmer.
+Der Effekt "%s" braucht mindestens ein Gerät mit Dimmer oder Farbmischung. | The effect "%s" needs at least one fixture with a dimmer or colour mixing. | L'effet « %s » nécessite au moins un appareil avec dimmer ou mélange de couleurs.
+Der Effekt "%s" braucht mindestens ein Gerät mit Farbmischung. | The effect "%s" needs at least one fixture with colour mixing. | L'effet « %s » nécessite au moins un appareil avec mélange de couleurs.
+Wähle zuerst die Geräte für das Lauflicht aus. | First select the fixtures for the chaser. | Sélectionnez d'abord les appareils du chenillard.
+Für dieses Muster sind mindestens zwei Geräte nötig. | This pattern needs at least two fixtures. | Ce motif nécessite au moins deux appareils.
+
+# PCD.Http
+Netzwerk nicht verfügbar | Network not available | Réseau indisponible
+Port %d ist nicht frei | Port %d is not free | Le port %d n'est pas libre
+Weboberfläche kann nicht gestartet werden | The web interface cannot be started | Impossible de démarrer l'interface web
+
+# PCD.Import
+Nicht übernommen – | Not imported – | Non repris –
+(importiert) | (imported) | (importé)
+Geräte ohne Kanäle | Fixtures without channels | Appareils sans canaux
+Werte für gelöschte Geräte | Values for deleted fixtures | Valeurs d'appareils supprimés
+Befehle innerhalb von Szenen und Schritten | Commands inside scenes and steps | Commandes dans des scènes et des pas
+Ohne Namen | Unnamed | Sans nom
+Presets ohne feste Geräte | Presets without fixed fixtures | Presets sans appareils fixes
+Bewegungsszenen ohne Figur | Movement scenes without a figure | Scènes de mouvement sans figure
+Bewegungsszenen ohne passende Geräte | Movement scenes without matching fixtures | Scènes de mouvement sans appareils adaptés
+Abläufe innerhalb von Sequenzen | Playbacks inside sequences | Enchaînements dans des séquences
+Start- und Stoppszenen von Effekten | Start and stop scenes of effects | Scènes de début et de fin d'effets
+Leere Kombinationen | Empty combinations | Combinaisons vides
+Cues ohne übertragbaren Inhalt (bleiben als leerer Cue erhalten) | Cues without transferable content (kept as empty cues) | Cues sans contenu transférable (conservés comme cues vides)
+Die Musikdatei "%s" konnte nicht gespeichert werden: %s | The music file "%s" could not be saved: %s | Le fichier audio « %s » n'a pas pu être enregistré : %s
+Die Musikdatei "%s" wurde nicht gefunden. Lege sie neben die neue Projektdatei oder ordne sie unter "Abläufe" neu zu. | The music file "%s" was not found. Put it next to the new project file or assign it again under "Playbacks". | Le fichier audio « %s » est introuvable. Placez-le à côté du nouveau projet ou affectez-le de nouveau sous « Enchaînements ».
+Audioszenen innerhalb von Zeitleisten | Audio scenes inside timelines | Scènes audio dans des timelines
+Licht %d | Light %d | Lumière %d
+Audioeffekte ohne übertragbaren Inhalt | Audio effects without transferable content | Effets audio sans contenu transférable
+Timecode-Einträge ohne übertragbaren Inhalt | Timecode entries without transferable content | Entrées de timecode sans contenu transférable
+Tasten mit Skripten | Buttons with scripts | Touches avec scripts
+Tasten ohne übertragbare Funktion | Buttons without a transferable function | Touches sans fonction transférable
+Kontrollpanel %d | Control panel %d | Panneau de contrôle %d
+Submaster
+Submaster ohne übertragbare Funktion | Submasters without a transferable function | Submasters sans fonction transférable
+MIDI-Zuordnungen ohne übertragbare Funktion | MIDI assignments without a transferable function | Affectations MIDI sans fonction transférable
+Skript-, Plugin- und Mediacenter-Szenen | Script, plugin and media centre scenes | Scènes de script, de plugin et de media center
+Das alte Projekt bleibt unverändert. Speichere das neue Projekt unter eigenem Namen. | The old project stays unchanged. Save the new project under its own name. | L'ancien projet reste inchangé. Enregistrez le nouveau projet sous un autre nom.
+Dein DMX-Interface richtest du einmal neu ein: oben auf "Kein Ausgang" klicken. | Set up your DMX interface once again: click "No output" at the top. | Configurez une fois de plus votre interface DMX : cliquez en haut sur « Aucune sortie ».
+
+# PCD.Items
+Knotensteuerung | Light points | Points lumineux
+Kreis | Circle | Cercle
+Acht | Figure eight | Huit
+Seitwärts | Sideways | Latéral
+Auf und ab | Up and down | Haut et bas
+Quadrat | Square | Carré
+Eigene Figur | Own shape | Figure libre
+Welle | Wave | Vague
+Abklingen | Decay | Extinction
+Aufblenden | Swell | Montée
+Blitz | Flash | Éclair
+Funkeln | Sparkle | Scintillement
+Regenbogen | Rainbow | Arc-en-ciel
+Zwei Farben | Two colours | Deux couleurs
+Feuer | Fire | Feu
+Kerze | Candle | Bougie
+Gewitter | Thunderstorm | Orage
+Wasser | Water | Eau
+Sonnenaufgang | Sunrise | Lever du soleil
+Sonnenuntergang | Sunset | Coucher du soleil
+Fernseher | Television | Télévision
+Defekte Lampe | Broken lamp | Lampe défectueuse
+Blaulicht | Blue lights | Gyrophare
+Atmen | Breathing | Respiration
+Sterne | Stars | Étoiles
+Disco
+Lodernde Flammen | Blazing flames | Flammes ardentes
+Ruhig, ab und zu Zugluft | Calm, slight draught | Calme, un peu d'air
+Blitze in der Nacht | Lightning in the night | Éclairs dans la nuit
+Wellen und Lichtreflexe | Waves and reflections | Vagues et reflets
+Wird langsam hell | Slowly gets bright | S'éclaire lentement
+Wird langsam dunkel | Slowly gets dark | S'assombrit lentement
+Flackert im Wohnzimmer | Flickers in the living room | Scintille dans le salon
+Wackelkontakt, Neonröhre | Loose contact, neon tube | Faux contact, tube néon
+Polizei oder Rettungswagen | Police or ambulance | Police ou ambulance
+Sanft heller und dunkler | Gently brighter and darker | Variation douce
+Einzelne Sterne funkeln | Single stars twinkle | Quelques étoiles scintillent
+Bunte Farben im Takt | Bright colours to the beat | Couleurs vives en rythme
+
+# PCD.Json
+Ungültige Zeichenkodierung | Invalid character encoding | Encodage de caractères non valide
+Ungültiges JSON: | Invalid JSON: | JSON non valide :
+Ungültiges oder leeres JSON | Invalid or empty JSON | JSON non valide ou vide
+
+# PCD.Kernel
+Kanal %d liegt außerhalb des DMX-Bereichs | Channel %d is outside the DMX range | Le canal %d est hors de la plage DMX
+Direkte Bedienung | Manual control | Commande manuelle
+
+# PCD.Legacy
+Die Projektdatei ist beschädigt (Abschnitt "%s"). | The project file is damaged (section "%s"). | Le fichier de projet est endommagé (section « %s »).
+Audioeffektplayer | Audio effect player | Lecteur d'effets audio
+Projekteinstellungen | Project settings | Paramètres du projet
+Figuren | Figures | Figures
+Einfache Szenen | Simple scenes | Scènes simples
+Bewegungsszenen | Movement scenes | Scènes de mouvement
+Befehle | Commands | Commandes
+Kombinationsszenen | Combination scenes | Scènes combinées
+Szenenabläufe | Scene sequences | Enchaînements de scènes
+Timeline
+Skripttimer | Script timers | Minuteries de script
+Tastenkürzel | Keyboard shortcuts | Raccourcis clavier
+Nebelmaschine | Fog machine | Machine à fumée
+Presets
+Preset-Szenen | Preset scenes | Scènes de presets
+Geräteszenen | Fixture scenes | Scènes d'appareils
+Gerätegruppen | Fixture groups | Groupes d'appareils
+Softpatch
+Effektsequenzer | Effect sequencer | Séquenceur d'effets
+Bühnenansicht | Stage view | Vue du plateau
+Desktop
+Joystick
+Data-In
+Leistung | Power | Puissance
+Automatikszenen | Automatic scenes | Scènes automatiques
+Timecodeplayer | Timecode player | Lecteur de timecode
+Mediacenter | Media centre | Media center
+Pluginszenen | Plugin scenes | Scènes de plugins
+Takterkennung | Beat detection | Détection du rythme
+Geräteauswahl | Fixture selection | Sélection d'appareils
+Ambilight
+Partymodul | Party module | Module de fête
+Skripte | Scripts | Scripts
+Kopf | Header | En-tête
+Dieses Projekt stammt aus einer älteren Version von PC_DIMMER. Bitte öffne und speichere es einmal mit PC_DIMMER 4.9, danach lässt es sich übernehmen. | This project comes from an older version of PC_DIMMER. Please open and save it once with PC_DIMMER 4.9, then it can be imported. | Ce projet provient d'une ancienne version de PC_DIMMER. Ouvrez-le et enregistrez-le une fois avec PC_DIMMER 4.9, il pourra ensuite être importé.
+Das Projektformat %d ist nicht bekannt. | The project format %d is not known. | Le format de projet %d est inconnu.
+Ende | End | Fin
+Archiv | Archive | Archive
+Die Datei "%s" im Projekt ist beschädigt. | The file "%s" in the project is damaged. | Le fichier « %s » du projet est endommagé.
+Das ist keine Projektdatei von PC_DIMMER 4. | This is not a PC_DIMMER 4 project file. | Ce n'est pas un fichier de projet PC_DIMMER 4.
+
+# PCD.Media
+%s (Fehler %.8x) | %s (error %.8x) | %s (erreur %.8x)
+Der Ordner für temporäre Dateien ist nicht beschreibbar. | The folder for temporary files is not writable. | Impossible d'écrire dans le dossier des fichiers temporaires.
+Die Datei ist länger als 24 Stunden. | The file is longer than 24 hours. | Le fichier dure plus de 24 heures.
+Auf dem Laufwerk für temporäre Dateien ist zu wenig Platz. | There is not enough space on the drive for temporary files. | Il n'y a pas assez de place sur le lecteur des fichiers temporaires.
+Zu wenig Speicher für die Musikdatei. | Not enough memory for the music file. | Pas assez de mémoire pour le fichier audio.
+Windows kann keine Musik entpacken | Windows cannot decode music | Windows ne peut pas décoder la musique
+Windows kennt dieses Musikformat nicht | Windows does not know this music format | Windows ne connaît pas ce format audio
+Die Datei enthält keinen Ton | The file contains no sound | Le fichier ne contient pas de son
+Windows kann diese Musikdatei nicht umwandeln | Windows cannot convert this music file | Windows ne peut pas convertir ce fichier audio
+Die Musikdatei ist beschädigt | The music file is damaged | Le fichier audio est endommagé
+Die Musikdatei ist beschädigt. | The music file is damaged. | Le fichier audio est endommagé.
+Zu wenig Speicher | Not enough memory | Pas assez de mémoire
+Die Datei enthält keinen Ton. | The file contains no sound. | Le fichier ne contient pas de son.
+Windows Media Foundation fehlt | Windows Media Foundation is missing | Windows Media Foundation est absent
+Windows findet keine Soundkarte | Windows finds no sound card | Windows ne trouve aucune carte son
+Soundkarte | Sound card | Carte son
+Es ist keine Soundkarte angeschlossen | No sound card is connected | Aucune carte son n'est connectée
+Die Soundkarte lässt sich nicht öffnen | The sound card cannot be opened | Impossible d'ouvrir la carte son
+Die Soundkarte antwortet nicht | The sound card does not respond | La carte son ne répond pas
+
+# PCD.Output.ArtNet
+%s "%s" ist keine gültige IP-Adresse | %s "%s" is not a valid IP address | %s « %s » n'est pas une adresse IP valide
+Netzwerkverbindung kann nicht geöffnet werden | The network connection cannot be opened | Impossible d'ouvrir la connexion réseau
+Broadcast ist nicht möglich | Broadcast is not possible | La diffusion (broadcast) est impossible
+Netzwerkkarte | Network card | Carte réseau
+ist nicht verfügbar | is not available | n'est pas disponible
+Broadcast-Adresse | Broadcast address | Adresse de diffusion
+Suche nach Art-Net-Geräten fehlgeschlagen | The search for Art-Net devices failed | La recherche d'appareils Art-Net a échoué
+Art-Net-Portadresse %d liegt nicht zwischen 0 und 32767 | Art-Net port address %d is not between 0 and 32767 | L'adresse de port Art-Net %d n'est pas comprise entre 0 et 32767
+Zieladresse | Target address | Adresse cible
+Senden an | Sending to | Envoi à
+
+# PCD.Output.Serial
+%s ist nicht vorhanden. Ist das Interface angeschlossen? | %s does not exist. Is the interface connected? | %s n'existe pas. L'interface est-elle branchée ?
+%s wird schon von einem anderen Programm benutzt | %s is already used by another program | %s est déjà utilisé par un autre programme
+lässt sich nicht öffnen | cannot be opened | ne peut pas être ouvert
+unterstützt die nötige Geschwindigkeit nicht | does not support the required speed | ne prend pas en charge la vitesse nécessaire
+ist kein serieller Anschluss | is not a serial port | n'est pas un port série
+ist nicht mehr erreichbar | can no longer be reached | n'est plus accessible
+Das Interface an %s nimmt keine Daten an | The interface at %s does not accept data | L'interface sur %s n'accepte pas de données
+Kein USB-Interface gefunden. Ist es angeschlossen und sein Treiber installiert? | No USB interface found. Is it connected and its driver installed? | Aucune interface USB trouvée. Est-elle branchée et son pilote installé ?
+Es gibt mehrere Anschlüsse (%s). Bitte wähle den richtigen aus. | There are several ports (%s). Please choose the right one. | Il y a plusieurs ports (%s). Choisissez le bon.
+An diesem Anschluss antwortet kein DMX4ALL-Interface | No DMX4ALL interface responds at this port | Aucune interface DMX4ALL ne répond sur ce port
+An diesem Anschluss antwortet kein MiniDMX-Interface | No MiniDMX interface responds at this port | Aucune interface MiniDMX ne répond sur ce port
+Das MiniDMX-Interface meldet einen Fehler | The MiniDMX interface reports an error | L'interface MiniDMX signale une erreur
+
+# PCD.Output.Usb
+Das Interface wird schon von einem anderen Programm oder Ausgang benutzt | The interface is already used by another program or output | L'interface est déjà utilisée par un autre programme ou une autre sortie
+Die Verbindung zum Interface wurde getrennt | The connection to the interface was lost | La connexion à l'interface a été interrompue
+Das Interface lässt sich nicht öffnen: | The interface cannot be opened: | Impossible d'ouvrir l'interface :
+Das Interface antwortet nicht | The interface does not respond | L'interface ne répond pas
+Die Verbindung zum Interface wurde getrennt: | The connection to the interface was lost: | La connexion à l'interface a été interrompue :
+Interface-Nummer %d ist ungültig | Interface number %d is invalid | Le numéro d'interface %d n'est pas valide
+Es ist kein Interface angeschlossen | No interface is connected | Aucune interface n'est branchée
+Das Interface %s wurde nicht gefunden. Vielleicht benutzt es ein anderes Programm. | The interface %s was not found. Another program may be using it. | L'interface %s est introuvable. Un autre programme l'utilise peut-être.
+Das Interface %s ist nicht angeschlossen | The interface %s is not connected | L'interface %s n'est pas branchée
+Interface %d ist nicht angeschlossen (gefunden: %d) | Interface %d is not connected (found: %d) | L'interface %d n'est pas branchée (trouvées : %d)
+
+# PCD.Output
+Ausgabe "%s": Der Treiber "%s" ist unbekannt. | Output "%s": the driver "%s" is unknown. | Sortie « %s » : le pilote « %s » est inconnu.
+Ausgabe "%s": %s | Output "%s": %s | Sortie « %s » : %s
+
+# PCD.Project
+Eine Liste wurde erwartet | A list was expected | Une liste était attendue
+unerwarteter Datentyp | unexpected data type | type de données inattendu
+%s %d "%s" übersprungen: %s | %s %d "%s" skipped: %s | %s %d « %s » ignoré : %s
+Ungültige Kanalzahl | Invalid number of channels | Nombre de canaux non valide
+Keine freie DMX-Adresse gefunden | No free DMX address found | Aucune adresse DMX libre trouvée
+"%s" reicht über Adresse 512 hinaus (Universum %d, Adresse %d bis %d). | "%s" extends beyond address 512 (universe %d, address %d to %d). | « %s » dépasse l'adresse 512 (univers %d, adresses %d à %d).
+"%s" und "%s" überschneiden sich in Universum %d ab Adresse %d. | "%s" and "%s" overlap in universe %d from address %d. | « %s » et « %s » se chevauchent dans l'univers %d à partir de l'adresse %d.
+Die gespeicherte Datei ist unvollständig. Die bisherige Datei wurde nicht verändert. | The saved file is incomplete. The previous file was not changed. | Le fichier enregistré est incomplet. L'ancien fichier n'a pas été modifié.
+unerwarteter Aufbau | unexpected structure | structure inattendue
+Das Projekt stammt aus einer neueren Programmversion. Einzelne Angaben können beim Speichern verloren gehen. | The project comes from a newer version of the program. Some details may be lost when saving. | Le projet provient d'une version plus récente du programme. Certaines données peuvent être perdues à l'enregistrement.
+Gerätetyp | Fixture type | Type d'appareil
+Schlüssel ist doppelt | Key is duplicated | La clé est en double
+Kennung fehlt oder ist doppelt | ID is missing or duplicated | L'identifiant manque ou est en double
+Gerätetyp "%s" fehlt | Fixture type "%s" is missing | Le type d'appareil « %s » manque
+ungültige DMX-Adresse | invalid DMX address | adresse DMX non valide
+Gruppe "%s": unbekanntes Gerät entfernt | Group "%s": unknown fixture removed | Groupe « %s » : appareil inconnu supprimé
+%s "%s": %d Verweise auf fehlende Elemente entfernt | %s "%s": %d references to missing items removed | %s « %s » : %d renvois à des éléments manquants supprimés
+Ablauf | Playback | Enchaînement
+unbekannte Art "%s" | unknown type "%s" | type inconnu « %s »
+unbekannte Zuordnung | unknown assignment | affectation inconnue
+das Ziel gibt es nicht mehr | the target no longer exists | la cible n'existe plus
+Tastenseite | Button page | Page de touches
+Szene "%s": %d ungültige Werte übersprungen | Scene "%s": %d invalid values skipped | Scène « %s » : %d valeurs non valides ignorées
+%s "%s": %d Einträge für unbekannte Geräte übersprungen | %s "%s": %d entries for unknown fixtures skipped | %s « %s » : %d entrées d'appareils inconnus ignorées
+Tastenseite "%s": %d Tasten ohne Ziel entfernt | Button page "%s": %d buttons without a target removed | Page de touches « %s » : %d touches sans cible supprimées
+Ausgabe | Output | Sortie
+Treiber fehlt | Driver is missing | Pilote manquant
+Ausgabe "%s": ungültiges Universum übersprungen | Output "%s": invalid universe skipped | Sortie « %s » : univers non valide ignoré
+unglaubwürdige Größe | implausible size | taille invraisemblable
+die Daten sind unvollständig | the data is incomplete | les données sont incomplètes
+die Prüfsumme stimmt nicht | the checksum does not match | la somme de contrôle ne correspond pas
+Der Abschnitt "%s" fehlt in der Projektdatei. | The section "%s" is missing in the project file. | La section « %s » manque dans le fichier de projet.
+Der Abschnitt "%s" ist beschädigt: %s. Er bleibt unter "%s" in der Projektdatei erhalten. | The section "%s" is damaged: %s. It is kept in the project file under "%s". | La section « %s » est endommagée : %s. Elle reste dans le fichier de projet sous « %s ».
+Die Datei ist kein lesbares PC_DIMMER-Projekt: | The file is not a readable PC_DIMMER project: | Le fichier n'est pas un projet PC_DIMMER lisible :
+Datei %d | File %d | Fichier %d
+"%s" ist im Archiv beschädigt: %s | "%s" is damaged in the archive: %s | « %s » est endommagé dans l'archive : %s
+Die Datei ist kein PC_DIMMER-6-Projekt. | The file is not a PC_DIMMER 6 project. | Le fichier n'est pas un projet PC_DIMMER 6.
+Projektangaben | Project details | Données du projet
+Gerätetypen | Fixture types | Types d'appareils
+Ausgaben | Outputs | Sorties
+
+# PCD.Types
+Info: | Info: | Info :
+Warnung: | Warning: | Avertissement :
+Fehler: | Error: | Erreur :
+
+# PCD.Xml
+Die Datei enthält kein XML. | The file contains no XML. | Le fichier ne contient pas de XML.
+
+# Kleine Wörter und zusammengesetzte Texte
+aus | off | arrêt
+ausgeschaltet | switched off | désactivé
+beendet | ended | terminé
+bis | to | à
+drehen | rotation | rotation
+dunkel | dark | éteint
+fehlgeschlagen | failed | échoué
+fein | fine | fin
+keine | none | aucune
+keiner | none | aucun
+leer | empty | vide
+suchen | find | chercher
+umgekehrt | reversed | inversé
+offen | open | ouvert
+rot | red | rouge
+blau | blue | bleu
+gelb | yellow | jaune
+orange | orange | orange
+cyan
+magenta
+rosa | pink | rose
+pink | pink | rose
+lila | purple | violet
+violett | violet | violet
+hellblau | light blue | bleu clair
+
+# Weboberfläche (src/web/index.html)
+Sprache | Language | Langue
+PIN aus dem Fenster „Fernbedienung“ am PC | PIN from the “Remote control” window on the PC | Code PIN de la fenêtre « Télécommande » sur le PC
+Verbinden | Connect | Connecter
+Keine Verbindung … | No connection … | Pas de connexion …
+Fehler | Error | Erreur
+PC_DIMMER ist nicht erreichbar. | PC_DIMMER cannot be reached. | PC_DIMMER est injoignable.
+Tasten | Buttons | Touches
+Cues
+Das Kontrollpanel ist noch leer. Belege am PC im Bereich „Show“ ein paar Tasten, dann erscheinen sie hier. | The control panel is still empty. Assign some buttons on the PC under “Show”, then they appear here. | Le panneau de contrôle est encore vide. Affectez quelques touches sur le PC sous « Spectacle », elles apparaîtront ici.
+Noch keine Szenen. Stelle am PC Licht ein und speichere es als Szene. | No scenes yet. Set up some light on the PC and save it as a scene. | Pas encore de scènes. Réglez la lumière sur le PC et enregistrez-la comme scène.
+Noch keine Cueliste. Lege sie am PC im Bereich „Abläufe“ an. | No cue list yet. Create one on the PC under “Playbacks”. | Pas encore de liste de cues. Créez-la sur le PC sous « Enchaînements ».
+weiter in | continues in | suite dans
+Im Projekt sind noch keine Geräte. | There are no fixtures in the project yet. | Le projet ne contient pas encore d'appareils.
+Wähle oben ein Gerät oder eine Gruppe aus. | Select a fixture or a group above. | Sélectionnez ci-dessus un appareil ou un groupe.
+Auswahl aufheben | Clear selection | Désélectionner
+Direkte Werte löschen | Clear manual values | Effacer les valeurs manuelles
+Loslassen | Release | Libérer
+loslassen | release | libérer
+links | left | gauche
+rechts | right | droite
+Orange | Orange | Orange
+Violett | Violet | Violet
+
+"%s" aktualisieren | Update "%s" | Actualiser « %s »
+
+# Sprachauswahl
+Die neue Sprache gilt nach einem Neustart. Dabei geht das Licht kurz aus. | The new language applies after a restart. The light goes out for a moment. | La nouvelle langue s'applique après un redémarrage. La lumière s'éteint un instant.
+Jetzt neu starten | Restart now | Redémarrer
+Später | Later | Plus tard
+
+# Beispielprojekt (tools/MakeDemo)
+Kleine Bühne | Small stage | Petit plateau
+PAR hinten | PAR back | PAR fond
+PAR vorne | PAR front | PAR face
+Pixelbar
+Moving Head | Moving head | Lyre
+Moving Heads | Moving heads | Lyres
+Lauflicht warm | Warm chaser | Chenillard chaud
+Kreisen | Circling | Cercles
+Regenbogenwelle | Rainbow wave | Vague arc-en-ciel
+Feuer und Eis | Fire and ice | Feu et glace
+Vorstellung | Performance | Représentation
+Einlass | Doors open | Entrée du public
+Saal öffnet | house opens | ouverture de la salle
+Begrüßung | Welcome | Accueil
+Moderation tritt auf | host enters | le présentateur entre
+Erstes Lied | First song | Première chanson
+nach dem Applaus | after the applause | après les applaudissements
+Refrain | Chorus | Refrain
+auf den Einsatz | on the entry | au départ du refrain
+Schlussbild | Final look | Tableau final
+Dunkel | Dark | Noir
+Vorhang | curtain | rideau
+Lichtshow im Takt | Light show to the beat | Lumières en rythme
+Grundlicht | Basic light | Lumière de base
+Effektlicht | Effect light | Lumière d'effet
+Strophe | Verse | Couplet
+Abendstimmung | Evening mood | Ambiance du soir
+Bühne hell | Bright stage | Plein feu
+Spots auf Sänger | Spots on singer | Spots sur chanteur
+Pixelbar Verlauf | Pixel bar gradient | Dégradé barre pixel
+Band | Band | Groupe
+Nur Spots | Spots only | Spots seuls
+
+# Takt und Zeitsteuerung
+Zeitsteuerung | Schedule | Programmation horaire
+Zeitsteuerungen | Schedules | Programmations horaires
+Zeitsteuerung (Datum und Uhrzeit) … | Schedule (date and time) … | Programmation horaire (date et heure) …
+Zeitsteuerung: startet und beendet etwas an einem Tag oder jeden Tag zur eingestellten Uhrzeit. | Schedule: starts and stops something on one day or every day at a set time. | Programmation horaire : lance et arrête quelque chose un jour donné ou chaque jour à l'heure réglée.
+Was soll zu festen Zeiten laufen? | What should run at fixed times? | Que faut-il lancer à heure fixe ?
+Schaltet | Switches | Commande
+Einmal | Once | Une fois
+Jeden Tag | Every day | Chaque jour
+An bestimmten Wochentagen | On certain weekdays | Certains jours de la semaine
+Wochentage | Weekdays | Jours de la semaine
+Uhrzeit | Time | Heure
+Datum | Date | Date
+Datum wählen | Choose date | Choisir la date
+Kalender öffnen | Open calendar | Ouvrir le calendrier
+Mo | Mon | Lun
+Di | Tue | Mar
+Mi | Wed | Mer
+Do | Thu | Jeu
+Fr | Fri | Ven
+Sa | Sat | Sam
+So | Sun | Dim
+täglich | daily | chaque jour
+keine Zeit eingestellt | no time set | aucune heure réglée
+Ausschalten | Switch off | Désactiver
+Wähle oben aus, was geschaltet werden soll. | Choose above what to switch. | Choisissez ci-dessus ce qu'il faut commander.
+Stelle eine Zeit zum Starten oder Beenden ein. | Set a time to start or stop. | Réglez une heure de début ou de fin.
+Das Ende liegt vor dem Start. | The end is before the start. | La fin est avant le début.
+Wähle mindestens einen Wochentag aus. | Choose at least one weekday. | Choisissez au moins un jour de la semaine.
+Die eingestellte Zeit ist schon vorbei. | The set time has already passed. | L'heure réglée est déjà passée.
+Ausgeschaltet: Zu den eingestellten Zeiten passiert nichts. | Switched off: nothing happens at the set times. | Désactivée : rien ne se passe aux heures réglées.
+Nächster Start: %s | Next start: %s | Prochain début : %s
+Nächstes Ende: %s | Next end: %s | Prochaine fin : %s
+PC_DIMMER muss dann laufen und dieses Projekt geöffnet haben. Der PC geht bis dahin nicht von selbst in den Ruhezustand. | PC_DIMMER must be running then with this project open. Until then the PC will not go to sleep by itself. | PC_DIMMER doit alors être lancé avec ce projet ouvert. D'ici là, le PC ne se met pas en veille de lui-même.
+Wähle zuerst aus, was die Zeitsteuerung schalten soll. | First choose what the schedule should switch. | Choisissez d'abord ce que la programmation doit commander.
+Stelle zuerst eine Zeit zum Starten oder Beenden ein. | First set a time to start or stop. | Réglez d'abord une heure de début ou de fin.
+Takt einstellen | Set beat | Régler le rythme
+Interner Takt | Internal beat | Rythme interne
+Von Hand | By hand | À la main
+von Hand | by hand | à la main
+Nächster Schlag | Next beat | Temps suivant
+Im Takt der Musik antippen (Taste T) | Tap to the beat of the music (T key) | Taper au rythme de la musique (touche T)
+Schaltet den Takt einen Schlag weiter (Taste T) | Advances the beat by one (T key) | Avance le rythme d'un temps (touche T)
+Einstellen … | Settings … | Régler …
+Eingang, Frequenzbereich und Empfindlichkeit | Input, frequency range and sensitivity | Entrée, plage de fréquences et sensibilité
+kein Ton | no sound | pas de son
+Takt von der Soundkarte | Beat from the sound card | Rythme par la carte son
+Eingang | Input | Entrée
+Eingang: | Input: | Entrée :
+Mithören: | Listen to: | Écouter :
+Mikrofon oder Eingang: Standardgerät von Windows | Microphone or input: Windows default device | Micro ou entrée : appareil par défaut de Windows
+Musik von diesem PC mithören: Standardgerät von Windows | Listen to music from this PC: Windows default device | Écouter la musique de ce PC : appareil par défaut de Windows
+Eingang ist nicht angeschlossen | Input is not connected | L'entrée n'est pas branchée
+Bassschläge | Bass beats | Basses
+Empfindlichkeit | Sensitivity | Sensibilité
+Ausgewerteter Bereich: %.0f bis %.0f Hz (Grenzen ziehen) | Range used: %.0f to %.0f Hz (drag the edges) | Plage utilisée : %.0f à %.0f Hz (tirer les bords)
+Erkannt: %s. Der markierte Bereich leuchtet bei jedem Schlag auf. | Detected: %s. The marked range lights up on every beat. | Détecté : %s. La plage marquée s'éclaire à chaque temps.
+Am gewählten Eingang ist kein Ton zu hören. Bis Musik kommt, bleibt der Takt stehen. | There is no sound at the chosen input. The beat waits until music arrives. | Aucun son sur l'entrée choisie. Le rythme attend l'arrivée de la musique.
+Es ist kein Mikrofon oder Eingang angeschlossen | No microphone or input is connected | Aucun micro ni entrée n'est branché
+Der gewählte Toneingang ist nicht angeschlossen | The chosen sound input is not connected | L'entrée son choisie n'est pas branchée
+Der Toneingang lässt sich nicht öffnen | The sound input cannot be opened | Impossible d'ouvrir l'entrée son
+Der Toneingang antwortet nicht | The sound input does not respond | L'entrée son ne répond pas
+Windows erlaubt den Zugriff auf das Mikrofon nicht. Schalte ihn in den Windows-Einstellungen unter "Datenschutz", "Mikrofon" für Desktop-Apps ein. | Windows does not allow access to the microphone. Switch it on for desktop apps in the Windows settings under "Privacy", "Microphone". | Windows n'autorise pas l'accès au micro. Activez-le pour les applications de bureau dans les paramètres Windows, sous « Confidentialité », « Microphone ».
+Wie oft? | How often? | À quelle fréquence ?

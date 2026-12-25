@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="color150dmx.png">
+ <information>
+  <name>TF-5 DMX Flower 8.3.11 v2</name>
+  <vendor>Eurolite</vendor>
+  <author>Gerrit Beul</author>
+  <description>TF-5 DMX-Flower-Effect</description>
+ </information>
+ <channels>
+  <function channel="0" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special1" name="Flower Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <gobos>
+  <item name="Blackout" value="0" valueend="5" filename="flower.png"/>
+  <item name="Strobe-Effekt" value="6" valueend="39" filename="Flash.png"/>
+  <item name="Gobo 1" value="46" valueend="51" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="52" valueend="57" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="58" valueend="63" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="64" valueend="69" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="70" valueend="75" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="76" valueend="81" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="82" valueend="87" filename="Gobo07.png"/>
+  <item name="Gobo 8" value="88" valueend="93" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="94" valueend="99" filename="Gobo09.png"/>
+  <item name="Gobo 10" value="100" valueend="105" filename="Gobo10.png"/>
+  <item name="Gobo 11" value="106" valueend="111" filename="Gobo11.png"/>
+  <item name="Gobo 12" value="112" valueend="117" filename="Gobo12.png"/>
+  <item name="Gobo 13" value="118" valueend="123" filename="Gobo13.png"/>
+  <item name="Gobo 1 Shake" value="130" valueend="135" filename="Gobo01.png"/>
+  <item name="Gobo 2 Shake" value="136" valueend="141" filename="Gobo02.png"/>
+  <item name="Gobo 3 Shake" value="142" valueend="147" filename="Gobo03.png"/>
+  <item name="Gobo 4 Shake" value="148" valueend="153" filename="Gobo04.png"/>
+  <item name="Gobo 5 Shake" value="154" valueend="159" filename="Gobo05.png"/>
+  <item name="Gobo 6 Shake" value="160" valueend="165" filename="Gobo06.png"/>
+  <item name="Gobo 7 Shake" value="166" valueend="172" filename="Gobo07.png"/>
+  <item name="Gobo 8 Shake" value="173" valueend="177" filename="Gobo08.png"/>
+  <item name="Gobo 9 Shake" value="178" valueend="183" filename="Gobo09.png"/>
+  <item name="Gobo 10 Shake" value="184" valueend="189" filename="Gobo10.png"/>
+  <item name="Gobo 11 Shake" value="190" valueend="195" filename="Gobo11.png"/>
+  <item name="Gobo 12 Shake" value="196" valueend="201" filename="Gobo12.png"/>
+  <item name="Gobo 13 Shake" value="202" valueend="207" filename="Gobo13.png"/>
+  <item name="Rotierendes Goborad" value="226" valueend="255" filename="Gobo01.png"/>
+ </gobos>
+</device>

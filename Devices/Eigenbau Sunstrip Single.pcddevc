@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PowerStick.png">
+ <information>
+  <name>Powerstick Single</name>
+  <vendor>Eigenbau</vendor>
+  <author>Peter</author>
+  <description>Toms Lichtbar Einzelkanal</description>
+ </information>
+ <channels>
+  <function channel="0" type="DIMMER" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

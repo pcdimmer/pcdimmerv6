@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="stroboskop.png">
+ <information>
+  <name>Superstrobe 2700</name>
+  <vendor>Eurolite</vendor>
+  <author>Max Pabel</author>
+  <description>Eurolite DMX Superstrobe 2700</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Frequenz" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer" name="Intensität" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

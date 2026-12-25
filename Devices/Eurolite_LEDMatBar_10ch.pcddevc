@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Eurolite-TF5.png">
+ <information>
+  <name>LED MAT-Bar (10-Kanal-Modus)</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Strobe-Combo</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special3" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special4" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="special5" name="Bernstein" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special6" name="Chaser 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special7" name="Chaser 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="special8" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="0" ch1="0" ch8="0" ch9="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+</device>

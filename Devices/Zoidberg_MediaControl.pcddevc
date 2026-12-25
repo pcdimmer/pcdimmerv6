@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="par56silber.png">
+ <information>
+  <name>MediaControl</name>
+  <vendor>Zoidberg</vendor>
+  <author>Christian Nöding</author>
+  <description>Steuerung für Mediacenter von Zoidberg</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Modus" minvalue="0" maxvalue="5" fade="yes"/>
+  <function channel="1" type="special2" name="Playliste" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special3" name="Playlisteintrag" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="extra" name="Bildzeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

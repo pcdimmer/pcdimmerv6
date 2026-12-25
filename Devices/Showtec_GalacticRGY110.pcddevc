@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="el60g.png">
+ <information>
+  <name>Galactic RGY-110</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>Laser mit Rot Grün und Gelb</description>
+ </information>
+ <channels>
+  <function channel="0" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="picture" name="Grafik" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="position" name="Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="zoom" name="Zoom" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Blanking" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="0" MaxValue="255"/>
+</device>

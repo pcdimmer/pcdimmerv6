@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="colorwash.png">
+ <information>
+  <name>ColorFusion</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Multifunktionale Farblampe mit RGB-Mischung</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special1" name="Modus" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

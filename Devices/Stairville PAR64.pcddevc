@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PAR64.png">
+ <information>
+  <name>PAR64</name>
+  <vendor>Stairville</vendor>
+  <author>Peter Benutzer</author>
+  <description>Neuer PAR64</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

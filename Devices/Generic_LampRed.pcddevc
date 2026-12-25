@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="lamp_red.png">
+ <information>
+  <name>Lampe Rot</name>
+  <vendor>Generic</vendor>
+  <author>Geert</author>
+  <description>Einfache Lampe</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

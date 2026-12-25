@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="pocketscan.png">
+ <information>
+  <name>Panther</name>
+  <vendor>JBLighting</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special1" name="Reflektor" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch2="128" ch3="128" ch4="128"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

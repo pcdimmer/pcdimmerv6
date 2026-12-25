@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>Phantom 250</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>MovingHead mit 14 Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special1" name="Lampensteuerung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special2" name="Effekt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="8" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="8" MinValue="23" MaxValue="85"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="128" LeftMaxValue="255" OffValue="128" RightMinValue="128" RightMaxValue="255"/>
+ <prisma SingleValue="0" TripleValue="245"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="1" r="255" g="255" b="255"/>
+  <item name="Blau" value="15" valueend="16" r="0" g="0" b="255"/>
+  <item name="Rot" value="23" valueend="24" r="255" g="0" b="0"/>
+  <item name="Pink" value="31" valueend="32" r="255" g="198" b="241"/>
+  <item name="Grün" value="38" valueend="39" r="0" g="255" b="0"/>
+  <item name="Gelb" value="45" valueend="46" r="255" g="255" b="0"/>
+  <item name="Magenta" value="55" valueend="56" r="255" g="0" b="255"/>
+  <item name="UV" value="62" valueend="63" r="128" g="0" b="128"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="9" filename="Open.png"/>
+  <item name="Cones" value="10" valueend="19" filename="Cones3.png"/>
+  <item name="Fan" value="20" valueend="29" filename="Fan7.png"/>
+  <item name="Eclipse" value="30" valueend="39" filename="Eclipse.png"/>
+  <item name="Triangle" value="40" valueend="49" filename="Triangle.png"/>
+  <item name="Turbine" value="50" valueend="59" filename="Turbine1.png"/>
+  <item name="Glass" value="60" valueend="69" filename="DropGlass.png"/>
+  <item name="Sunburst" value="70" valueend="79" filename="Sunburst.png"/>
+ </gobos>
+</device>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="MARTIN_atomic 3000.png">
+ <information>
+  <name>Atomic 3000 (1ch)</name>
+  <vendor>Martin</vendor>
+  <author>Colin</author>
+  <description>Neues Gerät</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Intensity" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

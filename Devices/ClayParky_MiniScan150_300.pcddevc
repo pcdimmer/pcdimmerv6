@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>MiniScan150_300</name>
+  <vendor>ClayParky</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit 5 Gobos</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="dimmer" OffValue="77" MinValue="77" MaxValue="126"/>
+ <dimmer OffValue="0" MaxValue="77"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Rot" value="17" valueend="17" r="255" g="0" b="0"/>
+  <item name="Gelb" value="33" valueend="33" r="255" g="255" b="0"/>
+  <item name="Violett" value="48" valueend="48" r="128" g="0" b="128"/>
+  <item name="Grün" value="65" valueend="65" r="0" g="255" b="0"/>
+  <item name="Orange" value="80" valueend="80" r="255" g="128" b="0"/>
+  <item name="Blau" value="97" valueend="97" r="0" g="0" b="255"/>
+  <item name="Rosa" value="115" valueend="115" r="255" g="0" b="255"/>
+ </colors>
+</device>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="derbydoppelt.png">
+ <information>
+  <name>Dekker LED (8ch.)</name>
+  <vendor>American DJ</vendor>
+  <author>Martin</author>
+  <description>Dekker LED im 8 Kanal Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="gobo1rot" name="Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="speed" name="Speed" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="255" LeftMaxValue="128" OffValue="0" RightMinValue="1" RightMaxValue="127"/>
+ <gobos>
+  <item name="Manual" value="0" valueend="0" filename="Gobo01.png"/>
+  <item name="4 Farben Fade" value="1" valueend="26" filename="Gobo02.png"/>
+  <item name="9 Farben Fade" value="27" valueend="51" filename="Gobo03.png"/>
+  <item name="4 Farben Loop" value="52" valueend="76" filename="Gobo04.png"/>
+  <item name="9 Farben Loop" value="77" valueend="101" filename="Gobo05.png"/>
+  <item name="Dim -&gt; Bright" value="102" valueend="126" filename="Gobo06.png"/>
+  <item name="Bright -&gt; Dim" value="127" valueend="151" filename="Gobo07.png"/>
+  <item name="Dim -&gt; Bright -&gt; Dim" value="152" valueend="176" filename="Gobo08.png"/>
+  <item name="Strobe" value="177" valueend="201" filename="Gobo09.png"/>
+  <item name="9 Farben Strobe" value="202" valueend="226" filename="Gobo10.png"/>
+  <item name="RGB Strobe" value="227" valueend="254" filename="Gobo11.png"/>
+  <item name="Programmzyklus" value="255" valueend="255" filename="Gobo12.png"/>
+ </gobos>
+</device>

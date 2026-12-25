@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="par36.png">
+ <information>
+  <name>Pinspot PST-9</name>
+  <vendor>Eurolite</vendor>
+  <author>Martin</author>
+  <description>9 W RGB Pinspot mit 6° Abstrahlwinkel für Spiegelkugeln</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="G" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Masterdimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="Shutter / Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="255" ch1="255" ch2="255" ch3="255"/>
+ <shutter ChannelName="shutter" OpenValue="7" CloseValue="3"/>
+ <strobe ChannelName="shutter" OffValue="7" MinValue="11" MaxValue="255"/>
+</device>

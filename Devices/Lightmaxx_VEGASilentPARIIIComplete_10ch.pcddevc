@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>VEGA Silent PAR III Complete</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>14x18W RGBWA-UV - 10-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special1" name="Makros" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="speed" name="Makro-Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="a" name="Amber" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="uv" name="UV" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="255" ch2="0" ch3="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

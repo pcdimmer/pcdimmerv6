@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="microspot.png">
+ <information>
+  <name>Micro Spot LED (13-Kanal)</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>Kleiner MovingHead im 13-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="extra" name="LED-Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special1" name="AutoProgramm" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="0" MaxValue="134"/>
+ <colors>
+  <item name="Geschlossen" value="0" valueend="7" r="0" g="0" b="0"/>
+  <item name="Weiß" value="8" valueend="21" r="255" g="255" b="255"/>
+  <item name="Rot" value="22" valueend="35" r="255" g="0" b="0"/>
+  <item name="Grün" value="36" valueend="49" r="0" g="128" b="0"/>
+  <item name="UV" value="50" valueend="63" r="128" g="0" b="128"/>
+  <item name="Hellblau" value="64" valueend="77" r="166" g="202" b="240"/>
+  <item name="Pink" value="78" valueend="91" r="255" g="128" b="192"/>
+  <item name="Gelb" value="92" valueend="105" r="255" g="255" b="0"/>
+  <item name="Magenta" value="106" valueend="119" r="255" g="0" b="255"/>
+  <item name="Farbkorrektur 1" value="120" valueend="133" r="255" g="251" b="240"/>
+  <item name="Hellgrün" value="134" valueend="147" r="0" g="255" b="0"/>
+  <item name="Farbkorrektur 2" value="148" valueend="161" r="255" g="255" b="215"/>
+  <item name="Farbkorrektur 3" value="162" valueend="189" r="255" g="255" b="174"/>
+  <item name="Hellpink" value="190" valueend="203" r="255" g="166" b="255"/>
+  <item name="Farbkorrektur 4" value="204" valueend="217" r="255" g="255" b="157"/>
+  <item name="Farbkorrektur 5" value="218" valueend="231" r="255" g="255" b="117"/>
+  <item name="Regenbogeneffekt" value="232" valueend="255" r="192" g="220" b="192"/>
+ </colors>
+</device>

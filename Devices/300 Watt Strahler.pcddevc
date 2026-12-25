@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="strahler.png">
+ <information>
+  <name>300Watt Spot</name>
+  <vendor>Unbekannt</vendor>
+  <author>Peter</author>
+  <description>Spot</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

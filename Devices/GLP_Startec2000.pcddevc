@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>Startec2000 Extended II</name>
+  <vendor>GLP</vendor>
+  <author>Christian Nöding</author>
+  <description>MovingHead</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="moves" name="Bewegungen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="4" r="255" g="255" b="255"/>
+  <item name="Grün" value="10" valueend="14" r="0" g="255" b="0"/>
+  <item name="Rot" value="20" valueend="24" r="255" g="0" b="0"/>
+  <item name="UV" value="30" valueend="34" r="128" g="0" b="128"/>
+  <item name="Gelb" value="40" valueend="44" r="255" g="255" b="0"/>
+  <item name="Pink" value="50" valueend="54" r="255" g="202" b="255"/>
+  <item name="Türkis" value="60" valueend="64" r="0" g="128" b="128"/>
+  <item name="Orange" value="70" valueend="74" r="255" g="128" b="0"/>
+  <item name="Hellblau" value="80" valueend="84" r="166" g="202" b="240"/>
+  <item name="Magenta" value="90" valueend="94" r="255" g="0" b="255"/>
+ </colors>
+ <gobos>
+  <item name="Gobo 1" value="0" valueend="9" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="10" valueend="19" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="20" valueend="29" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="30" valueend="39" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="40" valueend="49" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="50" valueend="127" filename="Gobo06.png"/>
+ </gobos>
+</device>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>DJ Scan 200</name>
+  <vendor>Futurelight</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit Gobo- und Farbrad sowie Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Dunkelrot" value="11" valueend="11" r="128" g="0" b="0"/>
+  <item name="Gelb" value="22" valueend="22" r="255" g="255" b="0"/>
+  <item name="Dunkelblau" value="33" valueend="33" r="0" g="0" b="128"/>
+  <item name="Hellgrün" value="44" valueend="44" r="0" g="255" b="0"/>
+  <item name="Pink" value="55" valueend="55" r="255" g="128" b="192"/>
+  <item name="Tiefblau" value="66" valueend="66" r="0" g="0" b="117"/>
+  <item name="Rot" value="77" valueend="77" r="255" g="0" b="0"/>
+  <item name="Hellgelb" value="88" valueend="88" r="255" g="255" b="185"/>
+  <item name="Hellblau" value="99" valueend="99" r="0" g="255" b="255"/>
+  <item name="Rot" value="110" valueend="110" r="255" g="53" b="53"/>
+  <item name="Dunkelgrün" value="121" valueend="121" r="0" g="128" b="0"/>
+ </colors>
+</device>

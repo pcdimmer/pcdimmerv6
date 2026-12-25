@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner.png">
+ <information>
+  <name>SC-X50</name>
+  <vendor>Stairville</vendor>
+  <author>Martin</author>
+  <description>Geheimtipp LED Scanner unter 400€</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="special1" name="SPECIAL1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special2" name="Programmabläufe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127" ch3="255" ch4="255"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="8" MaxValue="215"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="148" LeftMaxValue="231" OffValue="0" RightMinValue="64" RightMaxValue="147"/>
+ <prisma SingleValue="0" TripleValue="252"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="7" r="255" g="255" b="255"/>
+  <item name="Gelb" value="8" valueend="13" r="255" g="255" b="0"/>
+  <item name="Rosa" value="14" valueend="20" r="255" g="128" b="128"/>
+  <item name="Grün" value="21" valueend="27" r="0" g="128" b="0"/>
+  <item name="Rot" value="28" valueend="34" r="255" g="0" b="0"/>
+  <item name="Blau" value="35" valueend="41" r="0" g="0" b="255"/>
+  <item name="Grasgrün" value="42" valueend="48" r="0" g="255" b="0"/>
+  <item name="Lachsrot" value="49" valueend="55" r="255" g="128" b="64"/>
+  <item name="Dunkelblau" value="56" valueend="63" r="0" g="0" b="128"/>
+  <item name="Weiß / Gelb" value="64" valueend="70" r="255" g="255" b="111"/>
+  <item name="Gelb / Rosa" value="71" valueend="77" r="252" g="184" b="44"/>
+  <item name="Rosa / Grün" value="78" valueend="84" r="0" g="0" b="0"/>
+  <item name="Grün / Rot" value="85" valueend="91" r="0" g="0" b="0"/>
+  <item name="Rot / Blau" value="92" valueend="98" r="253" g="208" b="147"/>
+  <item name="Blau / Grasgrün" value="99" valueend="105" r="0" g="128" b="128"/>
+  <item name="Grasgrün / Lachsrot" value="106" valueend="112" r="255" g="128" b="64"/>
+  <item name="Lachsrot / Dunkelblau" value="113" valueend="119" r="128" g="0" b="128"/>
+  <item name="Dunkelblau / Weiß" value="120" valueend="127" r="0" g="255" b="255"/>
+  <item name="Rainbow (positiv)" value="128" valueend="191" r="166" g="202" b="240"/>
+  <item name="Rainbow (negativ)" value="192" valueend="255" r="160" g="160" b="164"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Gobo 1" value="8" valueend="15" filename="R0000035.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Breakupsmall.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="A-DJ_005.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="Bio.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="Rose.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="Spikes.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="Cones4.png"/>
+  <item name="Gobo 7 shaked" value="64" valueend="71" filename="Cones4.png"/>
+  <item name="Gobo 6 shaked" value="72" valueend="79" filename="Spikes.png"/>
+  <item name="Gobo 5 shaked" value="80" valueend="87" filename="Rose.png"/>
+  <item name="Gobo 4 shaked" value="88" valueend="95" filename="Bio.png"/>
+  <item name="Gobo 3 shaked" value="96" valueend="103" filename="A-DJ_005.png"/>
+  <item name="Gobo 2 shaked" value="104" valueend="111" filename="BreakUpRectangles1.png"/>
+  <item name="Gobo 1 shaked" value="112" valueend="119" filename="dotcircle2.png"/>
+  <item name="Offen" value="120" valueend="127" filename="Open.png"/>
+  <item name="Gobodurchlauf rechts" value="128" valueend="191" filename="Gobo01.png"/>
+  <item name="Gobodurchlauf links" value="192" valueend="255" filename="Gobo02.png"/>
+ </gobos>
+</device>

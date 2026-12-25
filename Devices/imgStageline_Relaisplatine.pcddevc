@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="schuko.png">
+ <information>
+  <name>DMX Wendecontroller</name>
+  <vendor>Stageline</vendor>
+  <author>Christian Nöding</author>
+  <description>Relaisplatine mit 8 Relais</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Relais 1" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="special2" name="Relais 2" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="special3" name="Relais 3" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="special4" name="Relais 4" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special5" name="Relais 5" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="special6" name="Relais 6" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="special7" name="Relais 7" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="special8" name="Relais 8" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

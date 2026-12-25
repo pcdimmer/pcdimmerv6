@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="pocketscan.png">
+ <information>
+  <name>RoboScan 812</name>
+  <vendor>Martin</vendor>
+  <author>Christian Nöding</author>
+  <description>Kleiner 150W Scanner</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="SPECIAL1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special2" name="Farbgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch3="127" ch4="127"/>
+ <colors>
+  <item name="Schwarz" value="0" valueend="0" r="0" g="0" b="0"/>
+  <item name="Weiß" value="16" valueend="16" r="255" g="255" b="255"/>
+  <item name="Farbe 1" value="31" valueend="31" r="255" g="0" b="0"/>
+  <item name="Farbe 2" value="46" valueend="46" r="128" g="0" b="0"/>
+  <item name="Farbe 3" value="61" valueend="61" r="255" g="255" b="0"/>
+  <item name="Farbe 4" value="76" valueend="76" r="128" g="128" b="0"/>
+  <item name="Farbe 5" value="91" valueend="91" r="0" g="255" b="0"/>
+  <item name="Farbe 6" value="106" valueend="106" r="0" g="128" b="0"/>
+  <item name="Farbe 7" value="121" valueend="121" r="0" g="255" b="255"/>
+  <item name="Farbe 8" value="136" valueend="136" r="0" g="128" b="128"/>
+  <item name="Farbe 9" value="151" valueend="151" r="0" g="0" b="255"/>
+  <item name="Farbe 10" value="166" valueend="166" r="0" g="0" b="128"/>
+  <item name="Farbe 11" value="180" valueend="180" r="255" g="0" b="255"/>
+ </colors>
+</device>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Showtec Fogjet.png">
+ <information>
+  <name>Fogjet</name>
+  <vendor>Showtec</vendor>
+  <author>Colin</author>
+  <description>Fogger</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Fog" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

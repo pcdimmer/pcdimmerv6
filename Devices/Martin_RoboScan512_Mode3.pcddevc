@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="pocketscan.png">
+ <information>
+  <name>RoboScan 512 (Mode 3)</name>
+  <vendor>Martin</vendor>
+  <author>Christian Nöding</author>
+  <description>Kleiner 150W Scanner</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Funktionen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="gobo2" name="Effektrad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch4="127" ch5="127" ch6="127"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Pink" value="8" valueend="8" r="255" g="202" b="202"/>
+  <item name="Magenta" value="16" valueend="16" r="255" g="0" b="255"/>
+  <item name="Primärrot" value="24" valueend="24" r="255" g="0" b="0"/>
+  <item name="Flammrot" value="32" valueend="32" r="255" g="64" b="0"/>
+  <item name="Dunkelorange" value="40" valueend="40" r="128" g="64" b="0"/>
+  <item name="Orange" value="48" valueend="48" r="255" g="128" b="0"/>
+  <item name="Gelb" value="56" valueend="56" r="255" g="255" b="0"/>
+  <item name="Hellgrün" value="64" valueend="64" r="0" g="255" b="0"/>
+  <item name="Farngrün" value="72" valueend="72" r="0" g="174" b="0"/>
+  <item name="Türkis" value="80" valueend="80" r="0" g="128" b="128"/>
+  <item name="Cyan" value="88" valueend="88" r="0" g="191" b="191"/>
+  <item name="Hellblau" value="96" valueend="96" r="0" g="255" b="255"/>
+  <item name="Dunkelviolett" value="104" valueend="104" r="128" g="0" b="128"/>
+  <item name="Dunkelblau" value="112" valueend="112" r="0" g="0" b="128"/>
+  <item name="UV Pass" value="120" valueend="120" r="64" g="0" b="64"/>
+  <item name="Multicolor 1" value="128" valueend="128" r="26" g="26" b="26"/>
+  <item name="Multicolor 2" value="136" valueend="136" r="37" g="37" b="37"/>
+ </colors>
+</device>

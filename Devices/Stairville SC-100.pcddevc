@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="SC-100.png">
+ <information>
+  <name>SC-100</name>
+  <vendor>Stairville</vendor>
+  <author>Peter</author>
+  <description>Scanner</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Matrix" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Strob" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="10" MaxValue="249"/>
+ <colors>
+  <item name="Blackout" value="0" valueend="9" r="0" g="0" b="0"/>
+  <item name="Pattern 01" value="10" valueend="19" r="255" g="0" b="0"/>
+  <item name="Pattern 02" value="20" valueend="29" r="128" g="0" b="0"/>
+  <item name="Pattern 03" value="30" valueend="39" r="255" g="255" b="0"/>
+  <item name="Pattern 04" value="40" valueend="49" r="128" g="128" b="0"/>
+  <item name="Pattern 05" value="50" valueend="59" r="0" g="255" b="0"/>
+  <item name="Pattern 06" value="60" valueend="69" r="0" g="128" b="0"/>
+  <item name="Pattern 07" value="70" valueend="79" r="0" g="255" b="255"/>
+  <item name="Pattern 08" value="80" valueend="89" r="0" g="128" b="128"/>
+  <item name="Pattern 09" value="90" valueend="99" r="0" g="0" b="255"/>
+  <item name="Pattern 10" value="100" valueend="109" r="0" g="0" b="128"/>
+  <item name="Pattern 11" value="110" valueend="119" r="255" g="0" b="255"/>
+  <item name="Pattern 12" value="120" valueend="129" r="128" g="0" b="128"/>
+  <item name="Pattern 13" value="130" valueend="139" r="192" g="220" b="192"/>
+  <item name="Pattern 14" value="140" valueend="149" r="166" g="202" b="240"/>
+  <item name="Pattern 15" value="150" valueend="159" r="255" g="251" b="240"/>
+  <item name="Chase 01" value="160" valueend="169" r="192" g="192" b="192"/>
+  <item name="Chase 02" value="170" valueend="179" r="160" g="160" b="164"/>
+  <item name="Chase 03" value="180" valueend="189" r="128" g="128" b="128"/>
+  <item name="Chase 04" value="190" valueend="199" r="255" g="128" b="64"/>
+  <item name="Chase 05" value="200" valueend="209" r="128" g="255" b="0"/>
+  <item name="Chase 06" value="210" valueend="219" r="128" g="0" b="255"/>
+  <item name="Chase 07" value="220" valueend="229" r="0" g="128" b="255"/>
+  <item name="Chase 08" value="230" valueend="239" r="128" g="0" b="64"/>
+  <item name="Chase 09" value="240" valueend="249" r="64" g="0" b="128"/>
+  <item name="Chase 10" value="250" valueend="255" r="128" g="128" b="0"/>
+ </colors>
+</device>

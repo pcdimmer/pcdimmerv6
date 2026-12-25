@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>Ypoc 575 Pro</name>
+  <vendor>GLP</vendor>
+  <author>Christian Nöding</author>
+  <description>Kopfbewegter Scheinwerfer mit vielen Zusatzfunktionen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="Pan-Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Tilt-Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Gobos 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Gobo-Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="gobo2" name="Gobos 2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="special1" name="Spezial" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="moves" name="Bewegung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch2="127"/>
+ <shutter ChannelName="shutter" OpenValue="240" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="132" LeftMaxValue="253" OffValue="132" RightMinValue="132" RightMaxValue="253"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Brilliant Blau" value="4" valueend="4" r="166" g="202" b="240"/>
+  <item name="Blau" value="8" valueend="8" r="0" g="0" b="255"/>
+  <item name="Violett" value="12" valueend="12" r="128" g="0" b="128"/>
+  <item name="Magenta" value="16" valueend="16" r="255" g="0" b="128"/>
+  <item name="Pink" value="20" valueend="20" r="255" g="0" b="255"/>
+  <item name="Orange" value="24" valueend="24" r="255" g="128" b="0"/>
+  <item name="Canary" value="28" valueend="28" r="0" g="128" b="0"/>
+  <item name="Italian Blau" value="32" valueend="32" r="0" g="0" b="128"/>
+  <item name="Türkis" value="36" valueend="36" r="0" g="128" b="128"/>
+  <item name="Jade" value="40" valueend="40" r="255" g="251" b="240"/>
+  <item name="Rot" value="44" valueend="44" r="255" g="0" b="0"/>
+ </colors>
+</device>

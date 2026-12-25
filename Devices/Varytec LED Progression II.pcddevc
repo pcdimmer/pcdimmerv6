@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="leddevil.png">
+ <information>
+  <name>LED Progression</name>
+  <vendor>Varytec</vendor>
+  <author>Peter</author>
+  <description>LED Cube</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="COLOR1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="prismarot" name="PRISMAROT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special1" name="Strob" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="special1" OffValue="0" MinValue="1" MaxValue="255"/>
+ <prismarot ChannelName="prismarot" LeftMinValue="10" LeftMaxValue="120" OffValue="128" RightMinValue="135" RightMaxValue="245"/>
+ <colors>
+  <item name="Farbe 1" value="0" valueend="16" r="255" g="0" b="0"/>
+  <item name="Farbe 2" value="17" valueend="33" r="128" g="0" b="0"/>
+  <item name="Farbe 3" value="34" valueend="50" r="255" g="255" b="0"/>
+  <item name="Farbe 4" value="51" valueend="67" r="128" g="128" b="0"/>
+  <item name="Farbe 5" value="68" valueend="84" r="0" g="255" b="0"/>
+  <item name="Farbe 6" value="85" valueend="101" r="0" g="128" b="0"/>
+  <item name="Farbe 7" value="102" valueend="118" r="0" g="255" b="255"/>
+  <item name="Farbe 8" value="119" valueend="135" r="0" g="128" b="128"/>
+  <item name="Farbe 9" value="136" valueend="152" r="0" g="0" b="255"/>
+  <item name="Farbe 10" value="153" valueend="169" r="0" g="0" b="128"/>
+  <item name="Farbe 11" value="170" valueend="186" r="255" g="0" b="255"/>
+  <item name="Farbe 12" value="187" valueend="203" r="128" g="0" b="128"/>
+  <item name="Farbe 13" value="204" valueend="220" r="192" g="220" b="192"/>
+  <item name="Farbe 14" value="221" valueend="237" r="166" g="202" b="240"/>
+  <item name="Farbe 15" value="238" valueend="255" r="255" g="251" b="240"/>
+ </colors>
+</device>

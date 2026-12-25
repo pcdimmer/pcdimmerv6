@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>Vector Silent PAR ARC</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>18x15W RGBWA - 9-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="a" name="Amber" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="special1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="255" ch6="0" ch7="0" ch8="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="laserworld-es300rgbv.png">
+ <information>
+  <name>ES-300 RGBV Januari 2011</name>
+  <vendor>Laserworld</vendor>
+  <author>Colin</author>
+  <description>ES-300 RGBV Januari 2011</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="mode" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="patterns / animations" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="special3" name="strobe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="speed" name="Pointspeed" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special5" name="horizontal movement*" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="special6" name="vertical movement*" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="zoom" name="zoom" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="COLOR1" name="reset" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="8" type="special7" name="reset" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="9" type="special8" name="Rotation X" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="10" type="special9" name="Rotation Y" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="11" type="special10" name="Rotation Z" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

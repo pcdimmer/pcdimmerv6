@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>DJ Scan 600</name>
+  <vendor>Futurelight</vendor>
+  <author>Dennis Montag</author>
+  <description>Scanner mit Gobo-, Prismen- und Farbrad sowie Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="gobo1rot" name="Gobo-Rotation" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="focus" name="Focus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Magenta" value="19" valueend="19" r="128" g="0" b="128"/>
+  <item name="Gelb" value="36" valueend="36" r="255" g="255" b="0"/>
+  <item name="Cyan" value="56" valueend="56" r="0" g="255" b="255"/>
+  <item name="Rot" value="74" valueend="74" r="255" g="0" b="0"/>
+  <item name="Grün" value="92" valueend="92" r="0" g="128" b="0"/>
+  <item name="Pink" value="111" valueend="111" r="255" g="0" b="255"/>
+  <item name="UV" value="127" valueend="127" r="0" g="0" b="255"/>
+  <item name="Rainbow vor" value="128" valueend="128" r="255" g="255" b="255"/>
+  <item name="Rainbow zurück" value="192" valueend="192" r="255" g="255" b="255"/>
+ </colors>
+</device>

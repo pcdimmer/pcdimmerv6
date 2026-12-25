@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PAR64_CP60.png">
+ <information>
+  <name>PAR64 CP60</name>
+  <vendor>Theaterlampen</vendor>
+  <author>amptrax.de</author>
+  <description>PAR64 CP60</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

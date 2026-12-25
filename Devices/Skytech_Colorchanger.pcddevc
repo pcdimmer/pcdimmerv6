@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Colorflood.PNG">
+ <information>
+  <name>ColorchangerRGB</name>
+  <vendor>Skytec</vendor>
+  <author>Geert</author>
+  <description>Colorchanger with 7 colors</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Intensity" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="color1" name="Color" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="speed" name="Fadespeed" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <colors>
+  <item name="Red" value="1" valueend="37" r="255" g="0" b="0"/>
+  <item name="yellow" value="38" valueend="75" r="255" g="255" b="0"/>
+  <item name="Green" value="76" valueend="113" r="0" g="255" b="0"/>
+  <item name="Cyan" value="114" valueend="151" r="0" g="255" b="255"/>
+  <item name="Blue" value="152" valueend="189" r="0" g="0" b="255"/>
+  <item name="Magenta" value="190" valueend="227" r="255" g="0" b="255"/>
+  <item name="White" value="228" valueend="255" r="255" g="255" b="255"/>
+ </colors>
+</device>

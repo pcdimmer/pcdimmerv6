@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="quadgem.png">
+ <information>
+  <name>EL-400RG</name>
+  <vendor>Laserworld</vendor>
+  <author>Christian Nöding</author>
+  <description>Laser mit DMX512-Steuerung und Rot/Grün-Laser</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Betriebsmodi" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="Muster" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special3" name="Animationen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Punktgeschwidigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="tilt" name="Vertikale Bewegung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="pan" name="Horizontale Bewegung" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="special4" name="Farbauswahl" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="special5" name="Reset" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="0" ch3="0" ch5="128" ch6="128" ch8="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+</device>

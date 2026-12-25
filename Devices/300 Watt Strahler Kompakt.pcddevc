@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="strahler.png">
+ <information>
+  <name>Lichtbar</name>
+  <vendor>Unbekannt</vendor>
+  <author>Peter</author>
+  <description>Lichtbar mit W,Y,R,G,B,W</description>
+ </information>
+ <channels>
+  <function channel="0" type="w" name="W" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="Yellow" name="Yellow" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="r" name="R" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="g" name="G" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="b" name="B" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

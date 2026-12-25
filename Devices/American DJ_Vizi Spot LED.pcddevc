@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>Vizi Spot LED</name>
+  <vendor>American DJ</vendor>
+  <author>Dell-Mini</author>
+  <description>MH von ADJ</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="Pan fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Tilt fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Gobo 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Gobo Indexing &amp; Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="moves" name="Pan / Tilt Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="option" name="Reset / Makro" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127" ch2="127" ch3="127" ch8="255" ch9="255"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="45" MinValue="64" MaxValue="95"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="189" LeftMaxValue="128" OffValue="191" RightMinValue="194" RightMaxValue="255"/>
+ <prisma SingleValue="0" TripleValue="33"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="14" r="255" g="255" b="255"/>
+  <item name="Rot" value="15" valueend="29" r="255" g="0" b="0"/>
+  <item name="Hellblau" value="30" valueend="44" r="0" g="255" b="255"/>
+  <item name="Grün" value="45" valueend="59" r="0" g="255" b="0"/>
+  <item name="Gelb" value="60" valueend="74" r="255" g="255" b="0"/>
+  <item name="Violett" value="75" valueend="89" r="128" g="0" b="128"/>
+  <item name="Orange" value="90" valueend="104" r="255" g="128" b="0"/>
+  <item name="Dunkelblau" value="105" valueend="119" r="0" g="0" b="128"/>
+  <item name="UV-Filter" value="120" valueend="127" r="153" g="62" b="227"/>
+  <item name="Farbdurchlauf vorwärts" value="128" valueend="189" r="192" g="220" b="192"/>
+  <item name="Stillstand" value="190" valueend="193" r="160" g="160" b="164"/>
+  <item name="Farbdurchlauf rückwärts" value="194" valueend="255" r="255" g="128" b="255"/>
+ </colors>
+ <gobos>
+  <item name="Gobo 1" value="10" valueend="19" filename="A-DJ_005.png"/>
+  <item name="Gobo 2" value="20" valueend="29" filename="Tunnel10.png"/>
+  <item name="Gobo 3" value="30" valueend="39" filename="Burst.png"/>
+  <item name="Gobo 4" value="40" valueend="49" filename="Star2.png"/>
+  <item name="Gobo 5" value="50" valueend="59" filename="Sun8.png"/>
+  <item name="Gobo 6" value="60" valueend="69" filename="Aflobet.png"/>
+  <item name="Gobo 7" value="70" valueend="79" filename="Cross8.png"/>
+  <item name="Gobodurchlauf langsam" value="192" valueend="200" filename="Gobo01.png"/>
+  <item name="Gobodurchlauf mittel" value="201" valueend="225" filename="Gobo02.png"/>
+  <item name="Gobodurchlauf schnell" value="226" valueend="255" filename="Gobo03.png"/>
+  <item name="Gobo 1 shaked" value="80" valueend="95" filename="A-DJ_005.png"/>
+  <item name="Gobo 2 shaked" value="96" valueend="111" filename="dotcircle2.png"/>
+  <item name="Gobo 3 shaked" value="112" valueend="127" filename="Burst.png"/>
+  <item name="Gobo 4 shaked" value="128" valueend="143" filename="Star2.png"/>
+  <item name="Gobo 5 shaked" value="144" valueend="159" filename="Sun2.png"/>
+  <item name="Gobo 6 shaked" value="160" valueend="175" filename="Aflobet.png"/>
+  <item name="Gobo 7 shaked" value="176" valueend="191" filename="R15040020.png"/>
+  <item name="Offen" value="0" valueend="9" filename="Open.png"/>
+ </gobos>
+</device>

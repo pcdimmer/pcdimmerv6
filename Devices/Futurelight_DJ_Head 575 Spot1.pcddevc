@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>DJ-Head 575-1</name>
+  <vendor>Futurelight</vendor>
+  <author>Simon Nuschele</author>
+  <description>DJ-Head575-1</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Vert 8Bit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="Hori 16Bit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Vert 16Bit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Speed-P-T" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special1" name="Lamp-Lüf" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="color1" name="Farbr1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="color2" name="Farbr2" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="prisma" name="Pris-rad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1" name="Stat-Go-rad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="gobo2" name="Rotier-Gorad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="gobo3" name="Indiz-roti-Gorad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="focus" name="Fokus-Zoom" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="shutter" name="Shut-Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="63" MinValue="64" MaxValue="95"/>
+ <prisma SingleValue="0" TripleValue="64"/>
+ <iris OpenValue="0" CloseValue="180"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="12" r="255" g="255" b="255"/>
+  <item name="Hellblau" value="13" valueend="25" r="0" g="255" b="255"/>
+  <item name="Rot" value="26" valueend="37" r="255" g="0" b="0"/>
+  <item name="Blau" value="38" valueend="50" r="0" g="0" b="255"/>
+  <item name="Hellgrün" value="51" valueend="63" r="0" g="255" b="0"/>
+  <item name="Gelb" value="64" valueend="76" r="255" g="255" b="0"/>
+  <item name="Magenta" value="77" valueend="89" r="128" g="0" b="128"/>
+  <item name="Cyan" value="90" valueend="101" r="255" g="0" b="255"/>
+  <item name="Grün" value="102" valueend="114" r="0" g="128" b="0"/>
+  <item name="Orange" value="115" valueend="127" r="255" g="128" b="0"/>
+  <item name="Rainbow-abn-Geschw" value="128" valueend="190" r="255" g="251" b="240"/>
+  <item name="keine Rotation" value="191" valueend="193" r="255" g="251" b="240"/>
+  <item name="Rainb-rückw-zun-Geschw" value="194" valueend="255" r="255" g="251" b="240"/>
+ </colors>
+ <colors2>
+  <item name="Weiß" value="0" valueend="11" r="255" g="255" b="255"/>
+  <item name="Dunkelrot" value="12" valueend="23" r="128" g="0" b="0"/>
+  <item name="Dunkelblau" value="24" valueend="35" r="0" g="0" b="128"/>
+  <item name="Pink" value="36" valueend="47" r="255" g="0" b="255"/>
+  <item name="Cyan" value="48" valueend="59" r="255" g="0" b="255"/>
+  <item name="Magenta" value="60" valueend="71" r="128" g="0" b="128"/>
+  <item name="Gelb" value="72" valueend="83" r="255" g="255" b="0"/>
+  <item name="Korrekturfilt6000k" value="84" valueend="95" r="160" g="160" b="164"/>
+  <item name="Korrekturfilt3200k" value="96" valueend="107" r="160" g="160" b="164"/>
+  <item name="UV-Vilter" value="108" valueend="119" r="166" g="202" b="240"/>
+  <item name="Weiß" value="120" valueend="127" r="255" g="255" b="255"/>
+  <item name="Aktiv-Makro-Funkt-Kanal7" value="128" valueend="255" r="166" g="202" b="240"/>
+ </colors2>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Gobo 1" value="8" valueend="15" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="Gobo07.png"/>
+  <item name="Gobo 8" value="64" valueend="71" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="72" valueend="79" filename="Gobo09.png"/>
+ </gobos>
+ <gobos2>
+  <item name="Offen" value="0" valueend="0" filename="Open.png"/>
+  <item name="Gobo 1" value="32" valueend="63" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="64" valueend="95" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="96" valueend="127" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="128" valueend="159" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="160" valueend="191" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="192" valueend="223" filename="Gobo06.png"/>
+ </gobos2>
+</device>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner.png">
+ <information>
+  <name>Galileo 575/1200</name>
+  <vendor>SGM</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit Gobo- und Farbrad</description>
+ </information>
+ <channels>
+  <function channel="0" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Gobo-Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="special1" name="Funktionskanal" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch4="127" ch5="127"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="8" MaxValue="112"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="128" LeftMaxValue="255" OffValue="128" RightMinValue="128" RightMaxValue="255"/>
+ <colors>
+  <item name="Weiß" value="144" valueend="144" r="255" g="255" b="255"/>
+  <item name="Gelb" value="158" valueend="158" r="255" g="255" b="0"/>
+  <item name="Magenta" value="172" valueend="172" r="255" g="0" b="255"/>
+  <item name="Rot" value="186" valueend="186" r="255" g="0" b="0"/>
+  <item name="Cyan" value="200" valueend="200" r="128" g="0" b="0"/>
+  <item name="Blau" value="214" valueend="214" r="0" g="0" b="255"/>
+  <item name="Grün" value="228" valueend="228" r="0" g="255" b="0"/>
+ </colors>
+</device>

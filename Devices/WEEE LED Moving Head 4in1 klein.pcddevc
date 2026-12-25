@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Washer.png">
+ <information>
+  <name>kleiner Sirius</name>
+  <vendor>WEEE</vendor>
+  <author>Peter</author>
+  <description>4in1 LED Moving Washer</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PANFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TILTFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="Special1" name="P/T Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Strob" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="r" name="R" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="g" name="G" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="b" name="B" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="w" name="W" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="Special2" name="Colorchoose" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special3" name="Macro" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="special4" name="Macro Speed &gt;" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special5" name="Auto/Sound/Reset Mode" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="15" type="zoom" name="ZOOM" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="16" type="special6" name="Invert" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+</device>

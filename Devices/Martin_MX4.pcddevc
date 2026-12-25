@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>MX4</name>
+  <vendor>Martin</vendor>
+  <author>Christian Nöding</author>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch3="127" ch4="127"/>
+ <shutter ChannelName="shutter" OpenValue="20" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="20" MinValue="0" MaxValue="59"/>
+ <colors>
+  <item name="Weiß" value="5" valueend="5" r="255" g="255" b="255"/>
+  <item name="Hellblau" value="17" valueend="17" r="166" g="202" b="240"/>
+  <item name="Farngrün" value="29" valueend="29" r="0" g="128" b="0"/>
+  <item name="Rot" value="41" valueend="41" r="255" g="0" b="0"/>
+  <item name="Gelb" value="53" valueend="53" r="255" g="255" b="0"/>
+  <item name="Magenta" value="65" valueend="65" r="255" g="0" b="128"/>
+  <item name="Mittelblau" value="77" valueend="77" r="0" g="77" b="255"/>
+  <item name="Tieforange" value="89" valueend="89" r="255" g="128" b="0"/>
+  <item name="Hellgrün" value="101" valueend="101" r="0" g="255" b="0"/>
+  <item name="Cyan" value="113" valueend="113" r="0" g="172" b="255"/>
+  <item name="Pink" value="125" valueend="125" r="255" g="0" b="255"/>
+  <item name="Blau" value="137" valueend="137" r="0" g="0" b="255"/>
+  <item name="Bernsteinfarbengelb" value="149" valueend="149" r="255" g="204" b="0"/>
+  <item name="Rot" value="161" valueend="161" r="128" g="0" b="0"/>
+  <item name="Grün" value="173" valueend="173" r="0" g="170" b="0"/>
+  <item name="Orange" value="185" valueend="185" r="255" g="158" b="62"/>
+  <item name="Split-Color 1" value="197" valueend="197" r="128" g="128" b="0"/>
+  <item name="Split-Color 2" value="204" valueend="204" r="128" g="128" b="64"/>
+  <item name="Remote Stand-Alone" value="210" valueend="210" r="1" g="1" b="1"/>
+ </colors>
+</device>

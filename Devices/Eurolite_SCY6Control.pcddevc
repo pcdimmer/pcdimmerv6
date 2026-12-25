@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="quadgem.png">
+ <information>
+  <name>SCY-6 (Control DDF)</name>
+  <vendor>Eurolite</vendor>
+  <author>Martin</author>
+  <description>SCY-6 Kontrolle</description>
+ </information>
+ <channels>
+  <function channel="0" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="gobo1" name="Programme / Automatik" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="10" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="10" MinValue="11" MaxValue="255"/>
+ <gobos>
+  <item name="Aus" value="0" valueend="10" filename="Offen.png"/>
+  <item name="Programm 1" value="11" valueend="24" filename="Gobo01.png"/>
+  <item name="Programm 2" value="25" valueend="38" filename="Gobo02.png"/>
+  <item name="Programm 3" value="39" valueend="52" filename="Gobo03.png"/>
+  <item name="Programm 4" value="53" valueend="66" filename="Gobo04.png"/>
+  <item name="Programm 5" value="67" valueend="80" filename="Gobo05.png"/>
+  <item name="Programm 6" value="81" valueend="94" filename="Gobo06.png"/>
+  <item name="Programm 7" value="95" valueend="108" filename="Gobo07.png"/>
+  <item name="Programm 8" value="109" valueend="122" filename="Gobo08.png"/>
+  <item name="Programm 9" value="123" valueend="136" filename="Gobo09.png"/>
+  <item name="Programm 10" value="137" valueend="150" filename="Gobo10.png"/>
+  <item name="Programm 11" value="151" valueend="164" filename="Gobo11.png"/>
+  <item name="Programm 12" value="165" valueend="178" filename="Gobo12.png"/>
+  <item name="Programm 13" value="179" valueend="192" filename="Gobo13.png"/>
+  <item name="Programm 14" value="193" valueend="206" filename="Gobo14.png"/>
+  <item name="Programm 15" value="207" valueend="220" filename="Gobo15.png"/>
+  <item name="Programm 16" value="221" valueend="250" filename="Gobo16.png"/>
+  <item name="Musiksteuerung" value="251" valueend="255" filename="Gobo17.png"/>
+ </gobos>
+</device>

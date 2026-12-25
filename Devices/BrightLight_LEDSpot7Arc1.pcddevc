@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="par36.png">
+ <information>
+  <name>LED Spot 7 (Arc1)</name>
+  <vendor>BrightLight</vendor>
+  <author>Autor</author>
+  <description>LED PAR mit 1W LEDs</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="PowerStick2.png">
+ <information>
+  <name>Mega Tri Bar (4ch)</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Kanäle: R,G,B,Dimmer</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

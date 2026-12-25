@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>DSS200 SoftScanner</name>
+  <vendor>Generic</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner-Emulation über herkömmlichen Beamer</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1rot" name="GoboRotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="special1" name="Steuerung 1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="iris" name="Breite" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="shutter" name="Höhe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="special2" name="Ansicht" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special3" name="Presets" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="0" ch2="127" ch3="0" ch4="0" ch5="128" ch6="255" ch7="255" ch8="255" ch9="10" ch10="128" ch11="128" ch12="255" ch13="0" ch14="0"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="127" LeftMaxValue="0" OffValue="128" RightMinValue="129" RightMaxValue="255"/>
+</device>

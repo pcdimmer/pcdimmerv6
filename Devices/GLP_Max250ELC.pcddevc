@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="prohead250.png">
+ <information>
+  <name>Max 250 ELC</name>
+  <vendor>GLP</vendor>
+  <author>Christopher Schmitt</author>
+  <description>Kopfbewegter Scheinwerfer mit Endlosfunktion</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special1" name="Bügel" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="special2" name="Kopf" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="moves" name="Bewegungen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farben" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <shutter ChannelName="shutter" OpenValue="8" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="8" MinValue="24" MaxValue="127"/>
+ <colors>
+  <item name="Farbkorrektur 5600K" value="0" valueend="3" r="255" g="251" b="240"/>
+  <item name="Blau 107" value="8" valueend="11" r="0" g="0" b="128"/>
+  <item name="Blau 110" value="16" valueend="19" r="0" g="0" b="255"/>
+  <item name="Blau 101" value="24" valueend="27" r="64" g="64" b="255"/>
+  <item name="Cyan 401" value="32" valueend="35" r="0" g="255" b="255"/>
+  <item name="Grün 201" value="40" valueend="43" r="0" g="255" b="0"/>
+  <item name="Grün 204" value="48" valueend="51" r="0" g="128" b="0"/>
+  <item name="Gelb 601" value="56" valueend="59" r="255" g="255" b="0"/>
+  <item name="Orange 306" value="64" valueend="67" r="255" g="128" b="0"/>
+  <item name="Rot 304" value="72" valueend="75" r="255" g="0" b="0"/>
+  <item name="Pink 303" value="80" valueend="83" r="255" g="176" b="216"/>
+  <item name="Magenta 501" value="88" valueend="91" r="255" g="0" b="255"/>
+  <item name="Magenta 507" value="96" valueend="99" r="128" g="0" b="128"/>
+  <item name="Cyan 104" value="104" valueend="107" r="166" g="202" b="240"/>
+  <item name="Orange 302" value="112" valueend="115" r="255" g="177" b="100"/>
+  <item name="Türkis 208" value="120" valueend="123" r="0" g="128" b="128"/>
+  <item name="Pink 301" value="128" valueend="131" r="255" g="128" b="192"/>
+  <item name="Gelb 603" value="136" valueend="139" r="255" g="255" b="121"/>
+  <item name="UV Blau 108" value="144" valueend="147" r="64" g="0" b="128"/>
+  <item name="Rot 301" value="152" valueend="155" r="128" g="0" b="0"/>
+  <item name="Offen" value="160" valueend="175" r="255" g="255" b="255"/>
+ </colors>
+</device>

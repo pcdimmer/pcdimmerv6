@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ledpar64.png">
+ <information>
+  <name>Complete PAR 64</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>12x12W RGBAW-UV - 9-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="a" name="Amber" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="UV" name="UV" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="special2" name="Makros" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="10" MinValue="11" MaxValue="255"/>
+</device>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="leddevil.png">
+ <information>
+  <name>LED Devil (3-Kanal)</name>
+  <vendor>JBLighting</vendor>
+  <author>Christian Nöding</author>
+  <description>LED Devil im 3-Kanal-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="color2" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="special1" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <dimmer OffValue="0" MaxValue="199"/>
+</device>

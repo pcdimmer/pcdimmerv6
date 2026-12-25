@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="par36.png">
+ <information>
+  <name>LED Spot 7 (Stage1)</name>
+  <vendor>BrightLight</vendor>
+  <author>Christian Nöding</author>
+  <description>LED PAR mit 1W LEDs</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special1" name="Makros" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="special2" name="Auto" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

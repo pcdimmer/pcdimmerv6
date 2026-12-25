@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>DJ-Scan 250xt</name>
+  <vendor>Robe</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit 6 Kanälen im 8-Bit-Modus</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="COLOR1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="gobo1rot" name="GOBO1ROT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="dimmer" OffValue="0" MinValue="96" MaxValue="255"/>
+ <dimmer OffValue="0" MaxValue="95"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="193" LeftMaxValue="255" OffValue="191" RightMinValue="128" RightMaxValue="190"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="7" r="255" g="255" b="255"/>
+  <item name="Türkis" value="8" valueend="15" r="0" g="128" b="128"/>
+  <item name="Rot" value="16" valueend="23" r="255" g="0" b="0"/>
+  <item name="Cyan" value="24" valueend="31" r="0" g="255" b="255"/>
+  <item name="Hellgrün" value="32" valueend="39" r="0" g="255" b="0"/>
+  <item name="Magenta" value="40" valueend="47" r="255" g="0" b="255"/>
+  <item name="Hellblau" value="48" valueend="55" r="166" g="202" b="240"/>
+  <item name="Gelb" value="56" valueend="63" r="255" g="255" b="0"/>
+  <item name="Grün" value="64" valueend="71" r="0" g="128" b="0"/>
+  <item name="Pink" value="72" valueend="79" r="255" g="213" b="255"/>
+  <item name="Blau" value="80" valueend="87" r="0" g="0" b="255"/>
+  <item name="Orange" value="88" valueend="95" r="255" g="128" b="0"/>
+  <item name="UV" value="96" valueend="103" r="128" g="0" b="128"/>
+  <item name="Rot/Blau" value="104" valueend="111" r="176" g="0" b="0"/>
+  <item name="Gelb/Grün" value="112" valueend="119" r="134" g="255" b="0"/>
+  <item name="Blau/Violett" value="120" valueend="127" r="128" g="0" b="64"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="23" filename="Open.png"/>
+  <item name="Gobo 1" value="24" valueend="47" filename="Cones3.png"/>
+  <item name="Gobo 2" value="48" valueend="79" filename="Petals.png"/>
+  <item name="Gobo 3" value="80" valueend="103" filename="Wossit2.png"/>
+  <item name="Gobo 4" value="104" valueend="127" filename="R15010515.png"/>
+  <item name="Gobo 5" value="128" valueend="151" filename="Abstract1.png"/>
+  <item name="Gobo 6" value="152" valueend="175" filename="dotcircle2.png"/>
+  <item name="Gobo 7" value="176" valueend="207" filename="Burst.png"/>
+  <item name="Gobo 8" value="208" valueend="231" filename="Stars.png"/>
+  <item name="Gobo 9" value="232" valueend="255" filename="Turbine8.png"/>
+ </gobos>
+</device>

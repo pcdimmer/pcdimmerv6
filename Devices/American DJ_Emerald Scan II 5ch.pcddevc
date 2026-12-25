@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="American_DJ-Emerald-Scan-II.png">
+ <information>
+  <name>Emerald Scan II</name>
+  <vendor>American DJ</vendor>
+  <author>sky</author>
+  <description>Green Laser System</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Muster" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="dimmer" name="Laser" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="shutter" name="3D Effekt" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="16" MaxValue="249"/>
+</device>

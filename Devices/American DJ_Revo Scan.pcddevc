@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>Revo Scan LED</name>
+  <vendor>American DJ</vendor>
+  <author>Martin</author>
+  <description>LED Matrix Scanner</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobo/Chase" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <shutter ChannelName="shutter" OpenValue="9" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="9" MinValue="10" MaxValue="249"/>
+ <gobos>
+  <item name="Blackout" value="0" valueend="9" filename="Offen.png"/>
+  <item name="Pattern 1" value="10" valueend="19" filename="Gobo01.png"/>
+  <item name="Pattern 2" value="20" valueend="29" filename="Gobo02.png"/>
+  <item name="Pattern 3" value="30" valueend="39" filename="Gobo03.png"/>
+  <item name="Pattern 4" value="40" valueend="49" filename="Gobo04.png"/>
+  <item name="Pattern 5" value="50" valueend="59" filename="Gobo05.png"/>
+  <item name="Pattern 6" value="60" valueend="69" filename="Gobo06.png"/>
+  <item name="Pattern 7" value="70" valueend="79" filename="Gobo07.png"/>
+  <item name="Pattern 8" value="80" valueend="89" filename="Gobo08.png"/>
+  <item name="Pattern 9" value="90" valueend="99" filename="Gobo09.png"/>
+  <item name="Pattern 10" value="100" valueend="109" filename="Gobo10.png"/>
+  <item name="Pattern 11" value="110" valueend="119" filename="Gobo11.png"/>
+  <item name="Pattern 12" value="120" valueend="129" filename="Gobo12.png"/>
+  <item name="Pattern 13" value="130" valueend="139" filename="Gobo13.png"/>
+  <item name="Pattern 14" value="140" valueend="149" filename="Gobo14.png"/>
+  <item name="Pattern 15" value="150" valueend="159" filename="Gobo15.png"/>
+  <item name="Chaser 1" value="160" valueend="169" filename="Gobo16.png"/>
+  <item name="Chaser 2" value="170" valueend="179" filename="Gobo17.png"/>
+  <item name="Chaser 3" value="180" valueend="189" filename="Gobo18.png"/>
+  <item name="Chaser 4" value="190" valueend="199" filename="Gobo19.png"/>
+  <item name="Chaser 5" value="200" valueend="209" filename="Gobo20.png"/>
+  <item name="Chaser 6" value="210" valueend="219" filename="Gobo21.png"/>
+  <item name="Chaser 7" value="220" valueend="229" filename="Gobo22.png"/>
+  <item name="Chaser 8" value="230" valueend="239" filename="Gobo23.png"/>
+  <item name="Chaser 9" value="240" valueend="249" filename="Gobo24.png"/>
+  <item name="Chaser 10" value="250" valueend="255" filename="Gobo25.png"/>
+ </gobos>
+</device>

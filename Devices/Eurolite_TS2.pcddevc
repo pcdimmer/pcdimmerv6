@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="pocketscan.png">
+ <information>
+  <name>TS-2</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Goborad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special1" name="Lampe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Rot" value="18" valueend="18" r="255" g="0" b="0"/>
+  <item name="Gelb" value="36" valueend="36" r="255" g="255" b="0"/>
+  <item name="Magenta" value="54" valueend="54" r="255" g="0" b="255"/>
+  <item name="Grün" value="72" valueend="72" r="0" g="128" b="0"/>
+  <item name="Orange" value="90" valueend="90" r="255" g="128" b="0"/>
+  <item name="Blau" value="108" valueend="108" r="0" g="0" b="255"/>
+  <item name="Pink" value="126" valueend="126" r="255" g="128" b="192"/>
+  <item name="Hellgrün" value="144" valueend="144" r="0" g="255" b="0"/>
+  <item name="Cyan" value="162" valueend="162" r="0" g="255" b="255"/>
+  <item name="Orange" value="180" valueend="180" r="255" g="128" b="64"/>
+  <item name="Hellgelb" value="198" valueend="198" r="255" g="255" b="168"/>
+  <item name="Magenta" value="216" valueend="216" r="255" g="0" b="128"/>
+  <item name="Rot/Blau" value="234" valueend="234" r="128" g="0" b="128"/>
+  <item name="Gelb/Grün" value="252" valueend="252" r="128" g="255" b="0"/>
+ </colors>
+</device>

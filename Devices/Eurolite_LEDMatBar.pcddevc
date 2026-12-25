@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="Eurolite-TF5.png">
+ <information>
+  <name>LED MAT-Bar (2-Kanal-Modus)</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Strobe-Combo</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Auto-Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="0" ch1="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+</device>

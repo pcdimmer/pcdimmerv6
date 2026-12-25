@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="600RGBV.png">
+ <information>
+  <name>CS-600 RGBV</name>
+  <vendor>Laserworld</vendor>
+  <author>Colin</author>
+  <description>CS-600 RGBV</description>
+ </information>
+ <channels>
+  <function channel="0" type="option" name="Mode" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="special1" name="Pattern" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="special2" name="Strobe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="special3" name="Horizontal Movement" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="special4" name="Vertical Movement" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="zoom" name="Zoom" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="special5" name="Width" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="7" type="special6" name="Height" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="8" type="special7" name="Rotation" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="9" type="special8" name="Blanking" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="10" type="special9" name="Wave" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="11" type="color1" name="Color" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+</device>

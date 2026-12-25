@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="quadgem.png">
+ <information>
+  <name>SCY-6 (Linsen DDF)</name>
+  <vendor>Eurolite</vendor>
+  <author>Martin</author>
+  <description>DDF für Linsen des SCY-6</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <colors>
+  <item name="Aus" value="0" valueend="10" r="0" g="0" b="0"/>
+  <item name="Rot" value="11" valueend="45" r="255" g="0" b="0"/>
+  <item name="Grün" value="46" valueend="80" r="0" g="255" b="0"/>
+  <item name="Blau" value="81" valueend="115" r="0" g="0" b="255"/>
+  <item name="Rot &amp; Grün" value="116" valueend="150" r="255" g="255" b="0"/>
+  <item name="Rot &amp; Blau" value="151" valueend="185" r="128" g="0" b="128"/>
+  <item name="Grün &amp; Blau" value="186" valueend="220" r="0" g="255" b="255"/>
+  <item name="Rot &amp;  Grün &amp; Blau" value="221" valueend="255" r="255" g="255" b="255"/>
+ </colors>
+</device>

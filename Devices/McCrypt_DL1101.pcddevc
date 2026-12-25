@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="derbydoppelt.png">
+ <information>
+  <name>DL-1101</name>
+  <vendor>McCrypt</vendor>
+  <author>Martin</author>
+  <description>DL1101  RGB Flower</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="Shutter / Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="speed" name="Rotation / Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch3="255"/>
+ <shutter ChannelName="shutter" OpenValue="7" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="7" MinValue="8" MaxValue="255"/>
+</device>

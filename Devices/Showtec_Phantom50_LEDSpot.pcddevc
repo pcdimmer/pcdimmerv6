@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>Phantom 50 LED Spot</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>MovingHead mit 13 Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="gobo1" name="Goborad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special1" name="Funktionen" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special2" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="7" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="7" MinValue="8" MaxValue="215"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="120" LeftMaxValue="231" OffValue="0" RightMinValue="8" RightMaxValue="119"/>
+ <prisma SingleValue="0" TripleValue="255"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="6" r="255" g="255" b="255"/>
+  <item name="Gelb" value="7" valueend="13" r="255" g="255" b="0"/>
+  <item name="Pink" value="14" valueend="20" r="255" g="155" b="205"/>
+  <item name="Grün" value="21" valueend="27" r="0" g="128" b="0"/>
+  <item name="Rot" value="28" valueend="34" r="255" g="0" b="0"/>
+  <item name="Hellblau" value="35" valueend="41" r="0" g="255" b="255"/>
+  <item name="Hellgrün" value="42" valueend="48" r="0" g="255" b="0"/>
+  <item name="Orange" value="49" valueend="55" r="255" g="128" b="0"/>
+  <item name="Dunkelblau" value="56" valueend="64" r="0" g="0" b="255"/>
+  <item name="Weiß / Gelb" value="65" valueend="71" r="255" g="255" b="198"/>
+  <item name="Gelb / Pink" value="72" valueend="78" r="255" g="206" b="94"/>
+  <item name="Pink / Grün" value="79" valueend="85" r="193" g="255" b="100"/>
+  <item name="Grün / Rot" value="86" valueend="92" r="227" g="255" b="176"/>
+  <item name="Rot / Hellblau" value="93" valueend="99" r="231" g="113" b="255"/>
+  <item name="Hellblau / Hellgrün" value="100" valueend="106" r="79" g="255" b="202"/>
+  <item name="Hellgrün / Orange" value="107" valueend="113" r="202" g="255" b="43"/>
+  <item name="Orange / Dunkelblau" value="114" valueend="120" r="0" g="217" b="157"/>
+  <item name="Dunkelblau / Weiß" value="121" valueend="127" r="62" g="67" b="255"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Gobo 1" value="8" valueend="15" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="Gobo07.png"/>
+ </gobos>
+</device>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="LHGL.png">
+ <information>
+  <name>LHGL</name>
+  <vendor>Theaterlampen</vendor>
+  <author>amptrax.de</author>
+  <description>LHGL</description>
+ </information>
+ <channels>
+  <function channel="0" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

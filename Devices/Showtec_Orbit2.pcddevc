@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="washlight.png">
+ <information>
+  <name>Orbit II</name>
+  <vendor>Showtec</vendor>
+  <author>Christian Nöding</author>
+  <description>LED Wash</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="r" name="R" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="g" name="Grün" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="b" name="Blau" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="special1" name="Makro" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="special2" name="Modus" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127" ch7="255"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

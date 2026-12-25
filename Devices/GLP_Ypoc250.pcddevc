@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="mac500.png">
+ <information>
+  <name>Ypoc 250</name>
+  <vendor>GLP</vendor>
+  <author>Thilo Schneider</author>
+  <description>Moving Head</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="Pan fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Tilt fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="color1" name="Color" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Gobo Posi/Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="prisma" name="Prism" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="dimmer" name="Dimmer" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="focus" name="Focus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special1" name="Special" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special2" name="Movement" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="speed" name="Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special3" name="Laser" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="240" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="240" MinValue="239" MaxValue="48"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="132" LeftMaxValue="253" OffValue="132" RightMinValue="132" RightMaxValue="253"/>
+ <prisma SingleValue="0" TripleValue="12"/>
+ <colors>
+  <item name="White" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Brilliant Blue" value="4" valueend="4" r="0" g="186" b="255"/>
+  <item name="Blue" value="8" valueend="8" r="0" g="0" b="255"/>
+  <item name="Blue Purple" value="12" valueend="12" r="85" g="0" b="255"/>
+  <item name="Magenta" value="16" valueend="16" r="255" g="0" b="220"/>
+  <item name="Pink" value="20" valueend="20" r="255" g="94" b="255"/>
+  <item name="Orange" value="24" valueend="24" r="255" g="55" b="0"/>
+  <item name="Canary" value="28" valueend="28" r="255" g="240" b="0"/>
+  <item name="Italian Blau" value="32" valueend="32" r="0" g="215" b="255"/>
+  <item name="Turquoise" value="36" valueend="36" r="0" g="215" b="211"/>
+  <item name="Jade" value="40" valueend="40" r="0" g="238" b="0"/>
+  <item name="Red" value="44" valueend="44" r="255" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Open" value="0" valueend="7" filename="Open.png"/>
+  <item name="Dotcircle" value="8" valueend="15" filename="dotcircle1.png"/>
+  <item name="Cone" value="16" valueend="23" filename="Cone.png"/>
+  <item name="Random Holes" value="24" valueend="31" filename="Random Holes.png"/>
+  <item name="4 Color" value="32" valueend="39" filename="4Color2.png"/>
+  <item name="Turbine" value="40" valueend="47" filename="Turbine.png"/>
+  <item name="Break Glass" value="48" valueend="55" filename="BreakGlass2.png"/>
+ </gobos>
+</device>

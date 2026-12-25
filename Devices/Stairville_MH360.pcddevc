@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="prohead250.png">
+ <information>
+  <name>MH-360</name>
+  <vendor>Stairville</vendor>
+  <author>Christian Nöding</author>
+  <description>LED-Movinghead</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="Pan Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Tilt Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="special1" name="Spezial" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="shutter" name="Stroboskop" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special2" name="Makro" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special3" name="Makrospeed" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch2="128" ch5="255"/>
+ <shutter ChannelName="shutter" OpenValue="8" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="16" MaxValue="131"/>
+</device>

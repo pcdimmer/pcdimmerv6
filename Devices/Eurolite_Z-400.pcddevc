@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="leddevil.png">
+ <information>
+  <name>Z-400</name>
+  <vendor>Eurolite</vendor>
+  <author>Martin</author>
+  <description>RGBAW Flower von Eurolite</description>
+ </information>
+ <channels>
+  <function channel="0" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="shutter" name="Shutter / Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1rot" name="Schrittmotor" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="1" MaxValue="255"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="127" LeftMaxValue="0" OffValue="128" RightMinValue="129" RightMaxValue="255"/>
+ <colors>
+  <item name="Blackout" value="0" valueend="4" r="0" g="0" b="0"/>
+  <item name="Rot" value="5" valueend="9" r="255" g="0" b="0"/>
+  <item name="Grün" value="10" valueend="14" r="0" g="255" b="0"/>
+  <item name="Blau" value="15" valueend="19" r="0" g="0" b="255"/>
+  <item name="Weiß" value="20" valueend="24" r="255" g="251" b="240"/>
+  <item name="Amber" value="25" valueend="29" r="255" g="128" b="0"/>
+  <item name="Rot / Grün" value="30" valueend="34" r="255" g="255" b="0"/>
+  <item name="Grün / Blau" value="35" valueend="39" r="0" g="255" b="255"/>
+  <item name="Blau / Weiß" value="40" valueend="44" r="130" g="146" b="255"/>
+  <item name="Weiß / Amber" value="45" valueend="49" r="255" g="187" b="119"/>
+  <item name="Rot / Amber" value="50" valueend="54" r="128" g="64" b="64"/>
+  <item name="Grün / Amber" value="55" valueend="59" r="0" g="128" b="0"/>
+  <item name="Blau / Amber" value="60" valueend="64" r="0" g="255" b="134"/>
+  <item name="Rot / Blau" value="65" valueend="69" r="255" g="0" b="255"/>
+  <item name="Rot / Weiß" value="70" valueend="74" r="255" g="128" b="128"/>
+  <item name="Grün / Weiß" value="75" valueend="79" r="0" g="255" b="128"/>
+  <item name="Rot / Grün / Blau" value="80" valueend="84" r="166" g="202" b="240"/>
+  <item name="Grün/ Blau / Weiß" value="85" valueend="89" r="125" g="255" b="255"/>
+  <item name="Blau / Weiß / Amber" value="90" valueend="94" r="128" g="255" b="0"/>
+  <item name="Rot / Weiß / Amber" value="95" valueend="99" r="255" g="172" b="0"/>
+  <item name="Grün / Weiß / Amber" value="100" valueend="104" r="198" g="255" b="0"/>
+  <item name="Rot / Grün / Weiß" value="105" valueend="109" r="255" g="255" b="128"/>
+  <item name="Rot / Grün / Amber" value="110" valueend="114" r="255" g="128" b="64"/>
+  <item name="Rot / Blau / Amber" value="115" valueend="119" r="255" g="255" b="128"/>
+  <item name="Rot / Blau / Weiß" value="120" valueend="124" r="255" g="128" b="128"/>
+  <item name="Grün / Blau / Amber" value="125" valueend="129" r="0" g="128" b="128"/>
+  <item name="Rot / Grün / Blau / Weiß" value="130" valueend="134" r="255" g="255" b="255"/>
+  <item name="Grün / Blau / Weiß / Amber" value="135" valueend="139" r="255" g="187" b="119"/>
+  <item name="Rot / Grün / Blau / Amber" value="140" valueend="144" r="255" g="224" b="183"/>
+  <item name="Rot / Grün / Weiß / Amber" value="145" valueend="149" r="255" g="255" b="0"/>
+  <item name="Rot / Grün / Blau / Weiß / Amber" value="150" valueend="154" r="255" g="255" b="255"/>
+  <item name="Farbwechsel" value="155" valueend="200" r="2" g="7" b="77"/>
+  <item name="Farbefade" value="201" valueend="250" r="98" g="0" b="0"/>
+  <item name="Sound Active" value="251" valueend="255" r="0" g="53" b="1"/>
+ </colors>
+</device>

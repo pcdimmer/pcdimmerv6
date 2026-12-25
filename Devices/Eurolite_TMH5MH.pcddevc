@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="microspot.png">
+ <information>
+  <name>TMH5 MH</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>LED-Movinghead mit 9 Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="moves" name="Pan/Tilt Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="extra" name="LED-Effekte" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Effektgeschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Motive" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special1" name="Kontrolle" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <gobos>
+  <item name="Keine Funktion" value="0" valueend="17" filename="Open.png"/>
+  <item name="Motiv 1" value="18" valueend="33" filename="Gobo01.png"/>
+  <item name="Motiv 2" value="34" valueend="50" filename="Gobo02.png"/>
+  <item name="Motiv 3" value="51" valueend="67" filename="Gobo03.png"/>
+  <item name="Motiv 4" value="68" valueend="84" filename="Gobo04.png"/>
+  <item name="Motiv 5" value="85" valueend="101" filename="Gobo05.png"/>
+  <item name="Motiv 6" value="102" valueend="118" filename="Gobo06.png"/>
+  <item name="Motiv 7" value="119" valueend="137" filename="Gobo07.png"/>
+  <item name="Motiv 8" value="138" valueend="155" filename="Gobo08.png"/>
+  <item name="Motiv 9" value="156" valueend="172" filename="Gobo09.png"/>
+  <item name="Motiv 10" value="173" valueend="189" filename="Gobo10.png"/>
+  <item name="Motiv 11" value="190" valueend="206" filename="Gobo11.png"/>
+  <item name="Motiv 12" value="207" valueend="225" filename="Gobo12.png"/>
+  <item name="Motiv 13" value="226" valueend="255" filename="Gobo13.png"/>
+ </gobos>
+</device>

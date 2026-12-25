@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>Stairville MH-X50</name>
+  <vendor>Stairville</vendor>
+  <author>Vossi</author>
+  <description>LED MH 14ch</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="panfine" name="PANFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TILTFINE" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="SPEED" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="color1" name="COLOR" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="SHUTTER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="gobo1" name="GOBO" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="gobo1rot" name="GOBOROTATION" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="prisma" name="PRISMA" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="focus" name="FOCUS" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special1" name="SPECIAL1" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="special2" name="SPECIAL2" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="7" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="8" MaxValue="215"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="64" LeftMaxValue="147" OffValue="0" RightMinValue="148" RightMaxValue="231"/>
+ <prisma SingleValue="0" TripleValue="250"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Gelb" value="9" valueend="9" r="255" g="255" b="0"/>
+  <item name="Rosa" value="17" valueend="17" r="255" g="128" b="255"/>
+  <item name="Grün" value="24" valueend="24" r="0" g="128" b="0"/>
+  <item name="Magenta" value="30" valueend="30" r="128" g="0" b="128"/>
+  <item name="Blau" value="38" valueend="38" r="0" g="0" b="255"/>
+  <item name="Grasgrün" value="45" valueend="45" r="0" g="128" b="128"/>
+  <item name="Rot" value="52" valueend="52" r="255" g="0" b="0"/>
+  <item name="Dunkelblau" value="60" valueend="60" r="0" g="0" b="128"/>
+  <item name="Weiß/Gelb" value="68" valueend="68" r="0" g="0" b="0"/>
+  <item name="Gelb/Pink" value="74" valueend="74" r="0" g="0" b="0"/>
+  <item name="Grün/Magenta" value="88" valueend="88" r="0" g="0" b="0"/>
+  <item name="Magenta/Blau" value="95" valueend="95" r="0" g="0" b="0"/>
+  <item name="Blau/Grasgrün" value="102" valueend="102" r="0" g="0" b="0"/>
+  <item name="Rot/Dunkelblau" value="116" valueend="116" r="0" g="0" b="0"/>
+  <item name="Dunkelblau/Weiß" value="124" valueend="124" r="0" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Open" value="0" valueend="0" filename="Open.png"/>
+  <item name="Kreis/Black" value="10" valueend="10" filename="DotCircle6Blue.png"/>
+  <item name="DropGlass" value="20" valueend="20" filename="DropGlass.png"/>
+  <item name="Turbine" value="28" valueend="28" filename="Turbine1.png"/>
+  <item name="Virus" value="35" valueend="35" filename="Virus.png"/>
+  <item name="Konfuse" value="43" valueend="43" filename="BreakUpSplotches.png"/>
+  <item name="Cross" value="52" valueend="52" filename="BknCir.png"/>
+  <item name="Stone" value="59" valueend="59" filename="Rosas.png"/>
+  <item name="SH-Stone" value="65" valueend="65" filename="Rosas.png"/>
+  <item name="SH-Cross" value="75" valueend="75" filename="BknCir.png"/>
+  <item name="SH-Konfuse" value="83" valueend="83" filename="BreakUpSplotches.png"/>
+  <item name="SH-Virus" value="90" valueend="90" filename="Virus.png"/>
+  <item name="SH-Turbine" value="106" valueend="106" filename="Turbine1.png"/>
+  <item name="SH-Dropglass" value="114" valueend="114" filename="DropGlass.png"/>
+ </gobos>
+</device>

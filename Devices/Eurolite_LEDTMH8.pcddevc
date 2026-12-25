@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="microspot.png">
+ <information>
+  <name>LED TMH-8</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>Moving-Head Spot</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="Dimmer/Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="special1" name="Farbmakros" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special2" name="Geschwindigkeit RGBW" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special3" name="Bewegungsmakros" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="gobo1" name="GOBO1" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <strobe ChannelName="dimmer" OffValue="134" MinValue="135" MaxValue="232"/>
+ <dimmer OffValue="7" MaxValue="134"/>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Gobo 1" value="8" valueend="15" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="Gobo07.png"/>
+  <item name="Gobo 8" value="64" valueend="71" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="72" valueend="79" filename="Gobo09.png"/>
+ </gobos>
+</device>

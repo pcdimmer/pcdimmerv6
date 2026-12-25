@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>Starteec-1200</name>
+  <vendor>GLP</vendor>
+  <author>Christian Nöding</author>
+  <description>Neues Gerät</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="Pan Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="Tilt Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special1" name="Reset" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch2="127"/>
+ <shutter ChannelName="shutter" OpenValue="0" CloseValue="16"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="64" MaxValue="239"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="24" LeftMaxValue="49" OffValue="25" RightMinValue="24" RightMaxValue="49"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Grün" value="10" valueend="10" r="0" g="128" b="0"/>
+  <item name="Rot" value="20" valueend="20" r="255" g="0" b="0"/>
+  <item name="UV" value="30" valueend="30" r="128" g="0" b="128"/>
+  <item name="Gelb" value="40" valueend="40" r="255" g="255" b="0"/>
+  <item name="Pink" value="50" valueend="50" r="255" g="185" b="220"/>
+  <item name="Türkis" value="60" valueend="60" r="0" g="128" b="128"/>
+  <item name="Orange" value="70" valueend="70" r="255" g="128" b="0"/>
+  <item name="Hellblau" value="80" valueend="80" r="0" g="255" b="255"/>
+  <item name="Magenta" value="90" valueend="90" r="255" g="0" b="255"/>
+ </colors>
+</device>

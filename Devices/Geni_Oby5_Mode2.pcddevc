@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>OBY-5 Modus 2</name>
+  <vendor>Geni</vendor>
+  <author>Christian Nöding</author>
+  <description>PAN und TILT auf Kanal 11-14 im 16-Kanalmodus</description>
+ </information>
+ <channels>
+  <function channel="0" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="color1" name="Farbe 1" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="color2" name="Farbe 2" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="gobo1" name="Gobo 1" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="gobo2" name="Gobo 2" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="6" type="gobo2rot" name="Gobo 2 Rotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="prisma" name="Prisma" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="8" type="iris" name="Iris" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="focus" name="Fokus" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="panfine" name="Pan Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="13" type="tiltfine" name="Tilt Fine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="14" type="special1" name="Steuerung" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="15" type="special2" name="Lampensteuerung" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="5" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="5" MinValue="8" MaxValue="63"/>
+ <gobo2rot ChannelName="gobo2rot" LeftMinValue="129" LeftMaxValue="255" OffValue="128" RightMinValue="129" RightMaxValue="255"/>
+ <prisma SingleValue="0" TripleValue="2"/>
+ <iris OpenValue="127" CloseValue="0"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="13" r="255" g="255" b="255"/>
+  <item name="Hellblau" value="14" valueend="27" r="166" g="202" b="240"/>
+  <item name="Orange" value="28" valueend="41" r="255" g="128" b="0"/>
+  <item name="Grün" value="42" valueend="55" r="140" g="254" b="86"/>
+  <item name="Blau" value="56" valueend="69" r="0" g="0" b="128"/>
+  <item name="Magenta" value="70" valueend="83" r="128" g="0" b="128"/>
+  <item name="Rot" value="84" valueend="97" r="255" g="0" b="0"/>
+  <item name="Violett" value="98" valueend="111" r="160" g="160" b="164"/>
+  <item name="Gelb" value="112" valueend="125" r="255" g="255" b="0"/>
+  <item name="Rosa" value="126" valueend="139" r="255" g="210" b="255"/>
+  <item name="Tiefgrün" value="140" valueend="153" r="0" g="128" b="0"/>
+  <item name="Hellblau" value="154" valueend="167" r="0" g="0" b="255"/>
+ </colors>
+ <colors2>
+  <item name="Weiß" value="0" valueend="13" r="255" g="255" b="255"/>
+  <item name="Hellblau" value="14" valueend="27" r="166" g="202" b="240"/>
+  <item name="Rosa" value="28" valueend="41" r="255" g="198" b="226"/>
+  <item name="Gelb" value="42" valueend="55" r="255" g="255" b="0"/>
+  <item name="Weißblau" value="56" valueend="69" r="230" g="234" b="255"/>
+  <item name="Warmweiß" value="70" valueend="83" r="255" g="255" b="225"/>
+  <item name="Gelb/Blau" value="84" valueend="97" r="0" g="255" b="230"/>
+  <item name="Orange/Blau" value="98" valueend="111" r="207" g="5" b="250"/>
+  <item name="Grün/Gelb" value="112" valueend="125" r="191" g="255" b="0"/>
+  <item name="Grün/Blau" value="126" valueend="139" r="60" g="150" b="176"/>
+  <item name="Quadro 1" value="140" valueend="153" r="29" g="29" b="29"/>
+  <item name="Quadro 2" value="154" valueend="167" r="13" g="13" b="13"/>
+ </colors2>
+ <gobos>
+  <item name="Offen" value="0" valueend="15" filename="Open.png"/>
+  <item name="Stern" value="16" valueend="31" filename="Star9.png"/>
+  <item name="Blasen" value="32" valueend="47" filename="Holes.png"/>
+  <item name="Nebel" value="48" valueend="63" filename="R15010171.png"/>
+  <item name="Konstrukte" value="64" valueend="79" filename="R15010701.png"/>
+  <item name="Punkte" value="80" valueend="95" filename="dotcircle2.png"/>
+  <item name="Netz" value="96" valueend="111" filename="Gridball.png"/>
+  <item name="Blumen" value="112" valueend="127" filename="Flowers.png"/>
+  <item name="Pfade" value="128" valueend="143" filename="PipeDreams.png"/>
+  <item name="Sterne" value="144" valueend="159" filename="Stars2.png"/>
+ </gobos>
+ <gobos2>
+  <item name="Offen" value="0" valueend="23" filename="Open.png"/>
+  <item name="Farbflecken" value="24" valueend="47" filename="4Color.png"/>
+  <item name="Balken" value="48" valueend="71" filename="LineOfBeams.png"/>
+  <item name="Windmühle" value="72" valueend="95" filename="Nordic.png"/>
+  <item name="Kreis" value="96" valueend="119" filename="RadialDashes2.png"/>
+  <item name="Streifen" value="120" valueend="143" filename="Slice.png"/>
+  <item name="Turbinen" value="144" valueend="167" filename="Turbine.png"/>
+ </gobos2>
+</device>

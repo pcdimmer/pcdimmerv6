@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="dvdplayer.png">
+ <information>
+  <name>DVD625-Player</name>
+  <vendor>Philips</vendor>
+  <author>Christian Nöding</author>
+  <description>Philips DVD625-Player mit DMX-Steuerung</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Command" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="special2" name="Execute" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>

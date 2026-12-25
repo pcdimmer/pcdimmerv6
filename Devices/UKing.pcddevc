@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="genioby5.png">
+ <information>
+  <name>Moving Head Light</name>
+  <vendor>UKing</vendor>
+  <author>Dr. Christian Nöding</author>
+  <description>Moving-Head mit 13-Kanälen</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="panfine" name="PanFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="tiltfine" name="TiltFine" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="speed" name="Speed" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="r" name="Rot" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="g" name="Grün" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="9" type="b" name="Blau" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="10" type="w" name="Weiß" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="11" type="special1" name="SelfPropelled" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="12" type="special2" name="Reset" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128" ch2="128" ch3="128" ch4="0" ch11="0" ch12="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="0" MaxValue="255"/>
+</device>

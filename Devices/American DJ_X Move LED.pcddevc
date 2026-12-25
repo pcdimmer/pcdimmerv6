@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="prohead250.png">
+ <information>
+  <name>X-Move LED</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>X-Move LED</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="PAN" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="TILT" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="Gobo Auswahl" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="shutter" name="Strobe" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="moves" name="Programme" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="8" MinValue="16" MaxValue="131"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Orange" value="15" valueend="15" r="255" g="128" b="0"/>
+  <item name="Blau" value="30" valueend="30" r="0" g="0" b="255"/>
+  <item name="Grün" value="45" valueend="45" r="0" g="255" b="0"/>
+  <item name="Gelb" value="60" valueend="60" r="255" g="255" b="0"/>
+  <item name="Pink" value="75" valueend="75" r="255" g="0" b="255"/>
+  <item name="Hellblau" value="90" valueend="90" r="0" g="255" b="255"/>
+  <item name="Hellgrün" value="105" valueend="105" r="0" g="255" b="0"/>
+  <item name="Hell Gelb" value="120" valueend="120" r="255" g="255" b="0"/>
+  <item name="Farbwechsel langsam/schnell" value="127" valueend="127" r="0" g="0" b="0"/>
+  <item name="Sound active" value="255" valueend="255" r="12" g="12" b="12"/>
+ </colors>
+</device>

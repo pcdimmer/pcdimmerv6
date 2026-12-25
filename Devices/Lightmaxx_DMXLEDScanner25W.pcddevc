@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner.png">
+ <information>
+  <name>DMX LED Scanner 25W</name>
+  <vendor>LightmaXX</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit LEDs</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Goborad" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="special1" name="Funktion/Programm" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <initvalues ch0="128" ch1="128"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="0" MinValue="20" MaxValue="127"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="13" r="255" g="255" b="255"/>
+  <item name="Gelb" value="14" valueend="27" r="255" g="255" b="0"/>
+  <item name="Pink" value="28" valueend="41" r="255" g="128" b="192"/>
+  <item name="Grün" value="42" valueend="55" r="0" g="128" b="0"/>
+  <item name="Purpur" value="56" valueend="69" r="128" g="0" b="128"/>
+  <item name="Blau" value="70" valueend="83" r="0" g="0" b="255"/>
+  <item name="Hellgrün" value="84" valueend="97" r="0" g="255" b="0"/>
+  <item name="Orange" value="98" valueend="111" r="255" g="128" b="0"/>
+  <item name="Rot" value="112" valueend="127" r="255" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="8" filename="Open.png"/>
+  <item name="Gobo 1" value="9" valueend="17" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="18" valueend="26" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="27" valueend="35" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="36" valueend="44" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="45" valueend="53" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="54" valueend="62" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="63" valueend="71" filename="Gobo07.png"/>
+  <item name="Gobo 8" value="72" valueend="80" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="81" valueend="89" filename="Gobo09.png"/>
+  <item name="Gobo 10" value="90" valueend="98" filename="Gobo10.png"/>
+  <item name="Gobo 11" value="99" valueend="107" filename="Gobo11.png"/>
+ </gobos>
+</device>

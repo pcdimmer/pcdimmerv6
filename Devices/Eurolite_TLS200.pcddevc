@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="scanner2.png">
+ <information>
+  <name>TLS-200</name>
+  <vendor>Eurolite</vendor>
+  <author>Christian Nöding</author>
+  <description>LED Scanner mit Gobos und Farbrad</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbrad" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="3" type="gobo1" name="Gobos" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="4" type="gobo1rot" name="Goborotation" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="5" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="6" type="dimmer" name="DIMMER" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="7" type="extra" name="Makros" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="8" type="speed" name="Geschwindigkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="128" ch1="128" ch2="0" ch3="0" ch4="0" ch5="255" ch6="0" ch7="0" ch8="0"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="8" MinValue="16" MaxValue="131"/>
+ <gobo1rot ChannelName="gobo1rot" LeftMinValue="135" LeftMaxValue="255" OffValue="0" RightMinValue="136" RightMaxValue="16"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="15" r="0" g="0" b="0"/>
+  <item name="Dunkelblau" value="16" valueend="31" r="0" g="0" b="0"/>
+  <item name="Orange" value="32" valueend="47" r="0" g="0" b="0"/>
+  <item name="Gelb" value="48" valueend="63" r="0" g="0" b="0"/>
+  <item name="Pink" value="64" valueend="79" r="0" g="0" b="0"/>
+  <item name="Hellblau" value="80" valueend="95" r="0" g="0" b="0"/>
+  <item name="Grün" value="96" valueend="111" r="0" g="0" b="0"/>
+  <item name="Magenta" value="112" valueend="127" r="0" g="0" b="0"/>
+  <item name="Rainbow Slow" value="128" valueend="171" r="0" g="0" b="0"/>
+  <item name="Rainbow Medium" value="172" valueend="214" r="0" g="0" b="0"/>
+  <item name="Rainbow Fast" value="215" valueend="255" r="0" g="0" b="0"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="7" filename="Open.png"/>
+  <item name="Gobo 1" value="8" valueend="15" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="16" valueend="23" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="24" valueend="31" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="32" valueend="39" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="40" valueend="47" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="48" valueend="55" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="56" valueend="63" filename="Gobo07.png"/>
+ </gobos>
+</device>

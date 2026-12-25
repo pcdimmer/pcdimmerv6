@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="ts255.png">
+ <information>
+  <name>TS-7B</name>
+  <vendor>Eurolite</vendor>
+  <author>Bernd Truger</author>
+  <description>Scanner mit Goborad, Farbrad, Dimmer und Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="5" type="dimmer" name="Helligkeit" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+ <initvalues ch0="127" ch1="127"/>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="0" MaxValue="220"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="0" r="255" g="255" b="255"/>
+  <item name="Gelb" value="20" valueend="20" r="255" g="255" b="0"/>
+  <item name="Rosa" value="40" valueend="40" r="255" g="128" b="192"/>
+  <item name="Grün" value="60" valueend="60" r="0" g="128" b="0"/>
+  <item name="Dunkelorange" value="80" valueend="80" r="128" g="64" b="0"/>
+  <item name="Magenta" value="95" valueend="95" r="255" g="0" b="128"/>
+  <item name="Hellgrün" value="115" valueend="115" r="0" g="255" b="0"/>
+  <item name="Blau" value="135" valueend="135" r="0" g="0" b="255"/>
+  <item name="Rot" value="155" valueend="155" r="255" g="0" b="0"/>
+  <item name="Pink" value="170" valueend="170" r="255" g="0" b="255"/>
+  <item name="Hellorange" value="190" valueend="190" r="255" g="128" b="64"/>
+  <item name="Orange" value="205" valueend="205" r="255" g="128" b="0"/>
+  <item name="Türkis" value="225" valueend="225" r="0" g="255" b="255"/>
+  <item name="Blau/Gelb" value="240" valueend="240" r="0" g="128" b="64"/>
+  <item name="Grün/Rot" value="254" valueend="254" r="128" g="128" b="0"/>
+ </colors>
+</device>

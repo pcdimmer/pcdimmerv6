@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="pocketscan2.png">
+ <information>
+  <name>Scan250EX</name>
+  <vendor>American DJ</vendor>
+  <author>Christian Nöding</author>
+  <description>Scanner mit Gobo- und Farbrad sowie Shutter</description>
+ </information>
+ <channels>
+  <function channel="0" type="pan" name="Pan" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="1" type="tilt" name="Tilt" minvalue="0" maxvalue="255" fade="yes"/>
+  <function channel="2" type="color1" name="Farbe" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="3" type="gobo1" name="Gobo" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="4" type="shutter" name="Shutter" minvalue="0" maxvalue="255" fade="no"/>
+ </channels>
+ <shutter ChannelName="shutter" OpenValue="255" CloseValue="0"/>
+ <strobe ChannelName="shutter" OffValue="255" MinValue="16" MaxValue="249"/>
+ <colors>
+  <item name="Weiß" value="0" valueend="10" r="255" g="255" b="255"/>
+  <item name="Rot" value="11" valueend="21" r="255" g="0" b="0"/>
+  <item name="Blau" value="22" valueend="32" r="0" g="0" b="255"/>
+  <item name="Grün" value="33" valueend="43" r="0" g="255" b="0"/>
+  <item name="Gelb" value="44" valueend="54" r="255" g="255" b="0"/>
+  <item name="Orange" value="55" valueend="65" r="255" g="128" b="0"/>
+  <item name="Pink" value="66" valueend="76" r="255" g="183" b="219"/>
+  <item name="Hellblau" value="77" valueend="87" r="166" g="202" b="240"/>
+  <item name="UV" value="88" valueend="98" r="128" g="0" b="128"/>
+  <item name="Magenta" value="99" valueend="109" r="255" g="0" b="255"/>
+  <item name="Orange/Rot" value="110" valueend="120" r="255" g="61" b="4"/>
+  <item name="Hellblau/Magenta" value="121" valueend="127" r="237" g="9" b="255"/>
+ </colors>
+ <gobos>
+  <item name="Offen" value="0" valueend="11" filename="Open.png"/>
+  <item name="Gobo 1" value="12" valueend="23" filename="Gobo01.png"/>
+  <item name="Gobo 2" value="24" valueend="35" filename="Gobo02.png"/>
+  <item name="Gobo 3" value="36" valueend="47" filename="Gobo03.png"/>
+  <item name="Gobo 4" value="48" valueend="59" filename="Gobo04.png"/>
+  <item name="Gobo 5" value="60" valueend="71" filename="Gobo05.png"/>
+  <item name="Gobo 6" value="72" valueend="83" filename="Gobo06.png"/>
+  <item name="Gobo 7" value="84" valueend="95" filename="Gobo07.png"/>
+  <item name="Gobo 8" value="96" valueend="107" filename="Gobo08.png"/>
+  <item name="Gobo 9" value="108" valueend="119" filename="Gobo09.png"/>
+  <item name="Gobo 10" value="120" valueend="127" filename="Gobo10.png"/>
+ </gobos>
+</device>

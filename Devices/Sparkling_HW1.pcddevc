@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<device image="600RGBV.png">
+ <information>
+  <name>Sparkling Fun HW-01</name>
+  <vendor>MadeInChina</vendor>
+  <author>FCV</author>
+  <description>Sternenzauber in Bude</description>
+ </information>
+ <channels>
+  <function channel="0" type="special1" name="Control" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="1" type="special2" name="Start/Stop" minvalue="0" maxvalue="255" fade="no"/>
+  <function channel="2" type="special3" name="Höhe" minvalue="0" maxvalue="255" fade="yes"/>
+ </channels>
+</device>
