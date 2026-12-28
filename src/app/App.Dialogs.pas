@@ -18,6 +18,7 @@ type
     procedure Build; virtual; abstract;
   public
     constructor Create(AOwner: TComponent); override;
+    procedure ScaleForPPI(NewPPI: Integer); override;
     function AddLabel(AParent: TWinControl; const Text: string; X, Y, W: Integer;
       Dim: Boolean = True): TLabel;
     function AddEdit(AParent: TWinControl; X, Y, W: Integer): TEdit;
@@ -95,6 +96,25 @@ begin
   Font.Color := ColText;
   Build;
   ScaleForPPI(Screen.PixelsPerInch);
+end;
+
+procedure TPcdForm.ScaleForPPI(NewPPI: Integer);
+var
+  Old, W, H: Integer;
+begin
+  Old := FCurrentPPI;
+  W := Constraints.MinWidth;
+  H := Constraints.MinHeight;
+  // Bei Fenstern aus CreateNew bleiben hier Merker für das Laden aus einer .dfm stehen. Mit ihnen
+  // skaliert die VCL nur den Inhalt, nicht das Fenster
+  ScalingFlags := [];
+  inherited;
+  if FCurrentPPI = Old then
+    Exit;
+  // Die VCL kürzt die Mindestgröße auf die noch nicht skalierte Fenstergröße. Größer als der
+  // Bildschirm darf sie nicht werden
+  Constraints.MinWidth := Min(MulDiv(W, FCurrentPPI, Old), Screen.WorkAreaWidth);
+  Constraints.MinHeight := Min(MulDiv(H, FCurrentPPI, Old), Screen.WorkAreaHeight);
 end;
 
 function TPcdForm.AddLabel(AParent: TWinControl; const Text: string; X, Y, W: Integer;

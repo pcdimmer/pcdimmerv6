@@ -47,6 +47,9 @@ WebTest (wenn Web berührt) → `package.ps1` → Doku in `docs\`, README und di
 
 - Git-Bash-`sed` macht aus CRLF nur LF. Danach alle Quelltexte wieder auf BOM und CRLF bringen:
   `find src tests tools -name '*.pas' -o -name '*.dpr' | while read f; do perl -pi -e 's/\r?\n/\r\n/; s/^(\xEF\xBB\xBF)?/\xEF\xBB\xBF/ if $.==1; close ARGV if eof' "$f"; done`
+- Fenster entstehen im Code mit `CreateNew`, `.dfm`-Dateien gibt es bewusst nicht (der Quelltext wird nur noch durch KI bearbeitet).
+  `TPcdForm.ScaleForPPI` löscht `ScalingFlags`, sonst wächst bei 200 % nur der Inhalt und nicht das Fenster. Die Größe ändert sich,
+  bevor `FCurrentPPI` gilt: eigene Aufteilung nach dem Skalieren wiederholen (`TMainForm.ArrangePanels`).
 - Neue Units der Oberfläche in `src\app\PCDimmer6.dpr` eintragen; Units aus `src\core` findet der Compiler selbst.
 - Lokale Prozeduren lassen sich nicht in anonymen Methoden verwenden (E2555). `Vcl.ComCtrls` bringt ein eigenes `bsNormal`
   mit, dann `App.Controls.bsNormal` schreiben.

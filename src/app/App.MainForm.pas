@@ -139,13 +139,12 @@ type
     procedure Status(const Text: string);
     procedure WMOpenFile(var Msg: TMessage); message WM_APP + 2;
     procedure WMSysCommand(var Msg: TWMSysCommand); message WM_SYSCOMMAND;
-    procedure WMRearrange(var Msg: TMessage); message WM_APP + 3;
     procedure WMDropFiles(var Msg: TWMDropFiles); message WM_DROPFILES;
   protected
     procedure Build; override;
     procedure CreateParams(var Params: TCreateParams); override;
     procedure CreateWnd; override;
-    procedure ChangeScale(M, D: Integer; isDpiChange: Boolean); override;
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
     procedure KeyDown(var Key: Word; Shift: TShiftState); override;
     procedure KeyUp(var Key: Word; Shift: TShiftState); override;
     procedure Resize; override;
@@ -157,6 +156,7 @@ type
     SkipStartup: Boolean;
     /// Nach dem Beenden neu starten (andere Sprache)
     Restart: Boolean;
+    procedure ScaleForPPI(NewPPI: Integer); override;
     destructor Destroy; override;
     function CloseQuery: Boolean; override;
     procedure OpenFile(const FileName: string);
@@ -1046,12 +1046,17 @@ begin
   ArrangeTop;
 end;
 
-procedure TMainForm.ChangeScale(M, D: Integer; isDpiChange: Boolean);
+procedure TMainForm.ScaleForPPI(NewPPI: Integer);
 begin
   inherited;
-  // Die neue Auflösung gilt erst nach dem Skalieren
-  if HandleAllocated then
-    PostMessage(Handle, WM_APP + 3, 0, 0);
+  // Beim Skalieren ändert sich die Größe, bevor die neue Auflösung gilt
+  ArrangePanels;
+end;
+
+procedure TMainForm.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  ArrangePanels;
 end;
 
 /// Alt allein würde das Fenstermenü ansteuern und die nächste Taste verschlucken; hier
@@ -1062,11 +1067,6 @@ begin
     Msg.Result := 0
   else
     inherited;
-end;
-
-procedure TMainForm.WMRearrange(var Msg: TMessage);
-begin
-  ArrangePanels;
 end;
 
 procedure TMainForm.Resize;

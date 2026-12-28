@@ -675,7 +675,7 @@ procedure RunDeviceTests(C: TController);
 var
   Own, Key: string;
   T: TFixtureType;
-  Before: Integer;
+  Before, W, H: Integer;
 begin
   Check(C.Engine.Project.FindFixtureType('Lightmaxx_LEDPar64').FindKind(ckDimmer).MainRange >= 0,
     'Beispielprojekt kennt die Dimmergrenze');
@@ -813,9 +813,12 @@ begin
       end,
       procedure(D: TForm)
       begin
+        W := D.ClientWidth;
+        H := D.ClientHeight;
         D.ScaleForPPI(192);
         Pump(400);
         Shot(D, '39-editor-skaliert');
+        Check((D.ClientWidth = 2 * W) and (D.ClientHeight = 2 * H), 'Fenster wächst mit');
         Click(Find(D, TPcdButton, 'Abbrechen'));
       end);
   finally
