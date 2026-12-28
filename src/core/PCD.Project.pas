@@ -37,6 +37,9 @@ type
   TScene = PCD.Items.TScene;
   TRemoteBinding = PCD.Items.TRemoteBinding;
 
+  /// Wofür ein Scheinwerfer da ist
+  TFixtureRole = (frNone, frFront, frTop, frBack, frSide, frEffect);
+
   TFixture = class(TProjectItem)
   public
     FixtureType: TFixtureType; // gehört dem Projekt
@@ -44,16 +47,48 @@ type
     Address: Integer;          // 0-basiert
     InvertPan, InvertTilt: Boolean;
     Curve: TDimmerCurve;
-    X, Y, Z, Rotation: Double; // Bühnenposition
-    /// Gespeicherte Bewegungsbereiche und der gerade gültige (-1 = keiner)
+    X, Y, Rotation: Double; // Bühnenposition in Metern, Y = 0 ist hinten
+    Z: Double;              // Höhe über dem Bühnenboden
+    Role: TFixtureRole;
+    /// Eigene Bewegungsbereiche und der gerade gültige: Index, NoArea oder StageAreaIndex
     Calibrations: TArray<TCalibration>;
     Calibration: Integer;
+    /// Bühnenkalibrierung, gibt es an jedem Gerät genau einmal. Ihre Ecken sind bei hängenden
+    /// Geräten die des Bühnenbodens, bei stehenden die der Bühnendecke, ab hinten links
+    StageArea: TCalibration;
+    StageReady: Boolean; // sie wurde eingestellt
+    /// Freiwillige zweite fünf Punkte auf der anderen Fläche: hängend die Bühnendecke, stehend der
+    /// Bühnenboden. Sie verbessern nur das Modell in PCD.Aim und sind kein eigener Bereich
+    SecondArea: TCalibration;
+    SecondReady: Boolean;
+    /// Fest eingestellte Richtung eines Scheinwerfers ohne Motoren, sonst nach Aufgabe
+    Aimed: Boolean;
+    AimTilt: Double;  // Grad: 0 = senkrecht nach unten, 90 = waagerecht, 180 = nach oben
+    AimTurn: Double;  // Grad: 0 = zum Publikum, 90 = nach rechts, 180 = nach hinten
+    BeamAngle: Double; // Öffnungswinkel in Grad
+    PanRange, TiltRange: Double; // ganzer Drehbereich eines Bewegtscheinwerfers in Grad
     constructor Create; override;
+    /// Der gerade gültige Bewegungsbereich
+    function GetArea(out Area: TCalibration): Boolean;
+    /// Lässt sich mit der Bühnenkalibrierung auf einen Ort richten
+    function CanPoint: Boolean;
     function LastAddress: Integer;
+    /// Bewegtscheinwerfer ab dieser Höhe hängen, darunter stehen sie
+    function Hanging: Boolean;
     /// Kann in zwei Achsen kalibriert werden
     function CanCalibrate: Boolean;
+    /// Die Bühnenkalibrierung gilt gerade: Pan und Tilt sind dann der Ort auf der Bühne
+    function CanAim: Boolean;
   end;
 
+const
+  NoArea = -1;
+  StageAreaIndex = -2;
+  DefaultBeamAngle = 25.0;
+  DefaultPanRange = 540.0;
+  DefaultTiltRange = 270.0;
+
+type
   TFixtureGroup = class(TProjectItem)
   public
     FixtureIds: TArray<string>;
@@ -107,6 +142,7 @@ type
     function SaveOutputs: TJSONValue;
   public
     Title, Author, Comment: string;
+    StageWidth, StageDepth, StageHeight: Double; // Meter
     Beat: TBeatSettings;
     constructor Create;
     destructor Destroy; override;
@@ -170,6 +206,19 @@ type
     property ExtraFiles: TDictionary<string, TBytes> read FExtraFiles;
   end;
 
+const
+  FixtureRoleKeys: array [TFixtureRole] of string = ('', 'front', 'top', 'back', 'side', 'effect');
+  FixtureRoleNames: array [TFixtureRole] of string = ('nicht angegeben', 'Vorderlicht', 'Deckenlicht', 'Gegenlicht',
+    'Seitenlicht', 'Effektlicht');
+  DefaultStageWidth = 12.0;
+  DefaultStageDepth = 8.0;
+  DefaultStageHeight = 5.0;
+  HangingHeight = 1.0;
+  MinStageSize = 2.0;
+  MaxStageSize = 60.0;
+
+function FixtureRoleFromKey(const Key: string): TFixtureRole;
+
 implementation
 
 uses
@@ -222,7 +271,56 @@ end;
 constructor TFixture.Create;
 begin
   inherited;
-  Calibration := -1;
+  Calibration := NoArea;
+  StageArea := TCalibration.Create('');
+  StageArea.Extra := StageExtra;
+  SecondArea := TCalibration.Create('');
+  AimTilt := 45;
+  BeamAngle := DefaultBeamAngle;
+  PanRange := DefaultPanRange;
+  TiltRange := DefaultTiltRange;
+end;
+
+function FixtureRoleFromKey(const Key: string): TFixtureRole;
+var
+  R: TFixtureRole;
+begin
+  for R := frFront to High(R) do
+    if SameText(Key, FixtureRoleKeys[R]) then
+      Exit(R);
+  Result := frNone;
+end;
+
+function TFixture.CanAim: Boolean;
+begin
+  Result := CanPoint and (Calibration = StageAreaIndex);
+end;
+
+function TFixture.CanPoint: Boolean;
+begin
+  Result := CanCalibrate and StageReady;
+end;
+
+function TFixture.GetArea(out Area: TCalibration): Boolean;
+begin
+  Result := True;
+  if CanAim then
+  begin
+    Area := StageArea;
+    Area.Name := Tr('Bühnenkalibrierung');
+  end
+  else if CanCalibrate and InRange(Calibration, 0, High(Calibrations)) then
+    Area := Calibrations[Calibration]
+  else
+  begin
+    Area := TCalibration.Whole;
+    Result := False;
+  end;
+end;
+
+function TFixture.Hanging: Boolean;
+begin
+  Result := Z > HangingHeight;
 end;
 
 function TFixture.CanCalibrate: Boolean;
@@ -271,6 +369,9 @@ begin
   FExtraFiles := TDictionary<string, TBytes>.Create;
   Title := 'Neues Projekt';
   Beat := TBeatSettings.Default;
+  StageWidth := DefaultStageWidth;
+  StageDepth := DefaultStageDepth;
+  StageHeight := DefaultStageHeight;
 end;
 
 destructor TProject.Destroy;
@@ -301,6 +402,9 @@ begin
   Author := '';
   Comment := '';
   Beat := TBeatSettings.Default;
+  StageWidth := DefaultStageWidth;
+  StageDepth := DefaultStageDepth;
+  StageHeight := DefaultStageHeight;
 end;
 
 { --- Suchen und Bearbeiten --- }
@@ -617,6 +721,11 @@ begin
   B := TJSONObject.Create;
   O.AddPair('beat', B);
   Beat.Save(B);
+  B := TJSONObject.Create;
+  O.AddPair('stage', B);
+  B.PutNum('width', StageWidth);
+  B.PutNum('depth', StageDepth);
+  B.PutNum('height', StageHeight);
   Result := O;
 end;
 
@@ -637,35 +746,33 @@ begin
   end;
 end;
 
-function SaveCalibrations(const List: TArray<TCalibration>): TJSONArray;
+function SaveCalibration(const C: TCalibration): TJSONObject;
 var
-  C: TCalibration;
-  O: TJSONObject;
   Pan, Tilt: TJSONArray;
   I: Integer;
 begin
-  Result := TJSONArray.Create;
-  for C in List do
+  Result := TJSONObject.Create;
+  if C.Name <> '' then
+    Result.PutStr('name', C.Name);
+  Pan := TJSONArray.Create;
+  Result.AddPair('pan', Pan);
+  Tilt := TJSONArray.Create;
+  Result.AddPair('tilt', Tilt);
+  for I := 0 to 3 do
   begin
-    O := TJSONObject.Create;
-    Result.AddElement(O);
-    O.PutStr('name', C.Name);
-    Pan := TJSONArray.Create;
-    O.AddPair('pan', Pan);
-    Tilt := TJSONArray.Create;
-    O.AddPair('tilt', Tilt);
-    for I := 0 to 3 do
-    begin
-      Pan.Add(RoundTo(C.Pan[I], -6));
-      Tilt.Add(RoundTo(C.Tilt[I], -6));
-    end;
+    Pan.Add(RoundTo(C.Pan[I], -6));
+    Tilt.Add(RoundTo(C.Tilt[I], -6));
   end;
+  if (C.PanCenter <> 0) or (C.TiltCenter <> 0) then
+  begin
+    Result.PutNum('panCenter', RoundTo(C.PanCenter, -6));
+    Result.PutNum('tiltCenter', RoundTo(C.TiltCenter, -6));
+  end;
+  if C.Extra > 0 then
+    Result.PutNum('extra', RoundTo(C.Extra, -4));
 end;
 
-function LoadCalibrations(List: TJSONArray): TArray<TCalibration>;
-var
-  V: TJSONValue;
-  C: TCalibration;
+function LoadCalibration(O: TJSONObject; const Name: string): TCalibration;
 
   procedure Load(Source: TJSONArray; var Corners: TCornerValues);
   var
@@ -678,21 +785,81 @@ var
   end;
 
 begin
-  Result := nil;
-  if List = nil then
+  Result := TCalibration.Create(O.Str('name', Name));
+  Load(O.Arr('pan'), Result.Pan);
+  Load(O.Arr('tilt'), Result.Tilt);
+  Result.PanCenter := EnsureRange(O.Num('panCenter'), -1, 1);
+  Result.TiltCenter := EnsureRange(O.Num('tiltCenter'), -1, 1);
+  Result.Extra := EnsureRange(O.Num('extra'), 0, MaxExtra);
+end;
+
+procedure SaveAreas(F: TFixture; O: TJSONObject);
+var
+  C: TCalibration;
+  List: TJSONArray;
+begin
+  if F.StageReady then
+    O.AddPair('stageCalibration', SaveCalibration(F.StageArea));
+  if F.StageReady and F.SecondReady then
+    O.AddPair('stageCalibration2', SaveCalibration(F.SecondArea));
+  if F.CanAim then
+    O.PutBool('useStageCalibration', True);
+  if F.Calibrations = nil then
     Exit;
-  for V in List do
+  O.PutInt('calibration', Max(F.Calibration, NoArea) + 1); // 0 = keine
+  List := TJSONArray.Create;
+  O.AddPair('calibrations', List);
+  for C in F.Calibrations do
+    List.AddElement(SaveCalibration(C));
+end;
+
+procedure LoadAreas(F: TFixture; O: TJSONObject);
+var
+  V: TJSONValue;
+  I, Active, Moved: Integer;
+  Name: string;
+begin
+  F.StageReady := O.Obj('stageCalibration') <> nil;
+  if F.StageReady then
+    F.StageArea := LoadCalibration(O.Obj('stageCalibration'), '');
+  F.SecondReady := F.StageReady and (O.Obj('stageCalibration2') <> nil);
+  if F.SecondReady then
+    F.SecondArea := LoadCalibration(O.Obj('stageCalibration2'), '');
+  Moved := -1;
+  Active := NoArea;
+  if O.Arr('calibrations') <> nil then
   begin
-    C := TCalibration.Create(Format(Tr('Bereich %d'), [Length(Result) + 1]));
-    // Auch ein unlesbarer Eintrag behält seinen Platz, sonst stimmte die Auswahl nicht mehr
-    if V is TJSONObject then
+    for V in O.Arr('calibrations') do
     begin
-      C.Name := TJSONObject(V).Str('name', C.Name);
-      Load(TJSONObject(V).Arr('pan'), C.Pan);
-      Load(TJSONObject(V).Arr('tilt'), C.Tilt);
+      Name := Format(Tr('Bereich %d'), [Length(F.Calibrations) + 1]);
+      // Auch ein unlesbarer Eintrag behält seinen Platz, sonst stimmte die Auswahl nicht mehr
+      if V is TJSONObject then
+        F.Calibrations := F.Calibrations + [LoadCalibration(TJSONObject(V), Name)]
+      else
+        F.Calibrations := F.Calibrations + [TCalibration.Create(Name)];
     end;
-    Result := Result + [C];
+    Active := EnsureRange(O.Int('calibration'), 0, Length(F.Calibrations)) - 1;
+    // Frühere Fassungen kannten nur einen Haken "auf den Bühnenboden eingemessen"
+    if not F.StageReady then
+      for I := 0 to High(F.Calibrations) do
+        if (O.Arr('calibrations').Items[I] is TJSONObject) and TJSONObject(O.Arr('calibrations').Items[I]).Bool('floor') and
+          ((Moved < 0) or (I = Active)) then
+          Moved := I;
+    if Moved >= 0 then
+    begin
+      F.StageReady := True;
+      F.StageArea := F.Calibrations[Moved];
+      F.StageArea.Name := '';
+      Delete(F.Calibrations, Moved, 1);
+      if Active = Moved then
+        Active := StageAreaIndex
+      else if Active > Moved then
+        Dec(Active);
+    end;
   end;
+  F.Calibration := Active;
+  if F.StageReady and O.Bool('useStageCalibration') then
+    F.Calibration := StageAreaIndex;
 end;
 
 function TProject.SaveFixtures: TJSONValue;
@@ -720,11 +887,20 @@ begin
     O.PutNum('y', F.Y);
     O.PutNum('z', F.Z);
     O.PutNum('rotation', F.Rotation);
-    if F.Calibrations <> nil then
+    if F.Role <> frNone then
+      O.PutStr('role', FixtureRoleKeys[F.Role]);
+    SaveAreas(F, O);
+    if F.Aimed then
     begin
-      O.PutInt('calibration', F.Calibration + 1); // 0 = keine
-      O.AddPair('calibrations', SaveCalibrations(F.Calibrations));
+      O.PutNum('aimTilt', F.AimTilt);
+      O.PutNum('aimTurn', F.AimTurn);
     end;
+    if F.BeamAngle <> DefaultBeamAngle then
+      O.PutNum('beamAngle', F.BeamAngle);
+    if F.PanRange <> DefaultPanRange then
+      O.PutNum('panRange', F.PanRange);
+    if F.TiltRange <> DefaultTiltRange then
+      O.PutNum('tiltRange', F.TiltRange);
   end;
 end;
 
@@ -953,6 +1129,12 @@ begin
   Comment := O.Str('comment');
   if O.GetValue('beat') is TJSONObject then
     Beat.Load(TJSONObject(O.GetValue('beat')));
+  if O.GetValue('stage') is TJSONObject then
+  begin
+    StageWidth := EnsureRange(O.Obj('stage').Num('width', StageWidth), MinStageSize, MaxStageSize);
+    StageDepth := EnsureRange(O.Obj('stage').Num('depth', StageDepth), MinStageSize, MaxStageSize);
+    StageHeight := EnsureRange(O.Obj('stage').Num('height', StageHeight), MinStageSize, MaxStageSize);
+  end;
 end;
 
 procedure TProject.LoadFixtureTypes(Root: TJSONValue; Messages: TMessageList);
@@ -1003,8 +1185,14 @@ begin
         F.Y := O.Num('y');
         F.Z := O.Num('z');
         F.Rotation := O.Num('rotation');
-        F.Calibrations := LoadCalibrations(O.Arr('calibrations'));
-        F.Calibration := EnsureRange(O.Int('calibration'), 0, Length(F.Calibrations)) - 1;
+        F.Role := FixtureRoleFromKey(O.Str('role'));
+        LoadAreas(F, O);
+        F.Aimed := O.GetValue('aimTilt') <> nil;
+        F.AimTilt := EnsureRange(O.Num('aimTilt', F.AimTilt), 0, 180);
+        F.AimTurn := O.Num('aimTurn');
+        F.BeamAngle := EnsureRange(O.Num('beamAngle', F.BeamAngle), 1, 120);
+        F.PanRange := EnsureRange(O.Num('panRange', F.PanRange), 90, 900);
+        F.TiltRange := EnsureRange(O.Num('tiltRange', F.TiltRange), 90, 360);
         FFixtures.Add(F);
       except
         F.Free;

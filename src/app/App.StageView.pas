@@ -15,10 +15,10 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, Winapi.D2D1, Winapi.Wincodec, System.SysUtils, System.Classes, System.Types,
   System.UITypes, System.Generics.Collections, Vcl.Controls, PCD.Types, PCD.Items, PCD.Kernel, PCD.Color, PCD.Project,
-  PCD.FixtureType, App.Controller;
+  PCD.FixtureType, App.Controller, App.Stage3D;
 
 type
-  TDragMode = (dmNone, dmPending, dmMove, dmMarquee, dmPan, dmNode, dmPixels);
+  TDragMode = (dmNone, dmPending, dmMove, dmMarquee, dmPan, dmNode, dmPixels, dmTurn);
 
   TNodeMoveEvent = procedure(Index: Integer; X, Y: Double) of object;
   TNodeClickEvent = procedure(Index: Integer) of object;
@@ -54,12 +54,17 @@ type
     FReleased: Boolean; // der letzte Klick hat Geräte freigegeben
     FNodeItem: string; // Knotensteuerung, deren Lichtpunkte bearbeitet werden
     FNodeIndex: Integer;
+    F3D: Boolean;
+    FSpace: TStage3D;
+    FSwitch: TRect; // Umschalter zwischen Draufsicht und 3D
     FOnNodeMove: TNodeMoveEvent;
     FOnNodeClick: TNodeClickEvent;
     function BadgeCenter(F: TFixture): TD2D1Point2F;
     function BadgeAt(X, Y: Integer): Integer;
     procedure DrawBadge(F: TFixture; State: TManualState);
     procedure DrawNotice;
+    procedure DrawSwitch;
+    procedure SetView3D(Value: Boolean);
     procedure ShowManualHint(X, Y: Integer);
     function EditedNodes: TNodeSet;
     function NodeAt(X, Y: Integer): Integer;
@@ -72,6 +77,8 @@ type
     procedure PaintToDC(DC: HDC);
     procedure CreateTools;
     procedure CreateGlow;
+    function StageWidth: Double;
+    function StageDepth: Double;
     function GetImage(const FileName: string; Size: Double): ID2D1Bitmap;
     function LoadImage(Decoder: IWICBitmapDecoder; Size: Integer): ID2D1Bitmap;
     procedure DrawEmpty;
@@ -86,6 +93,8 @@ type
     function BeamTarget(F: TFixture; Pan, Tilt: Double): TD2D1Point2F;
     function HalfWidth(F: TFixture): Double;
     function HalfHeight(F: TFixture): Double;
+    /// Gerät an dieser Stelle in der gerade gezeigten Ansicht
+    function FixtureUnder(X, Y: Integer): TFixture;
     function FixtureAt(X, Y: Integer): TFixture;
     function MarqueeRect: TRect;
     procedure PickPixels;
@@ -118,6 +127,10 @@ type
     /// Stelle in Fensterpixeln, auf die der Lichtkegel eines Moving Heads zeigt
     function BeamPos(F: TFixture; Pan, Tilt: Double): TPoint;
     property FrameCount: Integer read FFrameCount;
+    /// Räumliche Ansicht statt der Draufsicht. Verschoben wird nur in der Draufsicht
+    property View3D: Boolean read F3D write SetView3D;
+    property Space: TStage3D read FSpace;
+    property SwitchRect: TRect read FSwitch;
     /// Mittelpunkt des Schlosses an einem von Hand eingestellten Gerät, sonst (-1, -1)
     function BadgePos(F: TFixture): TPoint;
     /// Hinweis über der Bühne; leer, wenn kein Gerät blockiert ist
@@ -132,11 +145,9 @@ type
 implementation
 
 uses
-  PCD.Lang, System.Math, Winapi.DxgiFormat, Winapi.ActiveX, Vcl.Graphics, Vcl.Direct2D, Vcl.Forms, App.Theme;
+  PCD.Lang, System.Math, Winapi.DxgiFormat, Winapi.ActiveX, Vcl.Graphics, Vcl.Direct2D, Vcl.Forms, PCD.Aim, App.Theme;
 
 const
-  StageWidth = 12.0;
-  StageDepth = 8.0;
   CellSize = CellSizeMeters;
   BodyRadius = 0.36;
   GridSnap = 0.1;
@@ -153,6 +164,7 @@ begin
   ControlStyle := [csCaptureMouse, csClickEvents, csDoubleClicks, csOpaque];
   FImages := TDictionary<string, ID2D1Bitmap>.Create;
   FPixelBase := TDictionary<string, TArray<Integer>>.Create;
+  FSpace := TStage3D.Create;
   FScale := 60;
   FFitPending := True;
   TabStop := True;
@@ -161,6 +173,7 @@ end;
 destructor TStageView.Destroy;
 begin
   DropResources;
+  FSpace.Free;
   FPixelBase.Free;
   FImages.Free;
   inherited;
@@ -306,6 +319,20 @@ end;
 
 /// Die Bilder gibt es nur in einer Größe. Direct2D wird beim starken Verkleinern unsauber,
 /// deshalb entsteht hier je nach Zoom eine passend verkleinerte Fassung.
+function TStageView.StageWidth: Double;
+begin
+  Result := DefaultStageWidth;
+  if FController <> nil then
+    Result := FController.Engine.Project.StageWidth;
+end;
+
+function TStageView.StageDepth: Double;
+begin
+  Result := DefaultStageDepth;
+  if FController <> nil then
+    Result := FController.Engine.Project.StageDepth;
+end;
+
 function TStageView.GetImage(const FileName: string; Size: Double): ID2D1Bitmap;
 const
   Steps: array [0 .. 4] of Integer = (24, 32, 48, 64, 96);
@@ -410,14 +437,26 @@ begin
   Result := D2D1PointF((X - FOriginX) * FScale, (Y - FOriginY) * FScale);
 end;
 
-/// Der Lichtkegel bewegt sich in einem Quadrat um das Gerät, genau wie der Punkt auf
-/// der Pan/Tilt-Fläche. Die wirklichen Drehwinkel des Geräts spielen keine Rolle.
+/// Mit Bühnenkalibrierung zeigt der Lichtkegel auf die Stelle, die er wirklich trifft. Sonst
+/// bewegt er sich in einem Quadrat um das Gerät, genau wie der Punkt auf der Pan/Tilt-Fläche.
 function TStageView.BeamTarget(F: TFixture; Pan, Tilt: Double): TD2D1Point2F;
 const
   Side = 4; // Kantenlänge in Metern
 var
   X, Y, Si, Co: Double;
+  B: TBeam;
+  P: TVec;
 begin
+  if F.CanAim then
+  begin
+    B := BeamOf(FController.Engine.Project, F, Pan, Tilt, FController.IsRawAim(F));
+    P := HitRoom(FController.Engine.Project, B.From, B.Dir).P;
+    Result := ToScreen(P.X, P.Y);
+    X := Position(F).X - ToScreen(F.X, F.Y).X; // während das Gerät verschoben wird
+    Y := Position(F).Y - ToScreen(F.X, F.Y).Y;
+    Result := D2D1PointF(Result.X + X, Result.Y + Y);
+    Exit;
+  end;
   X := (Pan - 0.5) * Side * FScale;
   Y := (Tilt - 0.5) * Side * FScale;
   SinCos(DegToRad(F.Rotation), Si, Co);
@@ -747,14 +786,55 @@ begin
     D2D1RectF(R.left + H, R.top + MulDiv(6, FCurrentPPI, 96), R.right - 8, R.bottom), FBrush);
 end;
 
+procedure TStageView.SetView3D(Value: Boolean);
+begin
+  if F3D = Value then
+    Exit;
+  F3D := Value;
+  FMode := dmNone;
+  Changed;
+end;
+
+/// Kleiner Umschalter oben rechts; hervorgehoben ist, was gerade zu sehen ist
+procedure TStageView.DrawSwitch;
+const
+  Texts: array [Boolean] of string = ('2D', '3D');
+var
+  R: TD2D1RectF;
+  B: Boolean;
+  W, H: Integer;
+begin
+  W := MulDiv(38, FCurrentPPI, 96);
+  H := MulDiv(26, FCurrentPPI, 96);
+  FSwitch := Bounds(ClientWidth - 2 * W - MulDiv(10, FCurrentPPI, 96), MulDiv(10, FCurrentPPI, 96), 2 * W, H);
+  SetBrush(ColorOf(ColRaised));
+  FTarget.FillRoundedRectangle(D2D1RoundedRect(D2D1RectF(FSwitch.Left, FSwitch.Top, FSwitch.Right, FSwitch.Bottom), 5, 5), FBrush);
+  for B := False to True do
+  begin
+    R := D2D1RectF(FSwitch.Left + W * Ord(B), FSwitch.Top, FSwitch.Left + W * (Ord(B) + 1), FSwitch.Bottom);
+    if B = F3D then
+    begin
+      SetBrush(ColorOf(ColAccent));
+      FTarget.FillRoundedRectangle(D2D1RoundedRect(R, 5, 5), FBrush);
+    end;
+    SetBrush(ColorOf(IfThen(B = F3D, ColOnAccent, ColText)));
+    R.top := R.top + MulDiv(5, FCurrentPPI, 96);
+    FTarget.DrawText(PChar(Texts[B]), 2, FLabelFormat, R, FBrush);
+  end;
+end;
+
 procedure TStageView.ShowManualHint(X, Y: Integer);
 var
   I: Integer;
   Text: string;
 begin
   Text := '';
-  I := BadgeAt(X, Y);
-  if FNotice.Contains(Point(X, Y)) then
+  I := -1;
+  if not F3D then
+    I := BadgeAt(X, Y);
+  if FSwitch.Contains(Point(X, Y)) then
+    Text := Tr('Draufsicht oder räumliche Ansicht. In 3D: links auswählen, rechts drehen, Mitte verschieben, Mausrad vergrößert, Doppelklick stellt zurück.')
+  else if FNotice.Contains(Point(X, Y)) then
     Text := Tr('Verwirft die Handbedienung der blockierten Geräte, sie folgen dann wieder dem laufenden Ablauf')
   else if I >= 0 then
     if FManual[I] = msBlocking then
@@ -787,6 +867,8 @@ begin
     Exit;
   FNodeItem := ItemId;
   FNodeIndex := Index;
+  if ItemId <> '' then
+    F3D := False; // Lichtpunkte lassen sich nur in der Draufsicht verschieben
   Changed;
 end;
 
@@ -879,27 +961,36 @@ begin
   FTarget.SetTransform(TD2DMatrix3x2F.Identity);
   B := ColorOf(ColBack);
   FTarget.Clear(D2D1ColorF(B.R, B.G, B.B, 1));
-  DrawStage;
   SetLength(V, FController.Engine.Project.Fixtures.Count);
   for I := 0 to High(V) do
     V[I] := ComputeVisual(FController.Engine.Project.Fixtures[I], FController.Engine.Patch, FValues, FMaster);
-  // Masken verlangen harte Kanten; die Masken selbst sind weich
-  FTarget.SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
-  for I := 0 to High(V) do
-    DrawLight(FController.Engine.Project.Fixtures[I], V[I]);
-  FTarget.SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-  I := 0;
-  for F in FController.Engine.Project.Fixtures do
-  begin
-    DrawFixture(F, V[I]);
-    Inc(I);
-  end;
   FManual := FController.ManualStates;
   FManualAt := GetTickCount64;
-  for I := 0 to High(FManual) do
-    DrawBadge(FController.Engine.Project.Fixtures[I], FManual[I]);
-  DrawNodes;
+  if F3D then
+  begin
+    FSpace.SetView(FController, ClientWidth, ClientHeight, FCurrentPPI);
+    FSpace.Draw(FTarget, FBrush, FLabelFormat, V);
+  end
+  else
+  begin
+    DrawStage;
+    // Masken verlangen harte Kanten; die Masken selbst sind weich
+    FTarget.SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+    for I := 0 to High(V) do
+      DrawLight(FController.Engine.Project.Fixtures[I], V[I]);
+    FTarget.SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+    I := 0;
+    for F in FController.Engine.Project.Fixtures do
+    begin
+      DrawFixture(F, V[I]);
+      Inc(I);
+    end;
+    for I := 0 to High(FManual) do
+      DrawBadge(FController.Engine.Project.Fixtures[I], FManual[I]);
+    DrawNodes;
+  end;
   DrawNotice;
+  DrawSwitch;
   if V = nil then
     DrawEmpty;
   if FMode in [dmMarquee, dmPixels] then
@@ -932,7 +1023,7 @@ var
 begin
   if (FController = nil) or not HandleAllocated or not Visible then
     Exit;
-  FDirty := FDirty or (FCellStamp <> FController.CellStamp);
+  FDirty := FDirty or (FCellStamp <> FController.CellStamp) or F3D and FSpace.Moving;
   if not FDirty then
   begin
     V := FController.Engine.Kernel.GetValues;
@@ -1129,6 +1220,14 @@ begin
   Changed;
 end;
 
+function TStageView.FixtureUnder(X, Y: Integer): TFixture;
+begin
+  if F3D then
+    Result := FSpace.FixtureAt(X, Y)
+  else
+    Result := FixtureAt(X, Y);
+end;
+
 procedure TStageView.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 var
   F, S: TFixture;
@@ -1140,7 +1239,25 @@ begin
     SetFocus;
   FDownPos := Point(X, Y);
   FLastPos := FDownPos;
-  if FAllowPixels and (Button = mbLeft) and (ssAlt in Shift) then
+  if FSwitch.Contains(FDownPos) then
+  begin
+    if (Button = mbLeft) and not(ssDouble in Shift) then
+      View3D := X >= FSwitch.CenterPoint.X;
+    Exit;
+  end;
+  if F3D and not FNotice.Contains(FDownPos) then
+  begin
+    FReleased := False;
+    if Button <> mbLeft then
+    begin
+      if Button = mbRight then
+        FMode := dmTurn
+      else
+        FMode := dmPan;
+      Exit;
+    end;
+  end;
+  if FAllowPixels and not F3D and (Button = mbLeft) and (ssAlt in Shift) then
   begin
     FPixelBase.Clear;
     if (ssCtrl in Shift) or (ssShift in Shift) then
@@ -1152,7 +1269,7 @@ begin
   end;
   if ssDouble in Shift then
     Exit;
-  FReleased := (Button = mbLeft) and (FNotice.Contains(FDownPos) or (BadgeAt(X, Y) >= 0));
+  FReleased := (Button = mbLeft) and (FNotice.Contains(FDownPos) or not F3D and (BadgeAt(X, Y) >= 0));
   if FReleased then
   begin
     if FNotice.Contains(FDownPos) then
@@ -1167,7 +1284,7 @@ begin
     FMode := dmPan;
     Exit;
   end;
-  if NodeAt(X, Y) >= 0 then
+  if not F3D and (NodeAt(X, Y) >= 0) then
   begin
     FMode := dmNode;
     FNodeIndex := NodeAt(X, Y);
@@ -1176,7 +1293,7 @@ begin
     Exit;
   end;
   Add := (ssCtrl in Shift) or (ssShift in Shift);
-  F := FixtureAt(X, Y);
+  F := FixtureUnder(X, Y);
   if F = nil then
   begin
     FMarqueeBase := nil;
@@ -1215,6 +1332,16 @@ begin
   inherited;
   if FMode = dmNone then
     ShowManualHint(X, Y);
+  if F3D and (FMode in [dmTurn, dmPan]) then
+  begin
+    if FMode = dmTurn then
+      FSpace.Turn(X - FLastPos.X, Y - FLastPos.Y)
+    else
+      FSpace.Pan(X - FLastPos.X, Y - FLastPos.Y);
+    FLastPos := Point(X, Y);
+    Changed;
+    Exit;
+  end;
   case FMode of
     dmPan:
       begin
@@ -1223,7 +1350,7 @@ begin
         Changed;
       end;
     dmPending:
-      if FAllowMove and (Hypot(X - FDownPos.X, Y - FDownPos.Y) > MulDiv(5, FCurrentPPI, 96)) then
+      if FAllowMove and not F3D and (Hypot(X - FDownPos.X, Y - FDownPos.Y) > MulDiv(5, FCurrentPPI, 96)) then
         FMode := dmMove;
   end;
   FLastPos := Point(X, Y);
@@ -1250,7 +1377,10 @@ begin
         Ids := FMarqueeBase;
         for F in FController.Engine.Project.Fixtures do
         begin
-          P := ToScreen(F.X, F.Y);
+          if F3D then
+            P := D2D1PointF(FSpace.PointOf(PositionOf(F)).X, FSpace.PointOf(PositionOf(F)).Y)
+          else
+            P := ToScreen(F.X, F.Y);
           if (P.X >= R.Left) and (P.X <= R.Right) and (P.Y >= R.Top) and (P.Y <= R.Bottom) then
             Ids := Ids + [F.Id];
         end;
@@ -1272,7 +1402,7 @@ begin
   else if (Mode = dmPending) and (Button = mbLeft) then
   begin
     // Einfacher Klick auf ein Gerät einer Mehrfachauswahl wählt nur dieses
-    F := FixtureAt(X, Y);
+    F := FixtureUnder(X, Y);
     if F <> nil then
       FController.Select([F.Id]);
   end;
@@ -1285,7 +1415,15 @@ end;
 procedure TStageView.DblClick;
 begin
   inherited;
-  if not FReleased and (FixtureAt(FLastPos.X, FLastPos.Y) = nil) then
+  if FSwitch.Contains(FLastPos) then
+    Exit;
+  if F3D then
+  begin
+    if not FReleased and (FSpace.FixtureAt(FLastPos.X, FLastPos.Y) = nil) then
+      FSpace.Reset;
+    Changed;
+  end
+  else if not FReleased and (FixtureAt(FLastPos.X, FLastPos.Y) = nil) then
     ShowAll;
 end;
 
@@ -1294,6 +1432,12 @@ var
   P: TPoint;
   X, Y, NewScale: Double;
 begin
+  if F3D then
+  begin
+    FSpace.Zoom(Power(1.15, WheelDelta / WHEEL_DELTA));
+    Changed;
+    Exit(True);
+  end;
   P := ScreenToClient(MousePos);
   X := FOriginX + P.X / FScale;
   Y := FOriginY + P.Y / FScale;

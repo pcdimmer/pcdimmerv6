@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = "$root\dist"
 New-Item -ItemType Directory -Force $dist | Out-Null
-foreach ($f in 'PCDimmer6.exe') {
+foreach ($f in 'PCDimmer6.exe', 'PCDimmerMcp.exe', 'PC_DIMMER.mcpb') {
   if (-not (Test-Path "$root\bin\$f")) { Write-Output "$f fehlt, bitte zuerst .\build.ps1 ausführen"; exit 1 }
 }
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -23,6 +23,8 @@ try {
     $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $File, "PC_DIMMER 6/$Name")
   }
   Add-Entry "$root\bin\PCDimmer6.exe" 'PCDimmer6.exe'
+  Add-Entry "$root\bin\PCDimmerMcp.exe" 'PCDimmerMcp.exe'
+  Add-Entry "$root\bin\PC_DIMMER.mcpb" 'PC_DIMMER.mcpb'
   Add-Entry "$root\LICENSE" 'Lizenz.txt'
   Get-ChildItem "$root\examples" -Filter *.pcd6 | Where-Object Extension -eq '.pcd6' | ForEach-Object { Add-Entry $_.FullName "Beispiele/$($_.Name)" }
   foreach ($d in 'Devices', 'Devicepictures') {

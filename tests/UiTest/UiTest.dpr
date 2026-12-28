@@ -11,7 +11,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes, System.Types,
   System.Math, System.StrUtils, System.IOUtils, Vcl.Menus, Vcl.Forms, Vcl.Controls, Vcl.Graphics, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.Imaging.pngimage, Vcl.Themes, Vcl.Styles,
   System.Generics.Collections, PCD.Lang, PCD.Types, PCD.Items, PCD.Project, PCD.FixtureType, PCD.Color, App.Theme, App.Controller, App.Controls, App.StageView,
-  App.ControlPanel, App.Dialogs, App.Flow, App.Panel, App.DeviceEditor, App.Midi, App.Web, App.Remote, App.StreamDeck, App.Timeline, App.Channels, App.Calibration, App.Beat, PCD.Media, PCD.Wasapi, PCD.Beat, PCD.Output, PCD.Output.Usb, App.MainForm,
+  App.ControlPanel, App.Dialogs, App.Flow, App.Panel, App.DeviceEditor, App.Midi, App.Web, App.Remote, App.StreamDeck, App.Timeline, App.Channels, App.Calibration, App.BeamDialog, App.Beat, PCD.Aim, PCD.Media, PCD.Wasapi, PCD.Beat, PCD.Output, PCD.Output.Usb, App.MainForm,
   LegacyWriter in '..\LegacyWriter.pas';
 
 var
@@ -173,6 +173,65 @@ begin
     Y := C.Height div 2;
   Mouse(C, WM_LBUTTONDOWN, X, Y, MK_LBUTTON or Keys);
   Mouse(C, WM_LBUTTONUP, X, Y, Keys);
+  Pump(60);
+end;
+
+/// Alle Bewegtscheinwerfer mit Gobo leuchten durch ein drehendes Muster, dazu kommen zwanzig weitere
+procedure TurnGobos(C: TController);
+var
+  F: TFixture;
+  T: TFixtureType;
+  K: TFixtureChannel;
+  Options: TAddFixtureOptions;
+  Ids: TArray<string>;
+  I, N: Integer;
+begin
+  T := nil;
+  for F in C.Engine.Project.Fixtures do
+    if F.CanCalibrate and (F.FixtureType.FindKind(ckGobo2) <> nil) then
+      T := F.FixtureType;
+  if T = nil then
+    Exit;
+  Options := Default(TAddFixtureOptions);
+  Options.Count := 20;
+  Options.Name := 'Gobo';
+  Options.Universe := 5;
+  C.AddFixtures(T, Options);
+  Ids := nil;
+  I := 0;
+  for F in C.Engine.Project.Fixtures do
+    if F.CanCalibrate and (F.FixtureType.FindKind(ckGobo2) <> nil) then
+    begin
+      Ids := Ids + [F.Id];
+      if F.Universe = 5 then
+      begin
+        F.X := 1 + I mod 5 * 2.4;
+        F.Y := 1 + I div 5 * 1.6;
+        F.Z := 4.5;
+      end;
+      Inc(I);
+      K := F.FixtureType.FindKind(ckGobo2);
+      N := 1 + I mod (Length(K.Ranges) - 1);
+      C.Engine.SetAttribute(F.Id, K.Key, K.SelectValue(N));
+      K := F.FixtureType.FindKind(ckGobo2Rot);
+      if (K <> nil) and (K.Find(rfRotateRight) >= 0) then
+        C.Engine.SetAttribute(F.Id, K.Key, K.Ranges[K.Find(rfRotateRight)].ValueAt(0.5));
+      C.Engine.SetAttribute(F.Id, 'pan', 0.3 + I mod 7 * 0.05);
+      C.Engine.SetAttribute(F.Id, 'tilt', 0.6);
+    end;
+  C.Select(Ids);
+  C.SetColor(TRGB.Create(1, 1, 1));
+  for F in C.SelectedFixtures do
+    C.Engine.SetAttribute(F.Id, 'dimmer', 1);
+end;
+
+/// Mit der rechten Maustaste ziehen
+procedure DragRight(C: TWinControl; X1, Y1, X2, Y2: Integer);
+begin
+  Mouse(C, WM_RBUTTONDOWN, X1, Y1, MK_RBUTTON);
+  Mouse(C, WM_MOUSEMOVE, (X1 + X2) div 2, (Y1 + Y2) div 2, MK_RBUTTON);
+  Mouse(C, WM_MOUSEMOVE, X2, Y2, MK_RBUTTON);
+  Mouse(C, WM_RBUTTONUP, X2, Y2, 0);
   Pump(60);
 end;
 
@@ -361,6 +420,19 @@ begin
       C.ToggleItem(Item.Id);
       Pump(400);
       Shot(Form, '13-effekt-' + Item.Name);
+      if TEffect(Item).Target = etColor then
+      begin
+        // Dasselbe als Lauflicht Pixel für Pixel
+        C.BeginEdit('Lauflicht');
+        TEffect(C.Engine.Project.FindItem(Flow.ItemId)).Shape := esChase;
+        TEffect(C.Engine.Project.FindItem(Flow.ItemId)).Order := eoAcross;
+        C.EndEdit;
+        Pump(700);
+        Check(C.Engine.IsActive(Flow.ItemId), 'Lauflicht läuft');
+        Shot(Form, '13b-lauflicht');
+        C.Undo;
+        Break;
+      end;
     end;
   C.Engine.StartScene(C.Engine.Project.Scenes[4].Id);
   for Item in C.Engine.Project.Flows.ToArray do
@@ -538,6 +610,10 @@ begin
       Shot(D, '31-fernbedienung-xtouch');
       Click(Find(D, TPcdButton, 'Stream Deck'));
       Shot(D, '32-fernbedienung-streamdeck');
+      Click(Find(D, TPcdButton, 'OSC'));
+      Shot(D, '37-fernbedienung-osc');
+      Click(Find(D, TPcdButton, 'KI'));
+      Shot(D, '38-fernbedienung-ki');
       Click(Find(D, TPcdButton, 'MIDI-Geräte'));
       Click(Find(D, TPcdButton, 'Anlernen'));
       Shot(D, '33-fernbedienung-midi');
@@ -1133,6 +1209,7 @@ begin
         Check(Dmx(Dimmer) > 0, 'Lampe ist an');
       Drag(Field, W * 3 div 4, W * 3 div 4, W * 9 div 10, W * 8 div 10);
       Check(Abs(Dmx(Pan) - 230) <= 1, Format('dritte Ecke: Pan %d', [Dmx(Pan)]));
+      Drag(Field, W div 2, W div 2, W * 6 div 10, W * 4 div 10); // fünfter Punkt
       Pump(100);
       Shot(D, '74-kalibrieren');
       Click(Find(D, TPcdXYPad), 0, 0);
@@ -1142,6 +1219,7 @@ begin
   F := C.Engine.Project.FindFixture(Id);
   Check((Length(F.Calibrations) = 1) and (F.Calibration = 0), 'Bereich gespeichert und aktiv');
   Check(Abs(F.Calibrations[0].Pan[0] - 0.1) < 0.01, 'Ecke liegt dort, wo sie hingezogen wurde');
+  Check((Abs(F.Calibrations[0].PanCenter - 0.1) < 0.02) and (Abs(F.Calibrations[0].TiltCenter + 0.1) < 0.02), 'fünfter Punkt gespeichert');
   if Dimmer <> nil then
     Check(Dmx(Dimmer) = 0, 'Lampe ist wieder aus');
   C.Engine.SetAttribute(Id, 'pan', 0);
@@ -1159,6 +1237,171 @@ begin
   Check(Abs(Dmx(Pan) - 25) <= 1, Format('Pan 0 fährt zur Ecke: %d', [Dmx(Pan)]));
   Shot(Form, '75-kalibriert');
 
+  // Bühnenkalibrierung: immer da, nicht löschbar, reicht über die Ecken hinaus
+  WithDialog(
+    procedure
+    begin
+      Click(Find(Form, TPcdButton, 'Kalibrieren'));
+    end,
+    procedure(D: TForm)
+    var
+      List: TPcdList;
+      W, H: Integer;
+    begin
+      List := nil;
+      for W := 0 to D.ComponentCount - 1 do
+        if (D.Components[W] is TPcdList) and (Length(TPcdList(D.Components[W]).Items) = 4) then
+          List := TPcdList(D.Components[W]);
+      Check(List <> nil, 'Liste: ohne, Bühnenkalibrierung, Zusatzpunkte, eigener Bereich');
+      if List = nil then
+        Exit;
+      Click(List, 40, List.Height * 3 div 10);
+      H := 0;
+      while (List.SelectedId <> IntToStr(StageAreaIndex)) and (H < List.Height) do
+      begin
+        Click(List, 40, H);
+        Inc(H, 10);
+      end;
+      Check(List.SelectedId = IntToStr(StageAreaIndex), 'Bühnenkalibrierung gewählt');
+      Check(not Find(D, TPcdButton, 'Löschen').Enabled, 'nicht löschbar');
+      Check(TPcdXYPad(Find(D, TPcdXYPad)).Extra = 0.75, 'darf 75 % über die Ecken hinaus');
+      Shot(D, '74b-buehnenkalibrierung');
+      D.ScaleForPPI(192);
+      Pump(100);
+      Shot(D, '74c-buehnenkalibrierung-skaliert');
+      D.ScaleForPPI(96);
+      Pump(50);
+      Click(Find(D, TPcdButton, 'Übernehmen'));
+    end);
+  Check(C.Engine.Project.FindFixture(Id).CanAim, 'Bühnenkalibrierung aktiv');
+  // Noch einmal öffnen: Beim Einstellen darf die aktive Kalibrierung nicht mitrechnen
+  WithDialog(
+    procedure
+    begin
+      Click(Find(Form, TPcdButton, 'Kalibrieren'));
+    end,
+    procedure(D: TForm)
+    var
+      List: TPcdList;
+      Field: TWinControl;
+      W, H: Integer;
+      Cal: TCalibration;
+    begin
+      Cal := C.Engine.Project.FindFixture(Id).StageArea;
+      List := nil;
+      Field := nil;
+      for W := 0 to D.ComponentCount - 1 do
+        if D.Components[W].ClassName = 'TCornerField' then
+          Field := TWinControl(D.Components[W])
+        else if (D.Components[W] is TPcdList) and (Length(TPcdList(D.Components[W]).Items) = 4) then
+          List := TPcdList(D.Components[W]);
+      W := Field.Width - 1;
+      Click(Field, Round(Cal.Pan[2] * W), Round(Cal.Tilt[2] * W));
+      Check(Abs(Dmx(Pan) - Cal.Pan[2] * 255) <= 1.5, Format('Ecke 3 roh angefahren: Pan %d, eingestellt %.0f', [Dmx(Pan),
+        Cal.Pan[2] * 255]));
+      Check(C.IsRawAim(C.Engine.Project.FindFixture(Id)), 'Ansicht zeigt die rohe Stellung');
+      H := 0;
+      while (List.SelectedId <> '-3') and (H < List.Height) do
+      begin
+        Click(List, 40, H);
+        Inc(H, 10);
+      end;
+      Check(List.SelectedId = '-3', 'Zusatzpunkte gewählt');
+      Click(Field, 0, 0);
+      Click(Field, W, W);
+      SendMessage(Field.Handle, WM_KEYDOWN, VK_LEFT, 0);
+      Pump(50);
+      Shot(D, '74d-zusatzpunkte');
+      D.ScaleForPPI(192);
+      Pump(100);
+      Shot(D, '74e-zusatzpunkte-skaliert');
+      D.ScaleForPPI(96);
+      Pump(50);
+      Click(Find(D, TPcdButton, 'Übernehmen'));
+    end);
+  Check(C.Engine.Project.FindFixture(Id).CanAim and C.Engine.Project.FindFixture(Id).SecondReady, 'Zusatzpunkte gespeichert');
+  C.Undo;
+  Check(C.Engine.Project.FindFixture(Id).CanAim and not C.Engine.Project.FindFixture(Id).SecondReady, 'Zusatzpunkte rückgängig');
+  Pan := C.Engine.Project.FindFixture(Id).FixtureType.FindKind(ckPan);
+  C.Select([Id]);
+  Click(Find(Form, TPcdButton, 'Programmieren'));
+  Pump(100);
+  Click(Find(Form, TPcdXYPad), 3, 100);
+  Pump(100);
+  Check(C.Engine.GetAttribute(Id, 'pan') < -0.4, 'über die Ecke hinaus');
+  Shot(Form, '79c-buehnenkalibrierung');
+  // Räumliche Ansicht
+  Click(Stage, Stage.SwitchRect.Right - 5, Stage.SwitchRect.CenterPoint.Y);
+  Check(Stage.View3D, '3D eingeschaltet');
+  Pump(200);
+  Shot(Form, '79d-3d');
+  F := C.Engine.Project.FindFixture(Id);
+  P := Stage.Space.PointOf(PositionOf(F));
+  DragRight(Stage, Stage.Width div 2, 20, Stage.Width div 2 + 60, 30);
+  Pump(100);
+  Check(P <> Stage.Space.PointOf(PositionOf(F)), 'rechte Taste dreht');
+  P := Stage.Space.PointOf(PositionOf(F));
+  Drag(Stage, 3, 60, Stage.Width - 3, Stage.Height - 3);
+  Check((Length(C.SelectedFixtures) > 1) and (P = Stage.Space.PointOf(PositionOf(F))), 'linke Taste wählt mit dem Rahmen aus, ohne zu drehen');
+  C.Select([]);
+  Click(Stage, P.X, P.Y);
+  Check(C.IsSelected(Id), 'Klick in 3D wählt das Gerät');
+  Shot(Form, '79e-3d-gedreht');
+  for K := 0 to F.FixtureType.Channels.Count - 1 do
+    if F.FixtureType.Channels[K].Kind = ckGobo1 then
+      for N := 0 to High(F.FixtureType.Channels[K].Ranges) do
+        if (F.FixtureType.Channels[K].Ranges[N].Image <> '') and (N > 0) then
+        begin
+          C.Engine.SetAttribute(Id, F.FixtureType.Channels[K].Key, F.FixtureType.Channels[K].SelectValue(N));
+          C.Engine.SetAttribute(Id, 'pan', 0.5);
+          C.Engine.SetAttribute(Id, 'tilt', 0.7);
+          Pump(100);
+          Shot(Form, Format('79i-gobo-%d', [N]));
+          if N >= 4 then
+            Break;
+        end;
+  Click(Stage, Stage.SwitchRect.Left + 5, Stage.SwitchRect.CenterPoint.Y);
+  Check(not Stage.View3D, 'wieder Draufsicht');
+  // Zwei Geräte, eines davon ohne Kalibrierung: Farben zeigen, wer eine Stelle erreicht
+  for F in C.Engine.Project.Fixtures do
+    if F.CanCalibrate and (F.Id <> Id) then
+      C.Select([Id, F.Id]);
+  Pump(100);
+  Shot(Form, '79f-zwei-erreichbar');
+  C.Select([Id]);
+  WithDialog(
+    procedure
+    begin
+      EditBeams(C);
+    end,
+    procedure(D: TForm)
+    begin
+      Shot(D, '79g-strahl');
+      Click(Find(D, TPcdButton, 'Übernehmen'));
+    end);
+  Check(C.Engine.Project.FindFixture(Id).PanRange = 540, 'Winkel übernommen');
+  C.Undo;
+  C.Select([C.Engine.Project.Fixtures[0].Id]);
+  WithDialog(
+    procedure
+    begin
+      EditBeams(C);
+    end,
+    procedure(D: TForm)
+    begin
+      Click(Find(D, TPcdButton, 'zum Publikum'));
+      D.ScaleForPPI(120);
+      Pump(50);
+      Shot(D, '79h-strahl-fest');
+      Click(Find(D, TPcdButton, 'Übernehmen'));
+    end);
+  Check(C.Engine.Project.Fixtures[0].Aimed and (C.Engine.Project.Fixtures[0].AimTilt = 45), 'Richtung übernommen');
+  C.Undo;
+  C.Select([Id]);
+  C.Undo;
+  Check(C.Engine.Project.FindFixture(Id).Calibration = 0, 'Bühnenkalibrierung rückgängig');
+  Pan := C.Engine.Project.FindFixture(Id).FixtureType.FindKind(ckPan);
+
   // Umschalten über die Auswahlliste, dann unter "Programmieren" bedienen
   for N := 0 to 5 do
   begin
@@ -1170,7 +1413,7 @@ begin
       if (Form.Components[K] is TComboBox) and (TComboBox(Form.Components[K]).Items.IndexOf(Format(Tr('Bereich %d'), [1])) >= 0) then
         Area := TComboBox(Form.Components[K]);
     Check((Area <> nil) and Area.Enabled, 'Auswahlliste nennt den Bereich');
-    SendMessage(Area.Handle, CB_SETCURSEL, N mod 2, 0);
+    SendMessage(Area.Handle, CB_SETCURSEL, N mod 2 * 2, 0); // 1 wäre die Bühnenkalibrierung
     SendMessage(Area.Parent.Handle, WM_COMMAND, MakeWParam(GetDlgCtrlID(Area.Handle), CBN_SELCHANGE), Area.Handle);
     Pump(50);
     Check(C.Engine.Project.FindFixture(Id).Calibration = N mod 2 - 1, Format('Bereich umgeschaltet auf %d', [N mod 2]));
@@ -1465,10 +1708,11 @@ begin
   Check(Chosen = '7', 'Klick im Pixelfeld: ' + Chosen);
   Drag(Map, Map.PlaceRect(0).CenterPoint.X, P.Y, Map.PlaceRect(2).CenterPoint.X, P.Y);
   Check(Chosen = '1 2 3', 'Ziehen im Pixelfeld: ' + Chosen);
-  Check(Find(Form, TPcdSlider, 'Dimmer (ganzes Gerät)') <> nil, 'Dimmer nennt das ganze Gerät');
+  // Ohne eigenen Dimmer rechnet das Programm ihn für jeden Pixel einzeln
   C.SetAttribute('dimmer', 0.5);
   Pump(100);
-  Check(Abs(C.Engine.GetAttribute(F.Id, 'dimmer') - 0.5) < 0.01, 'gemeinsamer Dimmer wirkt');
+  Check((Abs(C.Engine.GetAttribute(F.Id, 'dimmer@2') - 0.5) < 0.01) and (Abs(C.Engine.GetAttribute(F.Id, 'dimmer@7') - 0.5) > 0.01),
+    'Dimmer gilt nur den gewählten Pixeln');
   Scene := C.CreateScene('Pixel', 0);
   N := 0;
   for V in Scene.Values do
@@ -1836,13 +2080,17 @@ begin
     var
       N: Integer;
       V: TBeatView;
+      Start: UInt64;
     begin
       Pump(100);
       Shot(D, 'a4-soundkarte-still');
+      Start := GetTickCount64;
       for N := 0 to 99 do // drei Sekunden Musik auf den nachgebildeten Eingang
       begin
         C.Engine.Listener.Process(@Music[N * (Rate * 3 div 100)], Rate * 3 div 100, 1);
-        Pump(30);
+        // Nach der Uhr, sonst käme die Musik um die Rechenzeit zu langsam
+        while GetTickCount64 < Start + UInt64(N + 1) * 30 do
+          Pump(1);
       end;
       Check(Abs(C.Engine.Kernel.Bpm - 120) < 8, Format('Tempo aus der Musik: %.0f', [C.Engine.Kernel.Bpm]));
       Shot(D, 'a5-soundkarte');
@@ -1969,8 +2217,11 @@ begin
     Pump(40000);
     Exit;
   end;
-  if Part = 8 then // kein Test: Bilder eines alten Projekts, viertes Argument
+  if Part = 8 then // kein Test: Bilder eines anderen Projekts, alt oder neu, viertes Argument
   begin
+    if SameText(ExtractFileExt(ParamStr(4)), '.pcd6') then
+      Form.OpenFile(ParamStr(4))
+    else
     WithDialog(
       procedure
       begin
@@ -1986,6 +2237,23 @@ begin
     Click(Find(Form, TPcdButton, 'Show'));
     Pump(300);
     Shot(Form, 'c-show');
+    Stage := TStageView(Find(Form, TStageView));
+    Click(Find(Form, TPcdButton, 'Programmieren'));
+    for Item in Form.Controller.Engine.Project.Flows.ToArray do
+      if Item.Kind = ikEffect then
+        Form.Controller.ToggleItem(Item.Id);
+    Stage.View3D := True;
+    N := Stage.FrameCount;
+    Pump(1500);
+    Writeln(Format('  Bildrate in 3D: %.0f', [(Stage.FrameCount - N) / 1.5]));
+    Shot(Form, 'd-raum');
+    // Dasselbe mit drehenden Gobos in vielen Bewegtscheinwerfern
+    TurnGobos(Form.Controller);
+    Pump(300);
+    N := Stage.FrameCount;
+    Pump(1500);
+    Writeln(Format('  Bildrate in 3D mit Gobos: %.0f', [(Stage.FrameCount - N) / 1.5]));
+    Shot(Form, 'e-gobos');
     Exit;
   end;
   if Part = 9 then
@@ -2245,7 +2513,7 @@ begin
   CloseHandle(CreateThread(nil, 0, @Watchdog, nil, 0, ThreadId));
   Folder := ExpandFileName(ParamStr(2));
   TooWide := TStringList.Create;
-  if ParamCount > 3 then
+  if (ParamCount > 3) and (ParamStr(3) <> '8') then
   begin
     Folder := Folder + '\' + ParamStr(4);
     SetLanguage(ParamStr(4), LanguageTable);

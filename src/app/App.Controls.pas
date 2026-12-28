@@ -152,6 +152,12 @@ type
     FHasArea: Boolean;
     FArea: TCalibration;
     FNote: string;
+    FHeads: TArray<TCalibration>; // Bereiche aller bedienten Geräte
+    FExtra: Double; // so weit reicht die Fläche über 0..1 hinaus
+    function ToView(X, Y: Double): TPoint;
+    function Reach(X, Y: Double): Integer;
+    function ReachColor(Count: Integer): TColor;
+    procedure MoveTo_(X, Y: Double);
     procedure Track(X, Y: Integer; Fine: Boolean);
   protected
     procedure Paint; override;
@@ -165,6 +171,12 @@ type
     procedure ShowPosition(X, Y: Double);
     /// Zeigt klein in der Ecke, welcher Teil des ganzen Bewegungsbereichs benutzt wird
     procedure ShowArea(Has: Boolean; const Area: TCalibration; const Note: string);
+    /// Darf eines der Geräte über seine Ecken hinaus, wird die Fläche größer und zeigt in
+    /// Grün, Orange und Rot, ob alle, einige oder nur ein Gerät eine Stelle erreichen
+    procedure ShowReach(const Heads: TArray<TCalibration>);
+    /// Stelle in Pixeln, die zu diesen Werten gehört
+    function PointOf(X, Y: Double): TPoint;
+    property Extra: Double read FExtra;
     property HasArea: Boolean read FHasArea;
     property Note: string read FNote;
     property OnMoveXY: TPcdXYEvent read FOnMoveXY write FOnMoveXY;
@@ -945,6 +957,8 @@ end;
 
 { TPcdXYPad }
 
+function SameArea(const A, B: TCalibration): Boolean; forward;
+
 constructor TPcdXYPad.Create(AOwner: TComponent);
 begin
   inherited;
@@ -965,8 +979,7 @@ end;
 
 procedure TPcdXYPad.ShowArea(Has: Boolean; const Area: TCalibration; const Note: string);
 begin
-  if (Has = FHasArea) and (Note = FNote) and (not Has or (CompareMem(@Area.Pan, @FArea.Pan, SizeOf(Area.Pan)) and
-    CompareMem(@Area.Tilt, @FArea.Tilt, SizeOf(Area.Tilt)))) then
+  if (Has = FHasArea) and (Note = FNote) and (not Has or SameArea(Area, FArea)) then
     Exit;
   FHasArea := Has;
   FArea := Area;
@@ -974,10 +987,87 @@ begin
   Invalidate;
 end;
 
+function SameArea(const A, B: TCalibration): Boolean;
+begin
+  Result := CompareMem(@A.Pan, @B.Pan, SizeOf(A.Pan)) and CompareMem(@A.Tilt, @B.Tilt, SizeOf(A.Tilt)) and
+    (A.PanCenter = B.PanCenter) and (A.TiltCenter = B.TiltCenter) and (A.Extra = B.Extra) and
+    (Pointer(A.Beyond) = Pointer(B.Beyond)); // dasselbe Gitter, solange sich nichts geändert hat
+end;
+
+procedure TPcdXYPad.ShowReach(const Heads: TArray<TCalibration>);
+var
+  I: Integer;
+  Same: Boolean;
+begin
+  Same := Length(Heads) = Length(FHeads);
+  for I := 0 to High(Heads) do
+    Same := Same and SameArea(Heads[I], FHeads[I]);
+  if Same or FDragging then
+    Exit;
+  FHeads := Copy(Heads);
+  FExtra := 0;
+  for I := 0 to High(Heads) do
+    FExtra := Max(FExtra, Heads[I].Extra);
+  Invalidate;
+end;
+
+function TPcdXYPad.ToView(X, Y: Double): TPoint;
+begin
+  Result := Point(Round((X + FExtra) / (1 + 2 * FExtra) * (Width - 1)), Round((Y + FExtra) / (1 + 2 * FExtra) * (Height - 1)));
+end;
+
+function TPcdXYPad.PointOf(X, Y: Double): TPoint;
+begin
+  Result := ToView(X, Y);
+end;
+
+/// Anzahl der Geräte, die diese Stelle erreichen
+function TPcdXYPad.Reach(X, Y: Double): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to High(FHeads) do
+    Inc(Result, Ord(FHeads[I].Reaches(X, Y)));
+end;
+
+function TPcdXYPad.ReachColor(Count: Integer): TColor;
+begin
+  if Count = Length(FHeads) then
+    Result := ColOk
+  else if Count > 1 then
+    Result := ColAccent
+  else if Count = 1 then
+    Result := ColDanger
+  else
+    Result := ColDim;
+end;
+
 procedure TPcdXYPad.Paint;
 var
-  X, Y, I: Integer;
+  X, Y, I, Count: Integer;
   Pan, Tilt: Double;
+  Dot: TColor;
+  A, B: TPoint;
+
+  procedure PaintReach;
+  const
+    Cells = 24;
+  var
+    CX, CY: Integer;
+    N: Integer;
+  begin
+    for CY := 0 to Cells - 1 do
+      for CX := 0 to Cells - 1 do
+      begin
+        N := Reach((CX + 0.5) / Cells * (1 + 2 * FExtra) - FExtra, (CY + 0.5) / Cells * (1 + 2 * FExtra) - FExtra);
+        if N = 0 then
+          Continue;
+        Canvas.Brush.Color := Blend(ColBack, ReachColor(N), 0.22);
+        Canvas.FillRect(Rect(S(2) + CX * (Width - S(4)) div Cells, S(2) + CY * (Height - S(4)) div Cells,
+          S(2) + (CX + 1) * (Width - S(4)) div Cells, S(2) + (CY + 1) * (Height - S(4)) div Cells));
+      end;
+  end;
 
   procedure PaintArea;
   var
@@ -1004,13 +1094,30 @@ begin
   Canvas.FillRect(ClientRect);
   FillRound(Canvas, ClientRect, S(6), ColBack, IfThen(Focused, ColDim, ColBorder));
   Canvas.Pen.Color := ColRaised;
+  if FExtra > 0 then
+    PaintReach;
+  A := ToView(0, 0);
+  B := ToView(1, 1);
+  Canvas.Pen.Width := 1;
   for I := 1 to 3 do
   begin
-    Canvas.MoveTo(Width * I div 4, S(2));
-    Canvas.LineTo(Width * I div 4, Height - S(2));
-    Canvas.MoveTo(S(2), Height * I div 4);
-    Canvas.LineTo(Width - S(2), Height * I div 4);
+    Canvas.MoveTo(A.X + (B.X - A.X) * I div 4, Max(S(2), A.Y));
+    Canvas.LineTo(A.X + (B.X - A.X) * I div 4, Min(Height - S(2), B.Y));
+    Canvas.MoveTo(Max(S(2), A.X), A.Y + (B.Y - A.Y) * I div 4);
+    Canvas.LineTo(Min(Width - S(2), B.X), A.Y + (B.Y - A.Y) * I div 4);
   end;
+  if FExtra > 0 then
+  begin
+    // Bis hierhin reichen die Ecken der Kalibrierung
+    Canvas.Brush.Style := bsClear;
+    Canvas.Pen.Color := ColDim;
+    Canvas.Rectangle(A.X, A.Y, B.X + 1, B.Y + 1);
+    Canvas.Brush.Style := bsSolid;
+  end;
+  Count := Reach(FX, FY);
+  Dot := ColAccent;
+  if FExtra > 0 then
+    Dot := ReachColor(Count);
   if FHasArea then
   begin
     PaintArea;
@@ -1020,25 +1127,34 @@ begin
   if FNote <> '' then
     Text(Rect(S(8), Height - S(IfThen(FHasArea, 40, 22)), Width - S(IfThen(FHasArea, 84, 8)),
       Height - S(IfThen(FHasArea, 22, 4))), FNote, 12, ColAccent);
-  X := Round(FX * (Width - 1));
-  Y := Round(FY * (Height - 1));
+  A := ToView(EnsureRange(FX, -FExtra, 1 + FExtra), EnsureRange(FY, -FExtra, 1 + FExtra));
+  X := A.X;
+  Y := A.Y;
   Canvas.Pen.Width := 1;
-  Canvas.Pen.Color := Blend(ColBack, ColAccent, 0.5);
+  Canvas.Pen.Color := Blend(ColBack, Dot, 0.5);
   Canvas.MoveTo(X, S(2));
   Canvas.LineTo(X, Height - S(2));
   Canvas.MoveTo(S(2), Y);
   Canvas.LineTo(Width - S(2), Y);
-  FillCircle(Canvas, Rect(X - S(9), Y - S(9), X + S(9), Y + S(9)), ColAccent, ColText, S(2));
-  Text(Rect(S(8), S(4), Width, S(22)), Format(Tr('Pan %.1f %%   Tilt %.1f %%'), [FX * 100, FY * 100]), 12, ColDim);
+  FillCircle(Canvas, Rect(X - S(9), Y - S(9), X + S(9), Y + S(9)), Dot, ColText, S(2));
+  Text(Rect(S(8), S(4), Width, S(22)), Format(Tr('Pan %.1f %%   Tilt %.1f %%'), [FX * 100, FY * 100]), 12,
+    IfThen(FExtra > 0, ColText, ColDim));
+  if (FExtra > 0) and (Count < Length(FHeads)) then
+    Text(Rect(S(8), S(22), Width, S(40)), Format(Tr('%d von %d erreichen diese Stelle'), [Count, Length(FHeads)]), 12, ColText);
+end;
+
+procedure TPcdXYPad.MoveTo_(X, Y: Double);
+begin
+  FX := EnsureRange(X, -FExtra, 1 + FExtra);
+  FY := EnsureRange(Y, -FExtra, 1 + FExtra);
+  Invalidate;
+  if Assigned(FOnMoveXY) then
+    FOnMoveXY(Self, FX, FY);
 end;
 
 procedure TPcdXYPad.Track(X, Y: Integer; Fine: Boolean);
 begin
-  FX := EnsureRange(X / Max(1, Width - 1), 0, 1);
-  FY := EnsureRange(Y / Max(1, Height - 1), 0, 1);
-  Invalidate;
-  if Assigned(FOnMoveXY) then
-    FOnMoveXY(Self, FX, FY);
+  MoveTo_(X / Max(1, Width - 1) * (1 + 2 * FExtra) - FExtra, Y / Max(1, Height - 1) * (1 + 2 * FExtra) - FExtra);
 end;
 
 procedure TPcdXYPad.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
@@ -1071,11 +1187,7 @@ end;
 procedure TPcdXYPad.DblClick;
 begin
   inherited;
-  FX := 0.5;
-  FY := 0.5;
-  Invalidate;
-  if Assigned(FOnMoveXY) then
-    FOnMoveXY(Self, FX, FY);
+  MoveTo_(0.5, 0.5);
 end;
 
 procedure TPcdXYPad.KeyDown(var Key: Word; Shift: TShiftState);
@@ -1087,18 +1199,15 @@ begin
   if ssShift in Shift then
     Step := 0.0005;
   case Key of
-    VK_LEFT: FX := EnsureRange(FX - Step, 0, 1);
-    VK_RIGHT: FX := EnsureRange(FX + Step, 0, 1);
-    VK_UP: FY := EnsureRange(FY - Step, 0, 1);
-    VK_DOWN: FY := EnsureRange(FY + Step, 0, 1);
+    VK_LEFT: MoveTo_(FX - Step, FY);
+    VK_RIGHT: MoveTo_(FX + Step, FY);
+    VK_UP: MoveTo_(FX, FY - Step);
+    VK_DOWN: MoveTo_(FX, FY + Step);
   else
     inherited;
     Exit;
   end;
   Key := 0;
-  Invalidate;
-  if Assigned(FOnMoveXY) then
-    FOnMoveXY(Self, FX, FY);
 end;
 
 { TPcdSlotGrid }

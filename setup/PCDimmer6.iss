@@ -50,6 +50,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\bin\PCDimmer6.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\PCDimmerMcp.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\PC_DIMMER.mcpb"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "Lizenz.txt"; Flags: ignoreversion
 Source: "{#Root}\Devices\*"; DestDir: "{app}\Devices"; Flags: ignoreversion recursesubdirs
 Source: "{#Root}\Devicepictures\*"; DestDir: "{app}\Devicepictures"; Excludes: "Thumbs.db"; Flags: ignoreversion recursesubdirs

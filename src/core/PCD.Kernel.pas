@@ -47,7 +47,10 @@ type
     /// Kalibrierte Pan- und Tilt-Kanäle: der jeweils andere Kanal, -1 = nicht kalibriert
     AimPartner: Integer;
     AimIsTilt: Boolean;
-    AimCorners: TCornerValues;
+    AimArea: TCalibration;
+    /// Pan und Tilt eines Bewegtscheinwerfers; gilt über 0..1 hinaus, soweit AimExtra es zulässt
+    IsAim: Boolean;
+    AimExtra: Double;
     Curve: TDimmerCurve;
     class function Create: TParamInfo; static;
   end;
@@ -198,6 +201,7 @@ type
     FThread: TKernelThread;
     FParams: TArray<TParamInfo>;
     FVirtualDimmers: TArray<Integer>;
+    FAims: TArray<Integer>; // Pan- und Tilt-Kanäle von Bewegtscheinwerfern
     FValues: TArray<Single>;    // gemischte Werte vor Dimmer und Kurve
     FSteady: TArray<Single>;    // dasselbe ohne relative Bewegungen
     FIntensity: TArray<Single>; // fertiger Faktor der virtuellen Dimmer
@@ -384,7 +388,9 @@ begin
   Result.ExtraParam := -1;
   Result.AimPartner := -1;
   Result.AimIsTilt := False;
-  FillChar(Result.AimCorners, SizeOf(Result.AimCorners), 0);
+  Result.AimArea := TCalibration.Whole;
+  Result.IsAim := False;
+  Result.AimExtra := 0;
   Result.Curve := dcLinear;
 end;
 
@@ -734,8 +740,11 @@ begin
     SetLength(FHidden, Length(Params));
     SetLength(FSteady, Length(Params));
     FVirtualDimmers := nil;
+    FAims := nil;
     for I := 0 to High(Params) do
     begin
+      if Params[I].IsAim then
+        FAims := FAims + [I];
       FValues[I] := Params[I].Default;
       FSteady[I] := Params[I].Default;
       if (Params[I].Universe < 0) and Params[I].IsIntensity then
@@ -780,6 +789,8 @@ begin
     Exit;
   if P.Relative then
     Value := EnsureRange(T.Value, -1, 1)
+  else if FParams[T.Param].IsAim then
+    Value := ClampAim(T.Value)
   else
     Value := Clamp01(T.Value);
   if not P.Index.TryGetValue(T.Param, I) then
@@ -1279,6 +1290,15 @@ var
       Move(FValues[0], FSteady[0], Length(FValues) * SizeOf(Single));
   end;
 
+  /// Wie weit ein Gerät über die Ecken hinaus darf, steht in seiner Kalibrierung
+  procedure LimitAims;
+  var
+    K: Integer;
+  begin
+    for K in FAims do
+      FValues[K] := ClampAim(FValues[K], FParams[K].AimExtra);
+  end;
+
 begin
   AnyRelative := False;
   for I := 0 to High(FParams) do
@@ -1288,6 +1308,7 @@ begin
     if P.Relative and not AnyRelative then
     begin
       AnyRelative := True;
+      LimitAims;
       KeepSteady; // relative Playbacks liegen immer zuoberst
     end;
     for I := 0 to P.Count - 1 do
@@ -1297,7 +1318,11 @@ begin
       if W <= 0 then
         Continue;
       if P.Relative then
-        FValues[E.Param] := Clamp01(FValues[E.Param] + E.Value * W)
+      begin
+        FValues[E.Param] := FValues[E.Param] + E.Value * W;
+        if not FParams[E.Param].IsAim then
+          FValues[E.Param] := Clamp01(FValues[E.Param]);
+      end
       else if FParams[E.Param].Snap then
         FValues[E.Param] := E.Value
       else if (P.Mode = pmHighest) and FParams[E.Param].IsIntensity then
@@ -1306,6 +1331,7 @@ begin
         FValues[E.Param] := FValues[E.Param] + (E.Value - FValues[E.Param]) * W;
     end;
   end;
+  LimitAims;
   if not AnyRelative then
     KeepSteady;
 end;
@@ -1516,14 +1542,21 @@ var
   function Aim(const Info: TParamInfo; Value: Single): Single;
   var
     F: TKernelTarget;
+    Pan, Tilt: Double;
   begin
     for F in FForced do
       if F.Param = I then
         Exit(Value);
     if Info.AimIsTilt then
-      Result := BetweenCorners(Info.AimCorners, FValues[Info.AimPartner], Value)
+    begin
+      Info.AimArea.Map(FValues[Info.AimPartner], Value, Pan, Tilt);
+      Result := Tilt;
+    end
     else
-      Result := BetweenCorners(Info.AimCorners, Value, FValues[Info.AimPartner]);
+    begin
+      Info.AimArea.Map(Value, FValues[Info.AimPartner], Pan, Tilt);
+      Result := Pan;
+    end;
   end;
 
   function Scale(const Info: TParamInfo; Value: Single): Single;

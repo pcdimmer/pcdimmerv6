@@ -299,8 +299,10 @@ function devicesPage(){
   if(color)colorField(left,ids);
   const pan=controls.find(k=>k.k==="pan"),tilt=controls.find(k=>k.k==="tilt");
   if(pan&&tilt){const p=el("div","pad");left.append(el("h2","",T("Bewegung")),p);let lx,ly,x=.5,y=.5; // Feinbewegung relativ zum Finger
-    const showXY=()=>{p.style.setProperty("--x",x);p.style.setProperty("--y",y)};
-    drag(p,(a,b)=>{if(lx!==undefined){x=Math.min(1,Math.max(0,x+(a-lx)*.7));y=Math.min(1,Math.max(0,y+(b-ly)*.7));showXY();put(pan.a,x);put(tilt.a,y)}lx=a;ly=b},()=>{lx=undefined});
+    const e=Math.max(0,...show.fixtures.filter(f=>sel.has(f.id)).map(f=>(f.extra||0)/1000)),fit=v=>Math.min(1+e,Math.max(-e,v)); // so weit über die Ecken hinaus
+    if(e){const i=el("i");i.style.cssText=`position:absolute;inset:${e/(1+2*e)*100}%;border:1px dashed var(--dim);pointer-events:none`;p.append(i)}
+    const showXY=()=>{p.style.setProperty("--x",(fit(x)+e)/(1+2*e));p.style.setProperty("--y",(fit(y)+e)/(1+2*e))};
+    drag(p,(a,b)=>{if(lx!==undefined){x=fit(x+(a-lx)*.7*(1+2*e));y=fit(y+(b-ly)*.7*(1+2*e));showXY();put(pan.a,x);put(tilt.a,y)}lx=a;ly=b},()=>{lx=undefined});
     painters.push(()=>{if(free(p)&&vals[pan.a]!==undefined){x=vals[pan.a]/65535;y=vals[tilt.a]/65535;showXY()}})}
   for(const k of controls){
     if(k===dim||(pan&&tilt&&(k===pan||k===tilt)))continue;

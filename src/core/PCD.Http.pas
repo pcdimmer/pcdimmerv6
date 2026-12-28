@@ -16,6 +16,8 @@ type
     Body: TBytes;
     Token: string; // Kopfzeile X-Token
     Peer: string;  // IP-Adresse
+    Headers: TArray<string>; // alle Kopfzeilen, "name: wert"
+    function Header(const Name: string): string;
     function Param(const Name: string): string;
   end;
 
@@ -143,6 +145,16 @@ begin
 end;
 
 { THttpRequest }
+
+function THttpRequest.Header(const Name: string): string;
+var
+  Line: string;
+begin
+  for Line in Headers do
+    if Line.StartsWith(Name + ':', True) then
+      Exit(Line.Substring(Length(Name) + 1).Trim);
+  Result := '';
+end;
 
 function THttpRequest.Param(const Name: string): string;
 var
@@ -325,6 +337,7 @@ begin
       Exit;
   until False;
   Lines := TEncoding.ANSI.GetString(FBuffer, 0, Head).Split([#13#10]);
+  R.Headers := Copy(Lines, 1, Length(Lines));
   First := Lines[0].Split([' ']);
   if Length(First) <> 3 then
   begin

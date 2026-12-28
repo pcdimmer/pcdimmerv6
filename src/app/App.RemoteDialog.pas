@@ -1,6 +1,6 @@
 ﻿unit App.RemoteDialog;
 
-{ Fenster "Fernbedienung": Handy und Tablet, MIDI, X-Touch und Stream Deck }
+{ Fenster "Fernbedienung": Handy und Tablet, KI, MIDI, X-Touch, Stream Deck und OSC }
 
 interface
 
@@ -15,7 +15,7 @@ uses
   PCD.Lang, Winapi.Windows, Winapi.ShellAPI, System.SysUtils, System.Classes, System.Types, System.UITypes, System.Math,
   System.StrUtils, Vcl.Controls, Vcl.Graphics, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   PCD.Types, PCD.Items, PCD.Project, PCD.FixtureType, PCD.Http, App.Theme, App.Controls, App.Dialogs, App.Midi,
-  App.Xctl, App.StreamDeck, App.Web, App.QrCode, App.Panel;
+  App.Xctl, App.StreamDeck, App.Web, App.QrCode, App.Panel, App.Api, PCD.Tools, PCD.Json, System.JSON, Vcl.Clipbrd;
 
 type
   TQrView = class(TPcdControl)
@@ -48,7 +48,7 @@ type
     class var Controller: TController;
   end;
 
-  TPage = (rpWeb, rpMidi, rpXTouch, rpDeck);
+  TPage = (rpWeb, rpAi, rpMidi, rpXTouch, rpDeck, rpOsc);
 
   TRemoteForm = class(TPcdDialog)
   private
@@ -74,6 +74,11 @@ type
     FXOn, FDeckOn: TCheckBox;
     FXStatus, FDeckStatus: TLabel;
     FBright: TPcdSlider;
+    { KI und OSC }
+    FAiOn, FAiStrobe, FAiNet, FOscOn: TCheckBox;
+    FAiLevel: TComboBox;
+    FAiPort, FOscPort: TEdit;
+    FAiStatus, FAiAddress, FOscStatus: TLabel;
     procedure TabClick(Sender: TObject);
     procedure ShowPage(P: TPage);
     procedure WebChange(Sender: TObject);
@@ -86,10 +91,17 @@ type
     procedure RemoveClick(Sender: TObject);
     procedure BindingOpen(Sender: TObject; const Id: string);
     procedure XChange(Sender: TObject);
+    procedure AiChange(Sender: TObject);
+    procedure AiInstallClick(Sender: TObject);
+    procedure AiConfigClick(Sender: TObject);
+    procedure AiKeyClick(Sender: TObject);
+    procedure AiNewKeyClick(Sender: TObject);
+    procedure OscChange(Sender: TObject);
     procedure DeckChange(Sender: TObject);
     procedure BrightChange(Sender: TObject; Value: Double);
     procedure Tick(Sender: TObject);
     procedure RefreshWeb;
+    procedure RefreshAi;
     procedure RefreshMidi;
     procedure EditBinding(const Source: string);
     procedure StopLearning;
@@ -319,7 +331,8 @@ end;
 
 procedure TRemoteForm.Build;
 const
-  Titles: array [TPage] of string = ('Handy und Tablet', 'MIDI-Geräte', 'X-Touch', 'Stream Deck');
+  Titles: array [TPage] of string = ('Handy und Tablet', 'KI', 'MIDI-Geräte', 'X-Touch', 'Stream Deck',
+    'OSC');
 var
   P: TPage;
   Page: TPanel;
@@ -356,15 +369,27 @@ const
     ('F1 bis F8', 'die ersten acht Tasten des Kontrollpanels'),
     ('GLOBAL / CANCEL', 'alle Geräte auswählen / direkte Werte löschen'),
     ('CLICK / UNDO', 'Takt antippen / Rückgängig'));
+  OscHelp: array [0 .. 10, 0 .. 1] of string = (
+    ('/pcdimmer/master  0..1', 'Gesamthelligkeit'),
+    ('/pcdimmer/blackout  0 | 1', 'Blackout'),
+    ('/pcdimmer/stopall', 'alles beenden'),
+    ('/pcdimmer/clear', 'direkt eingestellte Werte löschen'),
+    ('/pcdimmer/tap   ·   /pcdimmer/tempo  120', 'Takt antippen oder einstellen'),
+    ('/pcdimmer/item/<name>/start | stop | toggle', 'Szene oder Ablauf schalten'),
+    ('/pcdimmer/item/<name>/level  0..1', 'Stärke einer Szene oder eines Ablaufs'),
+    ('/pcdimmer/item/<name>/go | back | jump  3', 'Cueliste weiterschalten'),
+    ('/pcdimmer/group/<name>/dimmer  0..1', 'Eigenschaft einer Gruppe, all = alle Geräte'),
+    ('/pcdimmer/fixture/<name>/pan  0..1', 'Eigenschaft eines Geräts'),
+    ('/pcdimmer/group/<name>/color  1 0.5 0', 'Farbe aus Rot, Grün und Blau'));
 begin
-  Setup(Tr('Fernbedienung'), 760, 580);
+  Setup(Tr('Fernbedienung'), 900, 580);
   for P := Low(TPage) to High(TPage) do
   begin
-    FTabs[P] := AddButton(Self, Tr(Titles[P]), '', 16 + Ord(P) * 183, 12, 179, TabClick, bsTab);
+    FTabs[P] := AddButton(Self, Tr(Titles[P]), '', 16 + Ord(P) * 146, 12, 142, TabClick, bsTab);
     FTabs[P].Tag := Ord(P);
     FTabs[P].BackColor := ColPanel;
     FPages[P] := AddPanel(Self, alNone, 0, ColPanel);
-    FPages[P].SetBounds(0, 60, 760, 460);
+    FPages[P].SetBounds(0, 60, 900, 460);
     FPages[P].Visible := False;
   end;
 
@@ -459,6 +484,57 @@ begin
   Note(Tr('Beende vorher das Programm „Stream Deck“ von Elgato (auch unten rechts neben der Uhr), sonst schreiben ' +
     'beide Programme gleichzeitig auf die Tasten.'), 20, 264, 720, 44);
 
+  Page := FPages[rpAi];
+  FAiOn := AddCheck(Page, Tr('Zugang für KI und andere Programme erlauben'), 20, 10, 500);
+  FAiOn.OnClick := AiChange;
+  FAiStatus := Note('', 44, 34, 830, 22);
+  Note(Tr('Beschreibe mit eigenen Worten, wie die Bühne aussehen soll: Die KI legt Szenen, Bewegungen und Abläufe an. ' +
+    'Alles lässt sich mit „Rückgängig“ zurücknehmen und liegt in der Kategorie „KI“. Deine eigenen Szenen kann sie ' +
+    'nicht ändern oder löschen.'), 20, 60, 860, 44);
+  Head('Claude Desktop', 20, 116, 400);
+  AddButton(Page, Tr('In Claude Desktop einrichten'), '', 20, 138, 260, AiInstallClick, bsPrimary);
+  Note(Tr('Öffnet die Erweiterung in Claude Desktop, dort „Installieren“ wählen. Einmal genügt, Schlüssel und Port ' +
+    'findet sie selbst.'), 296, 136, 584, 40);
+  Head(Tr('Was erlaubt ist'), 20, 190, 400);
+  FAiLevel := TComboBox.Create(Self);
+  FAiLevel.Parent := Page;
+  FAiLevel.Style := csDropDownList;
+  FAiLevel.SetBounds(20, 212, 420, 27);
+  FAiLevel.Items.Add(Tr('nur ansehen'));
+  FAiLevel.Items.Add(Tr('ansehen und bedienen'));
+  FAiLevel.Items.Add(Tr('bedienen, Szenen und Effekte anlegen'));
+  FAiLevel.OnChange := AiChange;
+  FAiStrobe := AddCheck(Page, Tr('auch Strobe, schnelles Blinken und Nebel'), 460, 216, 420);
+  FAiStrobe.OnClick := AiChange;
+  Head(Tr('Andere KI-Programme und eigene Programme'), 20, 258, 600);
+  Note(Tr('Programme, die MCP auf diesem PC unterstützen, brauchen nur den kopierten Eintrag in ihrer Konfiguration. ' +
+    'Eigene Programme benutzen Adresse und Schlüssel.'), 20, 280, 860, 40);
+  AddButton(Page, Tr('MCP-Eintrag kopieren'), IcCopy, 20, 324, 260, AiConfigClick);
+  AddButton(Page, Tr('Schlüssel kopieren'), IcCopy, 290, 324, 260, AiKeyClick);
+  AddButton(Page, Tr('Neuer Schlüssel'), '', 560, 324, 200, AiNewKeyClick);
+  AddLabel(Page, Tr('Adresse'), 20, 370, 200);
+  FAiAddress := AddLabel(Page, '', 20, 390, 420, False);
+  AddLabel(Page, 'Port', 460, 370, 80);
+  FAiPort := AddEdit(Page, 460, 388, 80);
+  FAiPort.OnExit := AiChange;
+  FAiNet := AddCheck(Page, Tr('auch von anderen PCs im Heimnetz'), 560, 390, 320);
+  FAiNet.OnClick := AiChange;
+
+  Page := FPages[rpOsc];
+  FOscOn := AddCheck(Page, Tr('Steuerung über OSC erlauben'), 20, 10, 400);
+  FOscOn.OnClick := OscChange;
+  FOscStatus := Note('', 44, 36, 830, 22);
+  AddLabel(Page, 'Port (UDP)', 20, 68, 120);
+  FOscPort := AddEdit(Page, 20, 88, 80);
+  FOscPort.OnExit := OscChange;
+  Note(Tr('Für TouchOSC, QLab, Ableton Live und ähnliche Programme. Regler senden 0 bis 1. In Namen stehen Kleinbuchstaben ' +
+    'und _ statt Leerzeichen, aus ä wird ae. OSC kennt kein Passwort: nur im eigenen Netz einschalten.'), 120, 68, 760, 64);
+  for I := 0 to High(OscHelp) do
+  begin
+    AddLabel(Page, OscHelp[I, 0], 20, 146 + I * 22, 420, False);
+    AddLabel(Page, Tr(OscHelp[I, 1]), 450, 146 + I * 22, 430);
+  end;
+
   AddBarButton(Tr('Schließen'), mrOk, bsPrimary);
   FTimer := TTimer.Create(Self);
   FTimer.Interval := 300;
@@ -469,6 +545,10 @@ procedure TRemoteForm.DoClose(var Action: TCloseAction);
 begin
   if ActiveControl = FPort then
     WebChange(FPort);
+  if ActiveControl = FAiPort then
+    AiChange(FAiPort);
+  if ActiveControl = FOscPort then
+    OscChange(FOscPort);
   StopLearning;
   Hub.Save;
   inherited;
@@ -553,6 +633,116 @@ end;
 procedure TRemoteForm.IpChange(Sender: TObject);
 begin
   RefreshWeb;
+end;
+
+{ --- KI und OSC --- }
+
+procedure TRemoteForm.RefreshAi;
+var
+  Host: string;
+begin
+  FUpdating := True;
+  try
+    FAiOn.Checked := Hub.Settings.AiEnabled;
+    FAiLevel.ItemIndex := Ord(Hub.Settings.AiLevel);
+    FAiStrobe.Checked := Hub.Settings.AiStrobe;
+    FAiNet.Checked := Hub.Settings.AiNetwork;
+    FAiPort.Text := Hub.Settings.AiPort.ToString;
+    Host := '127.0.0.1';
+    if Hub.Settings.AiNetwork and (FIps.Text <> '') then
+      Host := FIps.Text;
+    FAiAddress.Caption := Format('http://%s:%d/mcp   ·   /api/v1', [Host, Hub.Settings.AiPort]);
+    FOscOn.Checked := Hub.Settings.OscEnabled;
+    FOscPort.Text := Hub.Settings.OscPort.ToString;
+  finally
+    FUpdating := False;
+  end;
+  Tick(nil);
+end;
+
+procedure TRemoteForm.AiChange(Sender: TObject);
+var
+  Port: Integer;
+begin
+  if FUpdating then
+    Exit;
+  Port := StrToIntDef(Trim(FAiPort.Text), 0);
+  if InRange(Port, 1, 65535) then
+    Hub.Settings.AiPort := Port;
+  Hub.Settings.AiEnabled := FAiOn.Checked;
+  Hub.Settings.AiLevel := TApiLevel(Max(0, FAiLevel.ItemIndex));
+  Hub.Settings.AiStrobe := FAiStrobe.Checked;
+  Hub.Settings.AiNetwork := FAiNet.Checked;
+  Hub.ApplyAi;
+  Hub.Save;
+  RefreshAi;
+end;
+
+procedure TRemoteForm.AiInstallClick(Sender: TObject);
+var
+  FileName: string;
+begin
+  FileName := FindAsset('PC_DIMMER.mcpb');
+  if FileName = '' then
+    raise EPCDError.Create(Tr('Die Datei PC_DIMMER.mcpb fehlt im Programmordner.'));
+  if not Hub.Settings.AiEnabled then
+  begin
+    FAiOn.Checked := True; // löst AiChange aus
+    Hub.Save;
+  end;
+  if ShellExecute(Handle, 'open', PChar(FileName), nil, nil, SW_SHOWNORMAL) <= 32 then
+  begin
+    // Ohne Claude Desktop kennt Windows die Dateiart nicht
+    ShellExecute(Handle, nil, 'explorer.exe', PChar('/select,"' + FileName + '"'), nil, SW_SHOWNORMAL);
+    ShowNote('Claude Desktop', Tr('Claude Desktop ist nicht installiert oder öffnet diese Datei nicht von selbst. Ziehe die ' +
+      'markierte Datei in Claude Desktop auf Einstellungen > Erweiterungen.'));
+  end;
+end;
+
+procedure TRemoteForm.AiConfigClick(Sender: TObject);
+var
+  O, S, P: TJSONObject;
+begin
+  O := TJSONObject.Create;
+  try
+    S := TJSONObject.Create;
+    O.AddPair('mcpServers', S);
+    P := TJSONObject.Create;
+    S.AddPair('pc-dimmer', P);
+    P.PutStr('command', FindAsset('PCDimmerMcp.exe'));
+    P.AddPair('args', TJSONArray.Create);
+    Clipboard.AsText := TEncoding.UTF8.GetString(JsonToBytes(O));
+  finally
+    O.Free;
+  end;
+end;
+
+procedure TRemoteForm.AiKeyClick(Sender: TObject);
+begin
+  Clipboard.AsText := Hub.Settings.AiKey;
+end;
+
+procedure TRemoteForm.AiNewKeyClick(Sender: TObject);
+begin
+  Hub.Settings.AiKey := NewApiKey;
+  Hub.ApplyAi;
+  Hub.Save;
+  RefreshAi;
+end;
+
+procedure TRemoteForm.OscChange(Sender: TObject);
+var
+  Port: Integer;
+begin
+  if FUpdating then
+    Exit;
+  Port := StrToIntDef(Trim(FOscPort.Text), 0);
+  if InRange(Port, 1, 65535) then
+    Hub.Settings.OscPort := Port;
+  Hub.Settings.OscEnabled := FOscOn.Checked;
+  Hub.ApplyOsc;
+  Hub.Save;
+  RefreshAi;
 end;
 
 { --- MIDI --- }
@@ -764,6 +954,23 @@ begin
       Status(FWebStatus, Format(Tr('%d Geräte sind verbunden.'), [Hub.Web.ClientCount]), ColOk);
     end;
 
+  if Hub.AiError <> '' then
+    Status(FAiStatus, Hub.AiError + Tr(' Bitte einen anderen Port eintragen.'), ColWarn)
+  else if not Hub.Api.Running then
+    Status(FAiStatus, Tr('ausgeschaltet'), ColDim)
+  else if Hub.Api.Connected(GetTickCount64) then
+    Status(FAiStatus, Tr('Ein Programm ist verbunden.'), ColOk)
+  else
+    Status(FAiStatus, Tr('Bereit. Noch kein Programm verbunden.'), ColDim);
+  if Hub.OscError <> '' then
+    Status(FOscStatus, Hub.OscError + Tr(' Bitte einen anderen Port eintragen.'), ColWarn)
+  else if Hub.Osc = nil then
+    Status(FOscStatus, Tr('ausgeschaltet'), ColDim)
+  else if Hub.Osc.LastAddress = '' then
+    Status(FOscStatus, Tr('Bereit. Noch nichts empfangen.'), ColDim)
+  else
+    Status(FOscStatus, Tr('Zuletzt empfangen: ') + Hub.Osc.LastAddress, ColOk);
+
   if Hub.XctlError <> '' then
     Status(FXStatus, Hub.XctlError, ColWarn)
   else if Hub.Xctl = nil then
@@ -829,6 +1036,7 @@ begin
     F.FUpdating := False;
     F.RefreshMidi;
     F.RefreshWeb;
+    F.RefreshAi;
     F.ShowPage(rpWeb);
     F.ShowModal;
   finally

@@ -11,7 +11,6 @@ uses
   PCD.Items, PCD.FixtureType, PCD.Project, PCD.Color, PCD.Output, PCD.Output.ArtNet, App.Controls, App.Controller;
 
 type
-  TItemKinds = set of TItemKind;
 
   /// Grundlage aller Fenster
   TPcdForm = class(TForm)

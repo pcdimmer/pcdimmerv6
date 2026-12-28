@@ -3,7 +3,7 @@
 Alles wird im Fenster „Fernbedienung“ (Handy-Symbol oben im Hauptfenster) eingerichtet. Nach der
 Installation ist alles ausgeschaltet. Was eingeschaltet ist, gilt für den Rechner
 (`%APPDATA%\PC_DIMMER6\settings.ini`); die Zuordnungen von MIDI-Reglern stehen im Projekt
-(`remote.json`).
+(`remote.json`). Die Seiten „KI“ und „OSC“ beschreibt `docs\Schnittstellen.md`.
 
 ## Handy und Tablet
 

@@ -8,31 +8,30 @@ oben links | top left | haut gauche
 oben rechts | top right | haut droite
 unten rechts | bottom right | bas droite
 unten links | bottom left | bas gauche
-Lege links mit "Neu" einen Bereich an. Danach ziehst du hier seine vier Ecken. | Click "New" on the left to create a zone. Then drag its four corners here. | Créez une zone à gauche avec « Nouveau ». Déplacez ensuite ici ses quatre coins.
 Bewegung kalibrieren | Calibrate movement | Calibrer le mouvement
 Gerät | Fixture | Appareil
 Bereiche (der markierte gilt) | Zones (the selected one applies) | Zones (sélection = active)
 Neu | New | Nouveau
 Löschen | Delete | Supprimer
 Name | Name | Nom
-Ecken ziehen: Der Scheinwerfer fährt mit | Drag the corners: the fixture follows | Déplacez les coins : le projecteur suit
+Punkte ziehen: Der Scheinwerfer fährt mit | Drag the points: the fixture follows | Déplacez les points : le projecteur suit
 Pan %
 Tilt %
 Probefahrt im eingegrenzten Bereich | Test run inside the limited zone | Essai dans la zone délimitée
 Lampe dabei einschalten | Switch the lamp on | Allumer la lampe
 Kopieren | Copy | Copier
 Einfügen | Paste | Coller
-Die vier Ecken merken, auch für ein anderes Gerät | Remember the four corners, also for another fixture | Mémoriser les quatre coins, aussi pour un autre appareil
-Ecken zurücksetzen | Reset corners | Réinitialiser les coins
+Die fünf Punkte merken, auch für ein anderes Gerät | Remember the five points, also for another fixture | Mémoriser les cinq points, aussi pour un autre appareil
+Punkte zurücksetzen | Reset points | Réinitialiser les points
 Übernehmen | Apply | Appliquer
 Abbrechen | Cancel | Annuler
 Blackout ist eingeschaltet, deshalb bleibt das Gerät dunkel. | Blackout is on, so the fixture stays dark. | Le blackout est actif, l'appareil reste donc éteint.
 Die Gesamthelligkeit steht auf null, deshalb bleibt das Gerät dunkel. | The master level is at zero, so the fixture stays dark. | L'intensité générale est à zéro, l'appareil reste donc éteint.
 Es ist noch kein DMX-Ausgang eingerichtet. | No DMX output has been set up yet. | Aucune sortie DMX n'est encore configurée.
-Pfeiltasten verschieben die markierte Ecke ganz fein, mit Umschalt noch feiner. Im Viereck ziehen verschiebt alle Ecken. | The arrow keys move the selected corner very finely, even finer with Shift. Dragging inside the shape moves all corners. | Les flèches déplacent très finement le coin sélectionné, encore plus finement avec Maj. Glisser dans le quadrilatère déplace tous les coins.
+Pfeiltasten verschieben den markierten Punkt ganz fein, mit Umschalt noch feiner. Im Viereck ziehen verschiebt alles. | The arrow keys move the selected point very finely, even finer with Shift. Dragging inside the shape moves everything. | Les flèches déplacent très finement le point sélectionné, encore plus finement avec Maj. Glisser dans le quadrilatère déplace tout.
 Ohne Kalibrierung | Without calibration | Sans calibrage
 ganzer Bewegungsbereich | full range of movement | toute l'amplitude
-Ecke %d: %s | Corner %d: %s | Coin %d : %s
+Punkt %d: %s | Point %d: %s | Point %d : %s
 Mitte des Vierecks | Centre of the shape | Centre du quadrilatère
 Bereich %d | Zone %d | Zone %d
 Das Projekt enthält keinen Scheinwerfer mit Pan und Tilt. | The project contains no fixture with pan and tilt. | Le projet ne contient aucun projecteur avec pan et tilt.
@@ -537,7 +536,7 @@ Speichern (Strg+S), mit Umschalt unter neuem Namen | Save (Ctrl+S), with Shift u
 Alle laufenden Szenen und Abläufe ausblenden | Fade out all running scenes and playbacks | Éteindre en fondu toutes les scènes et tous les enchaînements actifs
 Ausgänge | Outputs | Sorties
 DMX-Ausgänge einrichten | Set up DMX outputs | Configurer les sorties DMX
-Fernbedienung: Handy, MIDI, X-Touch und Stream Deck | Remote control: phone, MIDI, X-Touch and Stream Deck | Télécommande : téléphone, MIDI, X-Touch et Stream Deck
+Fernbedienung: Handy, KI, MIDI, X-Touch, Stream Deck und OSC | Remote control: phone, AI, MIDI, X-Touch, Stream Deck and OSC | Télécommande : téléphone, IA, MIDI, X-Touch, Stream Deck et OSC
 Kanalübersicht: alle DMX-Werte der Universen (F8) | Channel overview: all DMX values of the universes (F8) | Vue des canaux : toutes les valeurs DMX des univers (F8)
 Gesamthelligkeit (Grandmaster) | Master level (grandmaster) | Intensité générale (grand master)
 Alles dunkel, solange eingeschaltet (F12) | Everything dark while switched on (F12) | Tout éteint tant que c'est activé (F12)
@@ -566,7 +565,7 @@ Pan umkehren | Invert pan | Inverser pan
 Tilt umkehren | Invert tilt | Inverser tilt
 Bewegungsbereich | Movement zone | Zone de mouvement
 Kalibrieren … | Calibrate … | Calibrer …
-Bewegung auf vier Eckpunkte eingrenzen, der Scheinwerfer fährt dabei mit | Limit the movement to four corners, the fixture follows as you go | Limiter le mouvement à quatre coins, le projecteur suit en direct
+Bewegung auf fünf Punkte eingrenzen, der Scheinwerfer fährt dabei mit | Limit the movement to five points, the fixture follows as you go | Limiter le mouvement à cinq points, le projecteur suit en direct
 Gerätetyp bearbeiten | Edit fixture type | Modifier le type d'appareil
 Fertiger Effekt: Feuer, Gewitter, Sterne … | Ready-made effect: fire, thunderstorm, stars … | Effet prêt à l'emploi : feu, orage, étoiles …
 Lauflicht-Assistent … | Chaser wizard … | Assistant chenillard …
@@ -589,7 +588,7 @@ Wiederholen: | Redo: | Rétablir :
 Wähle ein Gerät aus, um Adresse und Eigenschaften zu ändern. | Select a fixture to change its address and properties. | Sélectionnez un appareil pour modifier son adresse et ses propriétés.
 ganzer Bereich | full range | amplitude entière
 %s %s, %d Kanäle | %s %s, %d channels | %s %s, %d canaux
-Drehung, Dimmkurve und Umkehrung gelten für alle ausgewählten Geräte. | Rotation, dimmer curve and inversion apply to all selected fixtures. | La rotation, la courbe et l'inversion s'appliquent à tous les appareils sélectionnés.
+Höhe, Aufgabe, Drehung, Dimmkurve und Umkehrung gelten für alle ausgewählten Geräte. | Height, purpose, rotation, dimmer curve and inversion apply to all selected fixtures. | La hauteur, le rôle, la rotation, la courbe et l'inversion s'appliquent à tous les appareils sélectionnés.
 Gerätetyp geändert. Er steht auch in deiner Gerätebibliothek. | Fixture type changed. It is also in your fixture library. | Type d'appareil modifié. Il figure aussi dans votre bibliothèque.
 Gerät umbenennen | Rename fixture | Renommer l'appareil
 Adresse nicht möglich: Das Gerät braucht %d Kanäle und muss zwischen 1 und %d beginnen. | Address not possible: the fixture needs %d channels and must start between 1 and %d. | Adresse impossible : l'appareil occupe %d canaux et doit commencer entre 1 et %d.
@@ -1369,3 +1368,114 @@ Der Toneingang lässt sich nicht öffnen | The sound input cannot be opened | Im
 Der Toneingang antwortet nicht | The sound input does not respond | L'entrée son ne répond pas
 Windows erlaubt den Zugriff auf das Mikrofon nicht. Schalte ihn in den Windows-Einstellungen unter "Datenschutz", "Mikrofon" für Desktop-Apps ein. | Windows does not allow access to the microphone. Switch it on for desktop apps in the Windows settings under "Privacy", "Microphone". | Windows n'autorise pas l'accès au micro. Activez-le pour les applications de bureau dans les paramètres Windows, sous « Confidentialité », « Microphone ».
 Wie oft? | How often? | À quelle fréquence ?
+
+# KI, OSC und Bühnenangaben
+KI | AI | IA
+KI: | AI: | IA :
+%s "%s" ändern | Change %s "%s" | Modifier : %s « %s »
+Licht gesteuert | Light controlled | Lumière commandée
+Zugang für KI und andere Programme erlauben | Allow access for AI and other programs | Autoriser l'accès de l'IA et d'autres programmes
+Beschreibe mit eigenen Worten, wie die Bühne aussehen soll: Die KI legt Szenen, Bewegungen und Abläufe an. Alles lässt sich mit „Rückgängig“ zurücknehmen und liegt in der Kategorie „KI“. Deine eigenen Szenen kann sie nicht ändern oder löschen. | Describe in your own words how the stage should look: the AI creates scenes, movements and sequences. Everything can be reversed with "Undo" and is in the category "AI". It cannot change or delete your own scenes. | Décrivez avec vos mots l'aspect souhaité de la scène : l'IA crée des scènes, des mouvements et des enchaînements. Tout peut être annulé et se trouve dans la catégorie « IA ». Elle ne peut ni modifier ni supprimer vos propres scènes.
+In Claude Desktop einrichten | Set up in Claude Desktop | Installer dans Claude Desktop
+Öffnet die Erweiterung in Claude Desktop, dort „Installieren“ wählen. Einmal genügt, Schlüssel und Port findet sie selbst. | Opens the extension in Claude Desktop; choose "Install" there. Once is enough, it finds the key and port by itself. | Ouvre l'extension dans Claude Desktop, choisissez-y « Installer ». Une seule fois suffit, elle trouve elle-même la clé et le port.
+Was erlaubt ist | What is allowed | Ce qui est autorisé
+nur ansehen | view only | consulter seulement
+ansehen und bedienen | view and operate | consulter et piloter
+bedienen, Szenen und Effekte anlegen | operate, create scenes and effects | piloter, créer des scènes et des effets
+auch Strobe, schnelles Blinken und Nebel | also strobe, fast flashing and fog | aussi stroboscope, flashs rapides et fumée
+Andere KI-Programme und eigene Programme | Other AI programs and your own programs | Autres programmes d'IA et vos propres programmes
+Programme, die MCP auf diesem PC unterstützen, brauchen nur den kopierten Eintrag in ihrer Konfiguration. Eigene Programme benutzen Adresse und Schlüssel. | Programs that support MCP on this PC only need the copied entry in their configuration. Your own programs use the address and key. | Les programmes compatibles MCP sur ce PC n'ont besoin que de l'entrée copiée dans leur configuration. Vos propres programmes utilisent l'adresse et la clé.
+MCP-Eintrag kopieren | Copy MCP entry | Copier l'entrée MCP
+Schlüssel kopieren | Copy key | Copier la clé
+Neuer Schlüssel | New key | Nouvelle clé
+auch von anderen PCs im Heimnetz | also from other PCs in the home network | aussi depuis d'autres PC du réseau local
+Die Datei PC_DIMMER.mcpb fehlt im Programmordner. | The file PC_DIMMER.mcpb is missing from the program folder. | Le fichier PC_DIMMER.mcpb manque dans le dossier du programme.
+Claude Desktop ist nicht installiert oder öffnet diese Datei nicht von selbst. Ziehe die markierte Datei in Claude Desktop auf Einstellungen > Erweiterungen. | Claude Desktop is not installed or does not open this file by itself. Drag the selected file onto Settings > Extensions in Claude Desktop. | Claude Desktop n'est pas installé ou n'ouvre pas ce fichier automatiquement. Faites glisser le fichier sélectionné sur Paramètres > Extensions dans Claude Desktop.
+Ein Programm ist verbunden. | A program is connected. | Un programme est connecté.
+Bereit. Noch kein Programm verbunden. | Ready. No program connected yet. | Prêt. Aucun programme connecté pour l'instant.
+Steuerung über OSC erlauben | Allow control via OSC | Autoriser la commande par OSC
+Für TouchOSC, QLab, Ableton Live und ähnliche Programme. Regler senden 0 bis 1. In Namen stehen Kleinbuchstaben und _ statt Leerzeichen, aus ä wird ae. OSC kennt kein Passwort: nur im eigenen Netz einschalten. | For TouchOSC, QLab, Ableton Live and similar programs. Faders send 0 to 1. Names use lower-case letters and _ instead of spaces, ä becomes ae. OSC has no password: only switch it on in your own network. | Pour TouchOSC, QLab, Ableton Live et programmes similaires. Les faders envoient 0 à 1. Les noms s'écrivent en minuscules avec _ au lieu des espaces, les autres signes deviennent _. OSC n'a pas de mot de passe : à activer uniquement dans votre propre réseau.
+Bereit. Noch nichts empfangen. | Ready. Nothing received yet. | Prêt. Rien reçu pour l'instant.
+Zuletzt empfangen: | Last received: | Dernier reçu :
+direkt eingestellte Werte löschen | clear values set directly | effacer les valeurs réglées directement
+Takt antippen oder einstellen | tap or set the tempo | taper ou régler le tempo
+Szene oder Ablauf schalten | switch a scene or playback | commuter une scène ou un enchaînement
+Stärke einer Szene oder eines Ablaufs | level of a scene or playback | niveau d'une scène ou d'un enchaînement
+Cueliste weiterschalten | step through a cue list | avancer dans une liste de cues
+Eigenschaft einer Gruppe, all = alle Geräte | property of a group, all = all fixtures | propriété d'un groupe, all = tous les appareils
+Eigenschaft eines Geräts | property of a fixture | propriété d'un appareil
+Farbe aus Rot, Grün und Blau | colour from red, green and blue | couleur en rouge, vert et bleu
+KI verbunden · Trennen | AI connected · Disconnect | IA connectée · Couper
+Ein anderes Programm steuert mit. Klicken schaltet den Zugang aus | Another program is also in control. Click to switch off its access | Un autre programme pilote aussi. Cliquez pour couper l'accès
+Der Zugang für KI und andere Programme ist ausgeschaltet. | Access for AI and other programs is switched off. | L'accès de l'IA et d'autres programmes est désactivé.
+hinten links | back left | fond gauche
+hinten rechts | back right | fond droite
+vorne rechts | front right | avant droite
+vorne links | front left | avant gauche
+nicht angegeben | not specified | non précisé
+Vorderlicht | Front light | Face
+Deckenlicht | Top light | Douche
+Gegenlicht | Back light | Contre-jour
+Seitenlicht | Side light | Latéral
+Links/rechts (m) | Left/right (m) | Gauche/dr. (m)
+Hinten/vorne | Back/front | Fond/avant
+Höhe (m) | Height (m) | Hauteur (m)
+Höhe: hängt | Height: hangs | Haut. : suspendu
+Höhe: steht | Height: stands | Haut. : au sol
+Aufgabe | Purpose | Rôle
+Abstand von der Bühnenmitte, links negativ, vom Publikum aus gesehen | Distance from the stage centre, left is negative, seen from the audience | Distance au centre de la scène, gauche négative, vue du public
+Abstand von der Bühnenmitte, hinten negativ, vorne zum Publikum positiv | Distance from the stage centre, back is negative, towards the audience is positive | Distance au centre de la scène, fond négatif, vers le public positif
+Höhe über dem Bühnenboden. Bewegtscheinwerfer über 1 m hängen, darunter stehen sie | Height above the stage floor. Moving lights above 1 m hang, below that they stand | Hauteur au-dessus du plancher. Au-delà de 1 m, les lyres sont suspendues, en dessous elles sont au sol
+Bühne | Stage | Scène
+Breite (m) | Width (m) | Largeur (m)
+Tiefe (m) | Depth (m) | Profond. (m)
+Bühnengröße ändern | Change stage size | Modifier la taille de la scène
+Höhe ändern | Change height | Modifier la hauteur
+Strahl und Winkel | Beam and angles | Faisceau et angles
+Strahl und Winkel … | Beam and angles … | Faisceau et angles …
+Strahl und Winkel ändern | Change beam and angles | Modifier le faisceau et les angles
+Diese Angaben ändern kein Licht. Sie sagen der 3D-Ansicht und KI-Programmen, wohin ein Scheinwerfer strahlt. | These settings do not change any light. They tell the 3D view and AI programs where a fixture points. | Ces réglages ne modifient pas la lumière. Ils indiquent à la vue 3D et aux programmes d'IA où pointe un projecteur.
+Scheinwerfer mit fester Richtung | Fixtures with a fixed direction | Projecteurs à direction fixe
+Richtung automatisch nach der Aufgabe | Direction automatically from the purpose | Direction automatique selon le rôle
+Neigung (°) | Tilt (°) | Inclinaison (°)
+0 = senkrecht nach unten, 90 = waagerecht, 180 = senkrecht nach oben | 0 = straight down, 90 = horizontal, 180 = straight up | 0 = vertical vers le bas, 90 = horizontal, 180 = vertical vers le haut
+Richtung (°) | Direction (°) | Direction (°)
+0 = zum Publikum, 90 = nach rechts, 180 = nach hinten, 270 = nach links, vom Publikum aus gesehen | 0 = towards the audience, 90 = right, 180 = back, 270 = left, seen from the audience | 0 = vers le public, 90 = à droite, 180 = vers le fond, 270 = à gauche, vu du public
+nach unten | down | vers le bas
+zum Publikum | to audience | vers le public
+zur Rückwand | to back wall | vers le fond
+nach oben | up | vers le haut
+Bewegtscheinwerfer | Moving lights | Lyres et scanners
+Drehbereich Pan (°) | Pan range (°) | Plage pan (°)
+Drehbereich Tilt (°) | Tilt range (°) | Plage tilt (°)
+Öffnungswinkel (°) | Beam angle (°) | Angle d'ouverture (°)
+Breite des Lichtkegels: enger Spot etwa 10, PAR etwa 25, Flächenlicht 60 und mehr | Width of the beam: narrow spot about 10, PAR about 25, flood 60 and more | Largeur du faisceau : spot étroit environ 10, PAR environ 25, projecteur large 60 et plus
+Hier geht eine Zahl von %.0f bis %.0f. | Enter a number from %.0f to %.0f here. | Indiquez ici un nombre de %.0f à %.0f.
+Wähle links "Bühnenkalibrierung", dann ziehst du hier die fünf Punkte der Bühne. Mit "Neu" entsteht ein eigener Bereich, zum Beispiel für eine Wand. | Select "Stage calibration" on the left, then drag the five points of the stage here. "New" creates a zone of your own, for example for a wall. | Choisissez à gauche « Calibrage de scène », puis déplacez ici les cinq points de la scène. « Nouveau » crée une zone à vous, par exemple pour un mur.
+Über die Ecken hinaus | Beyond the corners | Au-delà des coins
+So weit darf der Scheinwerfer über die Ecken hinausfahren, zum Beispiel auf Wände. 0 % heißt: gar nicht | How far the fixture may move beyond the corners, for example onto walls. 0 % means: not at all | Jusqu'où le projecteur peut dépasser les coins, par exemple vers les murs. 0 % signifie : pas du tout
+Bühnenkalibrierung | Stage calibration | Calibrage de scène
+noch nicht eingestellt | not set up yet | pas encore réglé
+auf den Bühnenboden | on the stage floor | sur le plancher
+auf die Bühnendecke | on the stage ceiling | sur le plafond
+Der Scheinwerfer hängt: Lichtkegel nacheinander auf die vier Ecken des Bühnenbodens und dessen Mitte stellen, vom Publikum aus gesehen. | The fixture hangs: aim the beam at the four corners of the stage floor and its centre one after another, seen from the audience. | Projecteur suspendu : dirigez le faisceau vers les quatre coins du plancher puis son centre, vu du public.
+Der Scheinwerfer steht: Lichtkegel nacheinander auf die vier Ecken der Bühnendecke und deren Mitte stellen, vom Publikum aus gesehen. | The fixture stands: aim the beam at the four corners of the stage ceiling and its centre one after another, seen from the audience. | Projecteur au sol : dirigez le faisceau vers les quatre coins du plafond puis son centre, vu du public.
+%d von %d erreichen diese Stelle | %d of %d reach this spot | %d sur %d atteignent ce point
+Lauflänge | Chase length | Longueur
+In dieser Reihenfolge läuft der Effekt über die Geräte und Pixel | The effect runs across fixtures and pixels in this order | L'effet parcourt les appareils et les pixels dans cet ordre
+Pixel einzeln | Single pixels | Pixel par pixel
+Bei Pixelbars und Matrizen zählt jeder Pixel für sich, sonst das ganze Gerät | On pixel bars and matrices each pixel counts separately, otherwise the whole fixture | Sur les barres et matrices, chaque pixel compte séparément, sinon l'appareil entier
+Reihenfolge der Liste | order of the list | ordre de la liste
+von links nach rechts | from left to right | de gauche à droite
+von hinten nach vorne | from back to front | du fond vers l'avant
+von unten nach oben | from bottom to top | de bas en haut
+Richtung und Öffnungswinkel für die 3D-Ansicht und für KI-Programme genauer angeben | Set direction and beam angle more precisely for the 3D view and AI programs | Préciser direction et angle d'ouverture pour la vue 3D et les programmes d'IA
+Höhe der Bühnendecke über dem Boden | Height of the stage ceiling above the floor | Hauteur du plafond au-dessus du plancher
+Die Bühne kann %.0f bis %.0f Meter breit, tief und hoch sein. | The stage can be %.0f to %.0f metres wide, deep and high. | La scène peut mesurer de %.0f à %.0f mètres de large, de profondeur et de hauteur.
+Zusatzpunkte | Extra points | Points supplémentaires
+freiwillig, trifft genauer | optional, more accurate | facultatif, plus précis
+Draufsicht oder räumliche Ansicht. In 3D: links auswählen, rechts drehen, Mitte verschieben, Mausrad vergrößert, Doppelklick stellt zurück. | Top view or spatial view. In 3D: left button selects, right button turns, middle button moves, the wheel zooms, a double-click resets. | Vue de dessus ou en relief. En 3D : bouton gauche pour choisir, droit pour tourner, milieu pour déplacer, molette pour agrandir, double-clic pour réinitialiser.
+Freiwillig: dieselben Punkte noch einmal an der Bühnendecke einstellen. Damit trifft das Gerät auch Wände und Publikum genauer. | Optional: set the same points once more on the stage ceiling. The fixture then also hits walls and audience more accurately. | Facultatif : réglez les mêmes points encore une fois au plafond. L'appareil visera mieux les murs et le public.
+Freiwillig: dieselben Punkte noch einmal am Bühnenboden einstellen. Damit trifft das Gerät auch Wände und Publikum genauer. | Optional: set the same points once more on the stage floor. The fixture then also hits walls and audience more accurately. | Facultatif : réglez les mêmes points encore une fois au plancher. L'appareil visera mieux les murs et le public.
+Die Punkte passen noch nicht zusammen. Stimmen sie am Gerät, dann Lage und Höhe des Geräts und die Bühnenmaße prüfen. | The points do not fit together yet. If they are right on the fixture, check its position and height and the stage size. | Les points ne concordent pas encore. S'ils sont justes sur l'appareil, vérifiez sa position, sa hauteur et les dimensions de la scène.
+Nur die vier Ecken: Das Gerät ist fast so hoch wie diese Fläche, die Mitte wäre nicht zu treffen. | Only the four corners: the fixture is almost level with this surface, its centre cannot be hit. | Seulement les quatre coins : l'appareil est presque à la hauteur de cette surface, son centre est hors d'atteinte.

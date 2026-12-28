@@ -77,6 +77,8 @@ for ($k = 0; $k -lt $sizes.Count; $k++) {
 foreach ($p in $images) { $w.Write([byte[]]$p) }
 [IO.File]::WriteAllBytes("$root\setup\PC_DIMMER.ico", $ico.ToArray())
 [Logo]::Tile($icon, $frame, 180, 0.13).Save("$root\src\web\icon.png")
+# Symbol der Erweiterung für Claude Desktop
+[Logo]::Tile($icon, $frame, 512, 0.13).Save("$root\setup\Erweiterung.png")
 
 # Setup: Seitenbild der ersten und letzten Seite, kleines Bild auf allen anderen
 function New-Picture($Width, $Height, $Size, $File) {

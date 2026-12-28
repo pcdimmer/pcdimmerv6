@@ -24,6 +24,7 @@ type
     FOwners: TArray<TParamOwner>;
     FLookup: TDictionary<string, TArray<Integer>>;
     FUniverseCount: Integer;
+    FProject: TProject; // nur während des Aufbaus
     procedure AddLookup(const Key: string; Param: Integer);
     procedure AddFixture(F: TFixture);
   public
@@ -46,7 +47,7 @@ type
 implementation
 
 uses
-  System.Math;
+  System.Math, PCD.Aim;
 
 { TPatch }
 
@@ -57,6 +58,7 @@ var
   R: TOutputRoute;
 begin
   inherited Create;
+  FProject := Project;
   FLookup := TDictionary<string, TArray<Integer>>.Create;
   for F in Project.Fixtures do
   begin
@@ -136,18 +138,20 @@ var
   C: TFixtureChannel;
   Info: TParamInfo;
   Extra: Boolean;
+  Area: TCalibration;
 begin
   Dimmer := -1;
   if F.FixtureType.NeedsVirtualDimmer then
   begin
-    // Ein gemeinsamer Dimmer für alle Zellen; voll aufgezogen, damit eine
+    // Ein Dimmer je Zelle, gemeinsam bedient als "dimmer"; voll aufgezogen, damit eine
     // gewählte Farbe sofort zu sehen ist
     Info := TParamInfo.Create;
     Info.Default := 1;
     Info.IsIntensity := True;
     Info.Curve := F.Curve;
     Dimmer := Length(FParams);
-    AddParam(Info, ChannelKindKeys[ckDimmer], 0, 1);
+    for Cell := 0 to F.FixtureType.CellCount - 1 do
+      AddParam(Info, ChannelKindKeys[ckDimmer], Cell, F.FixtureType.CellCount);
   end;
   for Cell := 0 to F.FixtureType.CellCount - 1 do
   begin
@@ -172,7 +176,7 @@ begin
       if Info.IsIntensity then
         Info.Curve := F.Curve;
       if (Dimmer >= 0) and (C.Kind in AdditiveColorKinds) then
-        Info.IntensityParam := Dimmer;
+        Info.IntensityParam := Dimmer + Cell;
       Extra := C.HasExtra;
       if C.MainRange >= 0 then
         SetOutputRange(Info, C);
@@ -190,13 +194,20 @@ begin
         AddParam(Info, C.Key + ExtraSuffix, Cell, F.FixtureType.CellCount);
       end;
     end;
-    if (Pan >= 0) and (Tilt >= 0) and InRange(F.Calibration, 0, High(F.Calibrations)) then
+    if (Pan >= 0) and (Tilt >= 0) then
+    begin
+      FParams[Pan].IsAim := True;
+      FParams[Tilt].IsAim := True;
+    end;
+    if (Pan >= 0) and (Tilt >= 0) and CurrentArea(FProject, F, Area) then
     begin
       FParams[Pan].AimPartner := Tilt;
-      FParams[Pan].AimCorners := F.Calibrations[F.Calibration].Pan;
+      FParams[Pan].AimArea := Area;
+      FParams[Pan].AimExtra := Area.Extra;
       FParams[Tilt].AimPartner := Pan;
       FParams[Tilt].AimIsTilt := True;
-      FParams[Tilt].AimCorners := F.Calibrations[F.Calibration].Tilt;
+      FParams[Tilt].AimArea := Area;
+      FParams[Tilt].AimExtra := Area.Extra;
     end;
   end;
 end;

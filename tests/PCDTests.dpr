@@ -14,6 +14,8 @@ uses
   Tests.App in 'Tests.App.pas',
   Tests.Flow in 'Tests.Flow.pas',
   Tests.Remote in 'Tests.Remote.pas',
+  Tests.Api in 'Tests.Api.pas',
+  Tests.Aim in 'Tests.Aim.pas',
   Tests.Timeline in 'Tests.Timeline.pas',
   LegacyWriter in 'LegacyWriter.pas',
   Tests.Import in 'Tests.Import.pas',

@@ -82,6 +82,8 @@ type
     FView: TEffectView;
     FEffectColors, FMoodColors: TColorRow;
     FCommon: TPanel;        // Versatz und Umlauf, nicht bei Stimmungen
+    FChaseWidth: TPcdSlider;
+    FPixelCheck: TCheckBox;
     FMoodHint: TLabel;
     FMoodTempo, FMoodStrength: TPcdSlider;
     FMoodLength: TEdit;
@@ -872,9 +874,11 @@ const
 var
   B, P: TPanel;
   T: TEffectTarget;
+  O: TEffectOrder;
+  Order: TComboBox;
 begin
   B := FBodies[ikEffect];
-  B.Height := 506;
+  B.Height := 544;
   for T := Low(TEffectTarget) to High(TEffectTarget) do
   begin
     FTargets[T] := FForm.AddButton(B, Tr(Titles[T]), '', Left0 + Ord(T) * 92, 0, 90, TargetClick, bsTab);
@@ -926,13 +930,16 @@ begin
   FEffectColors.MinCount := 2;
   FEffectColors.MaxCount := 2;
   FEffectColors.OnChange := EffectColorsChange;
+  FChaseWidth := Slider(P, Tr('Lauflänge'), 204, 0, 178, Tr('Lauflänge'),
+    function(I: TShowItem): Double begin Result := TEffect(I).Width end,
+    procedure(I: TShowItem; V: Double) begin TEffect(I).Width := Max(0.01, V) end);
   Check(P, Tr('Geräte dafür einschalten (Dimmer auf)'), Left0, 56, Inner, Tr('Einschalten'),
     function(I: TShowItem): Double begin Result := Ord(TEffect(I).LightOn) end,
     procedure(I: TShowItem; V: Double) begin TEffect(I).LightOn := V > 0 end);
 
   BuildMood;
-  FCommon := FForm.AddPanel(B, alNone, 122, ColPanel);
-  FCommon.SetBounds(0, 384, PanelWidth, 122);
+  FCommon := FForm.AddPanel(B, alNone, 160, ColPanel);
+  FCommon.SetBounds(0, 384, PanelWidth, 160);
   B := FCommon;
   Slider(B, Tr('Versatz zwischen den Geräten'), Left0, 4, Inner, Tr('Versatz'),
     function(I: TShowItem): Double begin Result := TEffect(I).Spread end,
@@ -966,6 +973,20 @@ begin
   Check(B, Tr('Rückwärts'), 210, 96, 172, Tr('Richtung'),
     function(I: TShowItem): Double begin Result := Ord(TEffect(I).Backwards) end,
     procedure(I: TShowItem; V: Double) begin TEffect(I).Backwards := V > 0 end);
+  Order := Combo(B, Left0, 124, 178);
+  for O := Low(TEffectOrder) to High(TEffectOrder) do
+    Order.Items.Add(Tr(EffectOrderNames[O]));
+  Order.OnChange := ChoiceChange;
+  Order.Hint := Tr('In dieser Reihenfolge läuft der Effekt über die Geräte und Pixel');
+  Order.ShowHint := True;
+  BindValue(B, Order, Tr('Reihenfolge'),
+    function(I: TShowItem): Double begin Result := Ord(TEffect(I).Order) end,
+    procedure(I: TShowItem; V: Double) begin TEffect(I).Order := TEffectOrder(Round(V)) end);
+  FPixelCheck := Check(B, Tr('Pixel einzeln'), 210, 126, 172, Tr('Pixel einzeln'),
+    function(I: TShowItem): Double begin Result := Ord(TEffect(I).Pixels) end,
+    procedure(I: TShowItem; V: Double) begin TEffect(I).Pixels := V > 0 end);
+  FPixelCheck.Hint := Tr('Bei Pixelbars und Matrizen zählt jeder Pixel für sich, sonst das ganze Gerät');
+  FPixelCheck.ShowHint := True;
 end;
 
 procedure TFlowPanel.BuildMood;
@@ -1957,7 +1978,9 @@ begin
         FShape.Items.EndUpdate;
       end;
       FEffectColors.Colors := [E.Color1, E.Color2];
-      FEffectColors.Visible := E.Shape = esTwoColors;
+      FEffectColors.Visible := E.Shape in [esTwoColors, esChase];
+      FChaseWidth.Visible := E.Shape = esChase;
+      FPixelCheck.Enabled := E.Target <> etPosition;
       FEffectColors.Invalidate;
       FCommon.Visible := E.Target <> etMood;
       if E.Target = etMood then
@@ -2240,7 +2263,15 @@ begin
         TEffect(I).High := High;
       end
       else
+      begin
+        if (S = esChase) and (TEffect(I).Shape <> S) then
+        begin
+          // Ein Lauflicht soll gleich als solches zu erkennen sein
+          TEffect(I).Color2 := 0;
+          TEffect(I).Order := eoAcross;
+        end;
         TEffect(I).Shape := S;
+      end;
     end);
 end;
 

@@ -53,9 +53,14 @@ function EffectColor(E: TEffect; Phase: Double): TRGB;
 function MoodValue(E: TEffect; Time: Double; Seed: Integer; Place: Double; out Color: TRGB): Double;
 
 function LightCells(Project: TProject; const FixtureIds: TArray<string>; SplitCells: Boolean): TArray<TLightCell>;
+/// Lage jedes Pixels entlang der Reihenfolge, Nachbargeräte ohne Überlappung
+function CellPlaces(const Cells: TArray<TLightCell>; Order: TEffectOrder): TArray<Double>;
 /// Werte, damit ein Gerät leuchtet: Farbe, Dimmer auf, Shutter offen
 function LightValues(const C: TLightCell; const Color: TRGB; White: Double = -1;
   Amber: Double = -1): TArray<TAttributeValue>;
+
+/// Shutter auf, sofern die Gerätedatei den Wert kennt
+procedure PutShutterOpen(var List: TArray<TAttributeValue>; T: TFixtureType);
 
 function CreateSequencePlayer(Project: TProject; Patch: TPatch; S: TSequence): TKernelPlayer;
 function CreateEffectPlayer(Project: TProject; Patch: TPatch; E: TEffect): TKernelPlayer;
@@ -78,9 +83,53 @@ const
 function TLightCell.Key(const Attribute: string): string;
 begin
   Result := Attribute;
-  // Der virtuelle Dimmer gilt immer für das ganze Gerät
-  if (Cell >= 0) and not(SameText(Attribute, 'dimmer') and not Fixture.FixtureType.Has(ckDimmer)) then
+  if Cell >= 0 then
     Result := Attribute + '@' + (Cell + 1).ToString;
+end;
+
+/// Gezeichnete Pixelbars sind oft breiter als echte und überlappen sich. Damit das Licht trotzdem
+/// erst über die eine und dann über die nächste läuft, rücken ihre Pixel zusammen
+function CellPlaces(const Cells: TArray<TLightCell>; Order: TEffectOrder): TArray<Double>;
+var
+  I, K: Integer;
+  Size, Gap, D: Double;
+
+  function CenterOf(const C: TLightCell): Double;
+  begin
+    if Order = eoAcross then
+      Result := C.Fixture.X
+    else
+      Result := C.Fixture.Y;
+  end;
+
+begin
+  SetLength(Result, Length(Cells));
+  Size := 0;
+  for I := 0 to High(Cells) do
+  begin
+    case Order of
+      eoList: Result[I] := I;
+      eoAcross: Result[I] := Cells[I].X;
+      eoDepth: Result[I] := Cells[I].Y;
+      eoHeight: Result[I] := Cells[I].Fixture.Z;
+    end;
+    if Order in [eoAcross, eoDepth] then
+      Size := Max(Size, 2 * Abs(Result[I] - CenterOf(Cells[I])) + CellSizeMeters);
+  end;
+  if Size < 1.5 * CellSizeMeters then
+    Exit;
+  Gap := Size;
+  for I := 1 to High(Cells) do
+    if Cells[I].Fixture <> Cells[I - 1].Fixture then
+      for K := 0 to High(Cells) do
+      begin
+        // Fast gleiche Lage heißt übereinander, nicht nebeneinander
+        D := Abs(CenterOf(Cells[I]) - CenterOf(Cells[K]));
+        if D > Size / 5 then
+          Gap := Min(Gap, D);
+      end;
+  for I := 0 to High(Cells) do
+    Result[I] := CenterOf(Cells[I]) + (Result[I] - CenterOf(Cells[I])) * Gap / Size;
 end;
 
 function LightCells(Project: TProject; const FixtureIds: TArray<string>; SplitCells: Boolean): TArray<TLightCell>;
@@ -129,7 +178,6 @@ begin
   List := List + [A];
 end;
 
-/// Shutter auf, sofern die Gerätedatei den Wert kennt
 procedure PutShutterOpen(var List: TArray<TAttributeValue>; T: TFixtureType);
 var
   C: TFixtureChannel;
@@ -536,7 +584,17 @@ begin
     Exit(HsvToRgb(Phase, 1, 1));
   A := TRGB.FromInt(E.Color1);
   B := TRGB.FromInt(E.Color2);
-  W := 0.5 - 0.5 * Cos(TwoPi * Phase);
+  if E.Shape = esChase then
+  begin
+    // Schnell hell, dann ein auslaufender Schweif
+    Phase := Phase / Max(E.Width, 0.001);
+    if Phase < 0.2 then
+      W := 1 - Phase / 0.2
+    else
+      W := Min(1, (Phase - 0.2) / 0.8);
+  end
+  else
+    W := 0.5 - 0.5 * Cos(TwoPi * Phase);
   Result := TRGB.Create(A.R + (B.R - A.R) * W, A.G + (B.G - A.G) * W, A.B + (B.B - A.B) * W);
 end;
 
@@ -730,6 +788,7 @@ begin
   Data.Color1 := E.Color1;
   Data.Color2 := E.Color2;
   Data.Backwards := E.Backwards;
+  Data.Width := E.Width;
   Data.CycleMs := E.CycleMs;
   Data.OnBeat := E.OnBeat;
   Data.CycleBeats := E.CycleBeats;
@@ -828,7 +887,7 @@ begin
             S := S + Data.CenterTilt;
         end;
         if not Relative then
-          S := EnsureRange(S, 0, 1);
+          S := ClampAim(S);
         Result := S;
       end;
     axDimmer: Result := Data.Low + (Data.High - Data.Low) * WaveValue(Data.Shape, Ph);
@@ -917,13 +976,48 @@ function CreateEffectPlayer(Project: TProject; Patch: TPatch; E: TEffect): TKern
 var
   P: TEffectPlayer;
   Cells: TArray<TLightCell>;
-  I, N, K, Half: Integer;
+  I, N, K, Half, Count: Integer;
   Phase: Double;
   Mirror: Boolean;
   Open: TArray<TAttributeValue>;
   All: TArray<Integer>;
   Pixel: Boolean;
   Seed: Integer;
+  Rank: TArray<Integer>; // Stelle in der Reihenfolge
+
+  /// Liefert die Anzahl der Stellen. Was auf gleicher Höhe liegt, bekommt dieselbe Stelle
+  function Arrange: Integer;
+  const
+    Near = 0.03;
+  var
+    Places, Own: TArray<Double>;
+    K: Integer;
+    V: Double;
+  begin
+    SetLength(Rank, Length(Cells));
+    if E.Order = eoList then
+    begin
+      for K := 0 to High(Rank) do
+        Rank[K] := K;
+      Exit(Length(Cells));
+    end;
+    Own := CellPlaces(Cells, E.Order);
+    Places := Copy(Own);
+    TArray.Sort<Double>(Places);
+    Result := 0;
+    for V in Places do
+      if (Result = 0) or (V - Places[Result - 1] > Near) then
+      begin
+        Places[Result] := V;
+        Inc(Result);
+      end;
+    for K := 0 to High(Rank) do
+    begin
+      Rank[K] := Result - 1;
+      while (Rank[K] > 0) and (Places[Rank[K]] > Own[K] + 1E-9) do
+        Dec(Rank[K]);
+    end;
+  end;
 
   procedure Fix(const Values: TArray<TAttributeValue>);
   var
@@ -1013,7 +1107,7 @@ var
   end;
 
 begin
-  Cells := LightCells(Project, E.FixtureIds, E.Target <> etPosition);
+  Cells := LightCells(Project, E.FixtureIds, E.Pixels and (E.Target <> etPosition));
   // Geräte ohne passende Eigenschaft zählen beim Versatz nicht mit
   N := 0;
   for I := 0 to High(Cells) do
@@ -1021,19 +1115,10 @@ begin
     begin
       case E.Target of
         etPosition: if not Has(ckPan) and not Has(ckTilt) then Continue;
-        etDimmer:
-          begin
-            if not Has(ckDimmer) and not NeedsVirtualDimmer then Continue;
-            // Mit gemeinsamem Dimmer zählt das Gerät nur einmal
-            if (Cells[I].Cell > 0) and not Has(ckDimmer) then Continue;
-          end;
+        etDimmer: if not Has(ckDimmer) and not NeedsVirtualDimmer then Continue;
         etColor: if not Has(ckRed) and not Has(ckCyan) then Continue;
         etMood:
-          if not Has(ckRed) and not Has(ckCyan) then
-          begin
-            if not Has(ckDimmer) and not NeedsVirtualDimmer then Continue;
-            if (Cells[I].Cell > 0) and not Has(ckDimmer) then Continue;
-          end;
+          if not Has(ckRed) and not Has(ckCyan) and not Has(ckDimmer) and not NeedsVirtualDimmer then Continue;
       end;
       Cells[N] := Cells[I];
       Inc(N);
@@ -1049,17 +1134,20 @@ begin
     end;
 
   P := TEffectPlayer.Create(E);
-  Half := (N + 1) div 2;
+  Count := Arrange;
+  // Zwischen zwei Lampen soll ein Lauflicht nicht verschwinden
+  P.Data.Width := EnsureRange(E.Width, Min(1, 1.2 * E.Spread / Count), 1);
+  Half := (Count + 1) div 2;
   for I := 0 to N - 1 do
   begin
-    Mirror := E.Wings and (I >= Half);
+    Mirror := E.Wings and (Rank[I] >= Half);
     if E.Wings then
     begin
-      K := Min(I, N - 1 - I);
+      K := Min(Rank[I], Count - 1 - Rank[I]);
       Phase := E.Spread * K / Half;
     end
     else
-      Phase := E.Spread * I / N;
+      Phase := E.Spread * Rank[I] / Count;
     Pixel := False;
     Seed := I + 1;
     if (E.Target = etMood) and (E.Spread = 0) then

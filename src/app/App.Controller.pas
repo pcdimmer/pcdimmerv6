@@ -67,6 +67,9 @@ type
     FModified: Boolean;
     FOnChange: TChangeEvent;
     FMixWhite: Boolean;
+    FAimId: string; // wird gerade kalibriert
+    FAimPan, FAimTilt: Double;
+    FAimLight: Boolean;
     FEditingSceneId: string;
     FFlashing: TList<string>;
     FFolders: TArray<string>;
@@ -141,6 +144,9 @@ type
     procedure DeleteSelected;
     /// Verschiebt die ausgewählten Geräte auf der Bühne (Meter)
     procedure MoveSelected(DX, DY: Double);
+    /// Größe der Bühne in Metern. Die Geräte behalten ihren Abstand zur Bühnenmitte
+    /// Height = 0 lässt die Höhe, wie sie ist
+    procedure SetStageSize(Width, Depth: Double; Height: Double = 0);
     /// Meldung, falls sich das Gerät Adressen mit anderen teilt, sonst leer
     function AddressConflict(F: TFixture): string;
     procedure CreateGroup(const Name: string);
@@ -248,6 +254,9 @@ type
     procedure AimFixture(F: TFixture; Pan, Tilt: Double; Light: Boolean);
     /// Danach gilt wieder, was vorher lief
     procedure EndAim;
+    procedure RenewAim;
+    /// Steht das Gerät gerade in einer Stellung, für die keine Kalibrierung gilt?
+    function IsRawAim(F: TFixture): Boolean;
 
     { Zeitleisten }
     /// Neuer Block mit passender Länge und den Blendzeiten des Elements
@@ -343,6 +352,8 @@ end;
 
 procedure TController.Notify(Changes: TChangeKindSet);
 begin
+  if ckProject in Changes then
+    RenewAim;
   if Assigned(FOnChange) then
     FOnChange(Changes);
 end;
@@ -766,7 +777,7 @@ begin
   Y := NextRowY;
   Spacing := Max(1.2, 0.3 * T.CellsX + 0.4);
   if Options.Count > 1 then
-    Spacing := Min(Spacing, Max(0.7, 11 / (Options.Count - 1)));
+    Spacing := Min(Spacing, Max(0.7, (FEngine.Project.StageWidth - 1) / (Options.Count - 1)));
   U := Options.Universe;
   A := Options.Address;
   for I := 1 to Options.Count do
@@ -777,7 +788,7 @@ begin
     // Ist der Platz belegt, geht es an der nächsten freien Stelle weiter
     FEngine.Project.FindFreeAddress(T.Footprint, U, A, U, A);
     F := FEngine.Project.AddFixture(T, Name, U, A);
-    F.X := 6 + (I - 1 - (Options.Count - 1) / 2) * Spacing;
+    F.X := FEngine.Project.StageWidth / 2 + (I - 1 - (Options.Count - 1) / 2) * Spacing;
     F.Y := Y;
     Ids := Ids + [F.Id];
     A := A + T.Footprint;
@@ -1416,6 +1427,36 @@ begin
   EndEdit(False);
 end;
 
+procedure TController.SetStageSize(Width, Depth, Height: Double);
+var
+  F: TFixture;
+  I: TShowItem;
+  K: Integer;
+  DX, DY: Double;
+begin
+  BeginEdit(Tr('Bühnengröße ändern'));
+  DX := (Width - FEngine.Project.StageWidth) / 2;
+  DY := (Depth - FEngine.Project.StageDepth) / 2;
+  FEngine.Project.StageWidth := Width;
+  FEngine.Project.StageDepth := Depth;
+  if Height > 0 then
+    FEngine.Project.StageHeight := Height;
+  for F in FEngine.Project.Fixtures do
+  begin
+    F.X := F.X + DX;
+    F.Y := F.Y + DY;
+  end;
+  // Lichtpunkte liegen im selben Maß
+  for I in FEngine.Project.Flows do
+    if I is TNodeSet then
+      for K := 0 to High(TNodeSet(I).Nodes) do
+      begin
+        TNodeSet(I).Nodes[K].X := TNodeSet(I).Nodes[K].X + DX;
+        TNodeSet(I).Nodes[K].Y := TNodeSet(I).Nodes[K].Y + DY;
+      end;
+  EndEdit(False);
+end;
+
 function TController.AddressConflict(F: TFixture): string;
 var
   Other: TFixture;
@@ -1914,6 +1955,8 @@ begin
         if TEffect(Item).Shape = esRainbow then
           for I := 0 to 4 do
             Result := Result + [HsvToRgb(I / 5, 1, 1)]
+        else if (TEffect(Item).Shape = esChase) and (TEffect(Item).Color2 = 0) then
+          Result := [TRGB.FromInt(TEffect(Item).Color1)]
         else
           Result := [TRGB.FromInt(TEffect(Item).Color1), TRGB.FromInt(TEffect(Item).Color2)]
       else if TEffect(Item).Target = etMood then
@@ -2027,6 +2070,10 @@ var
   C: TFixtureChannel;
   V: TAttributeValue;
 begin
+  FAimId := F.Id;
+  FAimPan := Pan;
+  FAimTilt := Tilt;
+  FAimLight := Light;
   if Light then
   begin
     if CanSetColor(F.FixtureType) then
@@ -2045,7 +2092,25 @@ end;
 
 procedure TController.EndAim;
 begin
+  FAimId := '';
   FEngine.Kernel.SetForced(nil);
+end;
+
+function TController.IsRawAim(F: TFixture): Boolean;
+begin
+  Result := (FAimId <> '') and (F.Id = FAimId);
+end;
+
+/// Ein Neuaufbau, etwa durch einen Befehl von außen, verwirft die angefahrene Stellung im Kernel
+procedure TController.RenewAim;
+var
+  F: TFixture;
+begin
+  if FAimId = '' then
+    Exit;
+  F := FEngine.Project.FindFixture(FAimId);
+  if F <> nil then
+    AimFixture(F, FAimPan, FAimTilt, FAimLight);
 end;
 
 procedure TController.ToggleItem(const Id: string);

@@ -28,6 +28,24 @@ Eintrag in `TEffectShape`, `EffectShapeNames`, `ShapeKeys` und `Moods` sowie ein
 `MoodValue`. Zufall kommt aus `Noise` und hängt nur von Gerät und Zeit ab, damit Zeitleisten an
 jeder Stelle dasselbe zeigen.
 
+## Lauflicht und Effekte über Pixel
+
+Helligkeits- und Farbeffekte laufen von selbst Pixel für Pixel über alle Geräte. Ein Lauflicht über mehrere
+Pixelbars: Geräte auswählen, unter „Abläufe“ „Neu“ und „Bewegung oder Effekt“ wählen, dann „Farbe“ und
+„Lauflicht“ wählen. Die erste Farbe läuft, die zweite ist der Hintergrund (schwarz = dunkel).
+
+| Einstellung | Bedeutung |
+|---|---|
+| Lauflänge | Länge des Lichts samt Schweif, Anteil an der ganzen Strecke |
+| Reihenfolge | nach der Liste, von links nach rechts, von hinten nach vorne, von unten nach oben |
+| Rückwärts, Gespiegelt | Laufrichtung umkehren, von beiden Seiten zur Mitte |
+| Pixel einzeln | aus: Jedes Gerät zählt als Ganzes, das Licht springt von Gerät zu Gerät |
+
+Bei der Reihenfolge zählt die Lage in der Bühnenansicht. Was gleich weit links liegt, leuchtet gemeinsam.
+Überlappen sich gezeichnete Pixelbars, läuft das Licht trotzdem erst über die eine, dann über die nächste.
+
+Technik: `esChase`, `TEffect.Pixels`, `Order` und `Width` (`PCD.Items`), Anordnung in `CellPlaces` (`PCD.Flow`).
+
 ## Von Hand eingestellte Geräte
 
 Was von Hand eingestellt ist, hat Vorrang vor allen Szenen und Abläufen. Auf der Bühne ist das

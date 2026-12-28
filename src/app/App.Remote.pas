@@ -7,7 +7,8 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes, System.SyncObjs, System.Generics.Collections,
-  PCD.Types, PCD.Items, PCD.Project, App.Controller, App.Midi, App.Surface, App.Xctl, App.StreamDeck, App.Web;
+  PCD.Types, PCD.Items, PCD.Project, App.Controller, App.Midi, App.Surface, App.Xctl, App.StreamDeck, App.Web,
+  App.Api, App.Osc, PCD.Tools;
 
 type
   TMidiMode = (mmOff, mmFree, mmDesk);
@@ -20,6 +21,15 @@ type
     XctlEnabled: Boolean;
     DeckEnabled: Boolean;
     DeckBrightness: Integer;
+    { Externe Programme und KI }
+    AiEnabled: Boolean;
+    AiPort: Integer;
+    AiKey: string;
+    AiLevel: TApiLevel;
+    AiStrobe: Boolean;
+    AiNetwork: Boolean; // auch von anderen Rechnern im Heimnetz
+    OscEnabled: Boolean;
+    OscPort: Integer;
   end;
 
   TMidiLink = class
@@ -48,6 +58,8 @@ type
     FQueue: TList<TProc>;
     FLock: TCriticalSection;
     FWeb: TWebServer;
+    FApi: TApiServer;
+    FOsc: TOscServer;
     FXctl: TXctlServer;
     FMidi: TObjectList<TMidiLink>;
     FDecks: TObjectList<TDeckDevice>;
@@ -72,7 +84,7 @@ type
     procedure Release(const Source: string);
   public
     Settings: TRemoteSettings;
-    WebError, XctlError, LastError: string;
+    WebError, XctlError, AiError, OscError, LastError: string;
     constructor Create(Controller: TController);
     destructor Destroy; override;
     /// Startet, was in den Einstellungen eingeschaltet ist
@@ -80,6 +92,8 @@ type
     procedure Load;
     procedure Save;
     procedure ApplyWeb;
+    procedure ApplyAi;
+    procedure ApplyOsc;
     procedure ApplyXctl;
     procedure ApplyDecks;
     procedure SetBrightness(Percent: Integer);
@@ -97,6 +111,8 @@ type
     /// Adresse für den Browser
     function WebAddress(const IP: string): string;
     property Web: TWebServer read FWeb;
+    property Api: TApiServer read FApi;
+    property Osc: TOscServer read FOsc;
     property Xctl: TXctlServer read FXctl;
     property Midi: TObjectList<TMidiLink> read FMidi;
     property Decks: TObjectList<TDeckDevice> read FDecks;
@@ -108,7 +124,7 @@ function SourceTitle(const Source: string): string;
 implementation
 
 uses
-  PCD.Lang, System.Math, System.IniFiles;
+  PCD.Lang, System.Math, System.StrUtils, System.IniFiles;
 
 function SourceTitle(const Source: string): string;
 var
@@ -157,11 +173,14 @@ begin
   FFeedback := TDictionary<string, Integer>.Create;
   FWnd := AllocateHWnd(WndProc);
   FWeb := TWebServer.Create(Controller, Post);
+  FApi := TApiServer.Create(Controller, Post);
   Load;
 end;
 
 destructor TRemoteHub.Destroy;
 begin
+  FApi.Free;
+  FOsc.Free;
   FWeb.Free;
   FXctl.Free;
   FDecks.Free;
@@ -239,6 +258,9 @@ begin
   Settings := Default(TRemoteSettings);
   Settings.WebPort := 8080;
   Settings.DeckBrightness := 70;
+  Settings.AiPort := 8090;
+  Settings.AiLevel := alProgram;
+  Settings.OscPort := 8000;
   if FFileName <> '' then
   begin
     Ini := TIniFile.Create(FFileName);
@@ -249,12 +271,27 @@ begin
       Settings.XctlEnabled := Ini.ReadBool('X-Touch', 'Ein', False);
       Settings.DeckEnabled := Ini.ReadBool('StreamDeck', 'Ein', False);
       Settings.DeckBrightness := EnsureRange(Ini.ReadInteger('StreamDeck', 'Helligkeit', 70), 5, 100);
+      Settings.AiEnabled := Ini.ReadBool('KI', 'Ein', False);
+      Settings.AiPort := EnsureRange(Ini.ReadInteger('KI', 'Port', 8090), 1, 65535);
+      Settings.AiKey := Ini.ReadString('KI', 'Schluessel', '');
+      Settings.AiLevel := TApiLevel(EnsureRange(Ini.ReadInteger('KI', 'Darf', Ord(alProgram)), 0, Ord(High(TApiLevel))));
+      Settings.AiStrobe := Ini.ReadBool('KI', 'Strobe', False);
+      Settings.AiNetwork := Ini.ReadBool('KI', 'Netzwerk', False);
+      Settings.OscEnabled := Ini.ReadBool('OSC', 'Ein', False);
+      Settings.OscPort := EnsureRange(Ini.ReadInteger('OSC', 'Port', 8000), 1, 65535);
     finally
       Ini.Free;
     end;
   end;
   if Length(Settings.WebPin) < 4 then
     Settings.WebPin := NewPin;
+  if Length(Settings.AiKey) < 32 then
+  begin
+    Settings.AiKey := NewApiKey;
+    // PCDimmerMcp liest den Schlüssel aus der Datei
+    if Settings.AiEnabled then
+      Save;
+  end;
 end;
 
 procedure TRemoteHub.Save;
@@ -271,6 +308,14 @@ begin
     Ini.WriteBool('X-Touch', 'Ein', Settings.XctlEnabled);
     Ini.WriteBool('StreamDeck', 'Ein', Settings.DeckEnabled);
     Ini.WriteInteger('StreamDeck', 'Helligkeit', Settings.DeckBrightness);
+    Ini.WriteBool('KI', 'Ein', Settings.AiEnabled);
+    Ini.WriteInteger('KI', 'Port', Settings.AiPort);
+    Ini.WriteString('KI', 'Schluessel', Settings.AiKey);
+    Ini.WriteInteger('KI', 'Darf', Ord(Settings.AiLevel));
+    Ini.WriteBool('KI', 'Strobe', Settings.AiStrobe);
+    Ini.WriteBool('KI', 'Netzwerk', Settings.AiNetwork);
+    Ini.WriteBool('OSC', 'Ein', Settings.OscEnabled);
+    Ini.WriteInteger('OSC', 'Port', Settings.OscPort);
   finally
     Ini.Free;
   end;
@@ -282,6 +327,8 @@ begin
   Load;
   FActive := True;
   ApplyWeb;
+  ApplyAi;
+  ApplyOsc;
   ApplyXctl;
   ScanMidi(True);
   ApplyDecks;
@@ -298,6 +345,36 @@ begin
   except
     on E: EPCDError do
       WebError := E.Message;
+  end;
+end;
+
+procedure TRemoteHub.ApplyAi;
+begin
+  AiError := '';
+  FApi.Stop;
+  FApi.Api.Level := Settings.AiLevel;
+  FApi.Api.AllowStrobe := Settings.AiStrobe;
+  if not Settings.AiEnabled then
+    Exit;
+  try
+    FApi.Start(IfThen(Settings.AiNetwork, '', '127.0.0.1'), Settings.AiPort, Settings.AiKey);
+  except
+    on E: EPCDError do
+      AiError := E.Message;
+  end;
+end;
+
+procedure TRemoteHub.ApplyOsc;
+begin
+  OscError := '';
+  FreeAndNil(FOsc);
+  if not Settings.OscEnabled then
+    Exit;
+  try
+    FOsc := TOscServer.Create(FController, Post, Settings.OscPort);
+  except
+    on E: EPCDError do
+      OscError := E.Message;
   end;
 end;
 

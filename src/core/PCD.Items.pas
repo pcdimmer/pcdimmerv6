@@ -27,6 +27,7 @@ type
   end;
 
   TItemKind = (ikScene, ikSequence, ikEffect, ikNodes, ikCueList, ikTimeline, ikAudio, ikSchedule);
+  TItemKinds = set of TItemKind;
 
   { --- Woher der Takt kommt --- }
 
@@ -106,7 +107,7 @@ type
   TEffectShape = (
     esCircle, esEight, esLineH, esLineV, esSquare, esCustom, // Position
     esWave, esFadeOut, esFadeIn, esPulse, esSparkle,         // Helligkeit
-    esRainbow, esTwoColors,                                  // Farbe
+    esRainbow, esTwoColors, esChase,                         // Farbe
     // Stimmung: fertige Effekte aus Farbe und Helligkeit
     esFire, esCandle, esStorm, esWater, esSunrise, esSunset, esTelevision, esBrokenLamp,
     esPolice, esBreathe, esStars, esDisco);
@@ -116,6 +117,9 @@ type
     X, Y: Double; // -1..1
     class function Create(AX, AY: Double): TPathPoint; static;
   end;
+
+  /// In welcher Reihenfolge ein Effekt über die Geräte und Pixel läuft
+  TEffectOrder = (eoList, eoAcross, eoDepth, eoHeight);
 
   TEffect = class(TShowItem)
   public
@@ -132,6 +136,9 @@ type
     Spread: Double;             // Versatz über alle Geräte, 1 = ein ganzer Umlauf
     Wings: Boolean;             // von beiden Seiten gespiegelt
     Backwards: Boolean;
+    Pixels: Boolean;            // jeder Pixel für sich, sonst das ganze Gerät
+    Order: TEffectOrder;
+    Width: Double;              // Lauflicht: so viel der Strecke leuchtet zugleich
     CycleMs: Integer;           // Dauer eines Umlaufs
     OnBeat: Boolean;
     CycleBeats: Double;
@@ -358,10 +365,13 @@ const
   ItemKindNames: array [TItemKind] of string = ('Szene', 'Sequenz', 'Effekt', 'Knotensteuerung', 'Cueliste', 'Zeitleiste', 'Audioszene', 'Zeitsteuerung');
   EffectShapeNames: array [TEffectShape] of string = ('Kreis', 'Acht', 'Seitwärts', 'Auf und ab',
     'Quadrat', 'Eigene Figur', 'Welle', 'Abklingen', 'Aufblenden', 'Blitz', 'Funkeln', 'Regenbogen',
-    'Zwei Farben', 'Feuer', 'Kerze', 'Gewitter', 'Wasser', 'Sonnenaufgang', 'Sonnenuntergang',
+    'Zwei Farben', 'Lauflicht', 'Feuer', 'Kerze', 'Gewitter', 'Wasser', 'Sonnenaufgang', 'Sonnenuntergang',
     'Fernseher', 'Defekte Lampe', 'Blaulicht', 'Atmen', 'Sterne', 'Disco');
+  EffectOrderNames: array [TEffectOrder] of string = ('Reihenfolge der Liste', 'von links nach rechts', 'von hinten nach vorne',
+    'von unten nach oben');
+  EffectOrderKeys: array [TEffectOrder] of string = ('list', 'leftToRight', 'backToFront', 'bottomToTop');
   EffectShapesFor: array [TEffectTarget] of TEffectShapes = ([esCircle .. esCustom],
-    [esWave .. esSparkle], [esRainbow, esTwoColors], [esFire .. esDisco]);
+    [esWave .. esSparkle], [esRainbow .. esChase], [esFire .. esDisco]);
   /// Laufen einmal durch und bleiben dann stehen
   OneShotMoods = [esSunrise, esSunset];
 type
@@ -399,6 +409,9 @@ const
 
 function HasId(const List: TArray<string>; const Id: string): Boolean;
 function ItemClass(Kind: TItemKind): TShowItemClass;
+/// Schlüssel eines Effekts in der Projektdatei, z. B. "rainbow"
+function EffectShapeKey(Shape: TEffectShape): string;
+function EffectShapeFromKey(const Key: string; out Shape: TEffectShape): Boolean;
 /// nil, wenn der Typ unbekannt ist
 function ItemClassFromKey(const Key: string): TShowItemClass;
 
@@ -411,7 +424,7 @@ const
   ModeKeys: array [TSequenceMode] of string = ('forward', 'backward', 'pingpong', 'random');
   TargetKeys: array [TEffectTarget] of string = ('position', 'dimmer', 'color', 'mood');
   ShapeKeys: array [TEffectShape] of string = ('circle', 'eight', 'horizontal', 'vertical', 'square',
-    'custom', 'wave', 'fadeOut', 'fadeIn', 'pulse', 'sparkle', 'rainbow', 'twoColors',
+    'custom', 'wave', 'fadeOut', 'fadeIn', 'pulse', 'sparkle', 'rainbow', 'twoColors', 'chase',
     'fire', 'candle', 'storm', 'water', 'sunrise', 'sunset', 'television', 'brokenLamp', 'police',
     'breathe', 'stars', 'disco');
   ActionKeys: array [TPanelAction] of string = ('toggle', 'flash', 'solo', 'fader', 'go', 'back',
@@ -527,6 +540,7 @@ var
   V: TJSONValue;
   S: TSceneValue;
   N: Integer;
+  Room: Double;
 begin
   Result := nil;
   A := O.Arr('values');
@@ -539,11 +553,12 @@ begin
     begin
       S.FixtureId := TJSONObject(V).Str('fixture');
       S.Attribute := TJSONObject(V).Str('attribute');
-      S.Value := TJSONObject(V).Num('value', -1);
+      S.Value := TJSONObject(V).Num('value', -9);
       S.FadeMs := GetTime(TJSONObject(V), 'fadeMs', -1, -1);
       S.DelayMs := GetTime(TJSONObject(V), 'delayMs', 0);
       // Ungültige Werte bekommen kein Gerät und fallen bei KeepFixtures heraus
-      if (S.Attribute = '') or (S.Value < 0) or (S.Value > 1) then
+      Room := MaxExtra * Ord(IsAimKey(S.Attribute));
+      if (S.Attribute = '') or not InRange(S.Value, -Room, 1 + Room) then
         S.FixtureId := '';
       Result[N] := S;
       Inc(N);
@@ -667,7 +682,10 @@ var
 begin
   V.FixtureId := FixtureId;
   V.Attribute := Attribute;
-  V.Value := Clamp01(Value);
+  if IsAimKey(Attribute) then
+    V.Value := ClampAim(Value)
+  else
+    V.Value := Clamp01(Value);
   V.FadeMs := FadeMs;
   V.DelayMs := DelayMs;
   for I := 0 to High(Values) do
@@ -783,6 +801,25 @@ begin
   Result.Y := AY;
 end;
 
+function EffectShapeKey(Shape: TEffectShape): string;
+begin
+  Result := ShapeKeys[Shape];
+end;
+
+function EffectShapeFromKey(const Key: string; out Shape: TEffectShape): Boolean;
+var
+  S: TEffectShape;
+begin
+  Shape := Low(S);
+  for S := Low(S) to High(S) do
+    if SameText(ShapeKeys[S], Key) then
+    begin
+      Shape := S;
+      Exit(True);
+    end;
+  Result := False;
+end;
+
 { TEffect }
 
 constructor TEffect.Create;
@@ -797,6 +834,8 @@ begin
   Color2 := $0000FF;
   LightOn := True;
   Spread := 1;
+  Pixels := True;
+  Width := 0.15;
   CycleMs := 4000;
   CycleBeats := 4;
   Speed := 1;
@@ -863,6 +902,9 @@ begin
   O.PutNum('spread', Spread);
   O.PutBool('wings', Wings);
   O.PutBool('backwards', Backwards);
+  O.PutBool('pixels', Pixels);
+  O.PutStr('order', EffectOrderKeys[Order]);
+  O.PutNum('width', Width);
   O.PutInt('cycleMs', CycleMs);
   O.PutBool('onBeat', OnBeat);
   O.PutNum('cycleBeats', CycleBeats);
@@ -897,8 +939,8 @@ begin
   SizePan := Clamp01(O.Num('sizePan', SizePan));
   SizeTilt := Clamp01(O.Num('sizeTilt', SizeTilt));
   FixedCenter := O.Bool('fixedCenter');
-  CenterPan := Clamp01(O.Num('centerPan', 0.5));
-  CenterTilt := Clamp01(O.Num('centerTilt', 0.5));
+  CenterPan := ClampAim(O.Num('centerPan', 0.5));
+  CenterTilt := ClampAim(O.Num('centerTilt', 0.5));
   Low := Clamp01(O.Num('low', 0));
   High := Clamp01(O.Num('high', 1));
   Color1 := GetColor(O, 'color1', Color1);
@@ -907,6 +949,9 @@ begin
   Spread := EnsureRange(O.Num('spread', 1), 0, 10);
   Wings := O.Bool('wings');
   Backwards := O.Bool('backwards');
+  Pixels := O.Bool('pixels', True);
+  Order := TEffectOrder(KeyIndex(EffectOrderKeys, O.Str('order')));
+  Width := EnsureRange(O.Num('width', Width), 0.01, 1);
   CycleMs := Max(100, GetTime(O, 'cycleMs', CycleMs));
   OnBeat := O.Bool('onBeat');
   CycleBeats := EnsureRange(O.Num('cycleBeats', 4), 0.25, 256);

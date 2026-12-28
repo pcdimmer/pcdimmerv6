@@ -81,7 +81,7 @@ type
 implementation
 
 uses
-  PCD.Lang, System.Math, System.StrUtils, App.Theme;
+  PCD.Lang, System.Math, System.StrUtils, PCD.Aim, App.Theme;
 
 procedure TPanelContent.Paint;
 begin
@@ -533,29 +533,33 @@ var
   F: TFixture;
   Heads, Without: Integer;
   Note: string;
+  Area: TCalibration;
+  Areas: TArray<TCalibration>;
+  Has: Boolean;
 begin
+  Areas := nil;
   Heads := 0;
   Without := 0;
   for F in Fixtures do
     if F.CanCalibrate then
     begin
       Inc(Heads);
-      if F.Calibration < 0 then
+      if not CurrentArea(FController.Engine.Project, F, Area) then
         Inc(Without);
+      Areas := Areas + [Area];
     end;
   Note := '';
-  if First.Calibration >= 0 then
-    Note := First.Calibrations[First.Calibration].Name;
+  Has := CurrentArea(FController.Engine.Project, First, Area);
+  if Has then
+    Note := Area.Name;
   if (Without > 0) and (Without < Heads) then
   begin
     if Note <> '' then
       Note := Note + '  ·  ';
     Note := Note + Format(Tr('%d von %d ohne Bereich'), [Without, Heads]);
   end;
-  if First.Calibration >= 0 then
-    FPad.ShowArea(True, First.Calibrations[First.Calibration], Note)
-  else
-    FPad.ShowArea(False, TCalibration.Create(''), Note);
+  FPad.ShowArea(Has, Area, Note);
+  FPad.ShowReach(Areas);
 end;
 
 procedure TControlPanel.UpdateLive;
@@ -607,7 +611,7 @@ begin
     ShowPixels(Values);
   if FPad <> nil then
     for F in Fixtures do
-      if FController.Engine.GetAttribute(F.Id, 'pan') >= 0 then
+      if FController.Engine.FindParams(F.Id, 'pan') <> nil then
       begin
         FPad.ShowPosition(FController.Engine.GetAttribute(F.Id, 'pan'),
           FController.Engine.GetAttribute(F.Id, 'tilt'));

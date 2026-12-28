@@ -13,4 +13,7 @@ Danach liegen in `dist`:
 Einstellungen, automatische Sicherung und eigene Gerätedateien liegen in beiden Fällen in
 `%APPDATA%\PC_DIMMER6` und bleiben beim Aktualisieren und Deinstallieren erhalten.
 
+Mit dabei sind `PCDimmerMcp.exe` und `PC_DIMMER.mcpb`, die Verbindung zu KI-Programmen
+(`docs\Schnittstellen.md`). `build.ps1` erzeugt beide, `-Version` gibt ihnen eine Versionsnummer.
+
 Die Dateien sind nicht digital signiert. Windows SmartScreen warnt deshalb beim ersten Start.

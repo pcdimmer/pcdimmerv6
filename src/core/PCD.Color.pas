@@ -25,12 +25,20 @@ type
     Value: Double;
   end;
 
+  /// Gewähltes Muster eines Goborads
+  TGoboVisual = record
+    Image: string;      // Bilddatei, leer = offen
+    Turn: Single;       // eingestellter Winkel, 0..1 = eine Umdrehung
+    Speed: Single;      // -1..1, links bis rechts herum
+  end;
+
   /// Sichtbarer Zustand eines Geräts
   TFixtureVisual = record
     Cells: TArray<TRGB>;  // Farbe je Zelle, Dimmer bereits eingerechnet
     Intensity: Single;    // 0..1 hellste Zelle
     HasPanTilt: Boolean;
     Pan, Tilt: Single;    // 0..1
+    Gobos: array [0 .. 1] of TGoboVisual;
   end;
 
 /// Kann das Gerät überhaupt Farben darstellen?
@@ -220,8 +228,41 @@ var
   Kind: TChannelKind;
   I: Integer;
   Tint: TRGB;
+
+  procedure FindGobo(Wheel, Rotation: TChannelKind; out G: TGoboVisual);
+  var
+    C: TFixtureChannel;
+    Fn: TFixtureFunction;
+    N: Integer;
+    V: Single;
+  begin
+    G := Default(TGoboVisual);
+    C := T.FindKind(Wheel);
+    if C = nil then
+      Exit;
+    N := C.RangeAt(KindValue(Wheel, 0, 0));
+    if N < 0 then
+      Exit;
+    G.Image := C.Ranges[N].Image;
+    C := T.FindKind(Rotation);
+    if (G.Image = '') or (C = nil) then
+      Exit;
+    V := KindValue(Rotation, 0, 0);
+    N := C.RangeAt(V);
+    if (N >= 0) and (C.Ranges[N].Func in [rfRotateLeft, rfRotateRight, rfStop]) then
+    begin
+      for Fn in T.ChannelFunctions(C) do
+        if Fn.Style = fsRotation then
+          G.Speed := Fn.FromParam(V) * 2 - 1;
+    end
+    else
+      G.Turn := V;
+  end;
+
 begin
   T := Fixture.FixtureType;
+  FindGobo(ckGobo1, ckGobo1Rot, Result.Gobos[0]);
+  FindGobo(ckGobo2, ckGobo2Rot, Result.Gobos[1]);
   Result.HasPanTilt := T.Has(ckPan) and T.Has(ckTilt);
   Result.Pan := KindValue(ckPan, 0, 0.5);
   Result.Tilt := KindValue(ckTilt, 0, 0.5);

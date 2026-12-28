@@ -1,7 +1,7 @@
 ﻿# Übersetzt PC_DIMMER 6 mit Delphi 10.4 und führt die Tests aus.
 #   .\build.ps1            alles bauen, Tests ausführen
 #   .\build.ps1 -NoTests   nur bauen
-param([switch]$NoTests)
+param([switch]$NoTests, [string]$Version = '6.0.0')
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $bds = (Get-ItemProperty 'HKLM:\Software\WOW6432Node\Embarcadero\BDS\21.0').RootDir.TrimEnd('\')
@@ -24,6 +24,7 @@ if (Test-Path "$root\src\app\PCDimmer6.rc") {
 # Alle Projekte gleichzeitig übersetzen
 $projects = @(
   @('dcc64', 'src\app\PCDimmer6.dpr'),
+  @('dcc64', 'src\mcp\PCDimmerMcp.dpr'),
   @('dcc64', 'tests\PCDTests.dpr'),
   @('dcc64', 'tests\UiTest\UiTest.dpr'),
   @('dcc64', 'tools\ArtNetTest\ArtNetTest.dpr'),
@@ -50,9 +51,23 @@ foreach ($j in $jobs) {
 }
 if ($failed) { exit 1 }
 
+# Erweiterung für Claude Desktop: ein ZIP aus Beschreibung, Symbol und PCDimmerMcp.exe
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$mcpb = "$root\bin\PC_DIMMER.mcpb"
+$manifest = "$root\build\manifest.json"
+$p = Start-Process "$root\bin\PCDimmerMcp.exe" "--manifest $Version" -NoNewWindow -Wait -PassThru -RedirectStandardOutput $manifest
+if ($p.ExitCode -ne 0) { Write-Output 'PC_DIMMER.mcpb: FEHLER'; exit 1 }
+if (Test-Path $mcpb) { Remove-Item $mcpb }
+$archive = [IO.Compression.ZipFile]::Open($mcpb, 'Create')
+try {
+  $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $manifest, 'manifest.json')
+  $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, "$root\setup\Erweiterung.png", 'icon.png')
+  $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, "$root\bin\PCDimmerMcp.exe", 'server/PCDimmerMcp.exe')
+} finally { $archive.Dispose() }
+
 if (-not $NoTests) {
   # Die Testgruppen sind unabhängig und laufen gleichzeitig
-  $runs = foreach ($g in 'Files', 'Kernel', 'Flow', 'Output', 'App', 'Devices', 'Remote', 'Timeline', 'Import', 'Serial', 'Usb', 'Lang') {
+  $runs = foreach ($g in 'Files', 'Kernel', 'Flow', 'Output', 'App', 'Devices', 'Remote', 'Api', 'Aim', 'Timeline', 'Import', 'Serial', 'Usb', 'Lang') {
     $log = "$root\build\test_$g.log"
     $p = Start-Process "$root\bin\PCDTests.exe" "-exit:Continue -run:Tests.$g" -NoNewWindow -PassThru -RedirectStandardOutput $log
     $null = $p.Handle

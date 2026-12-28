@@ -5,7 +5,7 @@
 Neufassung von PC_DIMMER für Windows 10/11 (64 Bit), gebaut mit Delphi 10.4 ohne
 Fremdkomponenten.
 
-    .\build.ps1            alles übersetzen und alle Tests ausführen (etwa 35 s)
+    .\build.ps1            alles übersetzen und alle Tests ausführen (etwa 3 Minuten)
     .\build.ps1 -NoTests   nur übersetzen
 
 Programm starten: `bin\PCDimmer6.exe`. Beispielprojekt: `examples\Kleine Bühne.pcd6`.
@@ -26,7 +26,9 @@ drei Ebenen darüber, findet sie also auch von `bin` aus.
 
 Nach Stufe 7 ergänzt: Kalibrierung für Bewegtscheinwerfer, Kanalübersicht, Audioszenen, wählbare Taktquelle
 und Zeitsteuerung (`docs\Takt und Zeitsteuerung.md`), siehe
-`docs\Kalibrierung.md`. Fertige Effekte und das Schloss am Gerät: `docs\Effekte.md`.
+`docs\Kalibrierung.md`. Bühne in 3D: ebenfalls dort. Lauflicht über Pixel, fertige Effekte und das Schloss am Gerät:
+`docs\Effekte.md`.
+Steuerung durch KI und andere Programme (HTTP, MCP, OSC): `docs\Schnittstellen.md`.
 Sprachen (Deutsch, Englisch, Französisch): `docs\Sprachen.md`.
 
 ## Aufbau
@@ -43,6 +45,7 @@ Sprachen (Deutsch, Englisch, Französisch): `docs\Sprachen.md`.
       PCD.Beat            Schläge aus dem Toneingang
       PCD.FixtureType     Gerätetypen, liest .pcddevc
       PCD.DeviceLibrary   Suche in den Geräteordnern
+      PCD.Aim             wohin ein Scheinwerfer im Raum strahlt, Pan und Tilt für einen Punkt, Umgebung der Bühne
       PCD.Color           Farbwunsch -> Kanäle, Kanalwerte -> sichtbare Farbe
       PCD.Output*         Treiber mit eigenem Thread und automatischer Neuverbindung
       PCD.Output.Usb      DE-Interface, FX5, Nodle U1 und R4S direkt über HID
@@ -50,24 +53,28 @@ Sprachen (Deutsch, Englisch, Französisch): `docs\Sprachen.md`.
       PCD.Legacy          liest Projekte aus PC_DIMMER 4; PCD.Import überträgt sie
       PCD.Engine          verbindet alles; einziger Zugang zum Licht
       PCD.Http            kleiner HTTP-Server für die Weboberfläche
+      PCD.Tools           Befehle für andere Programme und KI; PCD.Mcp = Nachrichten für KI-Programme
       PCD.Lang            Übersetzung der Texte (Tabelle: src\lang\Texte.txt)
+    src\mcp      PCDimmerMcp: verbindet Claude Desktop und andere KI-Programme mit PC_DIMMER
     src\app      Oberfläche
       App.Controller      Auswahl, Rückgängig, Szenen, Abläufe, Panel-Aktionen (ohne Fenster, testbar)
       App.MainForm        Hauptfenster: Einrichten, Programmieren, Abläufe, Show
       App.Moods           Auswahl der fertigen Effekte (Feuer, Gewitter …)
       App.Flow            Bearbeiten von Sequenz, Effekt, Lichtpunkten, Cueliste; Lauflicht-Assistent
       App.Timeline        Zeitleiste mit der Maus bearbeiten
-      App.Calibration     Bewegungsbereich mit vier Ecken einstellen, Gerät fährt mit
+      App.Calibration     Bewegungsbereich mit fünf Punkten einstellen, Gerät fährt mit
       App.Channels        Kanalübersicht in Kacheln
       App.Beat            Takt von der Soundkarte einstellen
       App.DeviceEditor    Geräteeditor mit Vorschau und Test am Gerät
       App.Panel           Kontrollpanel und Cue-Leiste
-      App.StageView       Bühnenansicht (Direct2D)
+      App.StageView       Bühnenansicht (Direct2D); App.Stage3D = räumliche Darstellung mit Gobos
+      App.BeamDialog      Strahlrichtung, Öffnungswinkel und Drehbereich
       App.ControlPanel    Bedienfeld, entsteht aus den Kanälen der Geräte
       App.Controls        eigene Bedienelemente
       App.Dialogs         Geräteassistent, Ausgänge, Szeneneigenschaften
       App.Remote          verbindet die Fernbedienungen, MIDI-Zuordnungen; App.RemoteDialog = Fenster
       App.Web             Weboberfläche (Seite: src\web\index.html)
+      App.Api             führt Befehle anderer Programme und KI aus; App.Osc = OSC
       App.Surface         Bedienpult-Logik; App.Xctl = X-Touch im Netzwerk, App.Midi = MIDI-Anschluss
       App.StreamDeck      Elgato Stream Deck über USB; App.QrCode = QR-Code
     tests        PCDTests (Kern, Steuerklasse), UiTest (bedient das Fenster,
@@ -85,7 +92,8 @@ Sprachen (Deutsch, Englisch, Französisch): `docs\Sprachen.md`.
 
 - Quelltexte: UTF-8 mit BOM, Zeilenende CRLF.
 - Jeder sichtbare Text steht deutsch in `Tr('…')` und mit allen Sprachen in `src\lang\Texte.txt`.
-- Werte sind Fließkommazahlen von 0 bis 1. Universum und Adresse zählen intern ab 0, in Datei
+- Werte sind Fließkommazahlen von 0 bis 1, nur Pan und Tilt dürfen von -1 bis 2 gehen (über die Ecken der
+  Kalibrierung hinaus, `ClampAim`). Universum und Adresse zählen intern ab 0, in Datei
   und Oberfläche ab 1.
 - Licht wird nur über `TPCDEngine` gesteuert. Änderungen am Projekt laufen über
   `TController.BeginEdit`/`EndEdit`, dann funktioniert Rückgängig von selbst. Danach sind alle

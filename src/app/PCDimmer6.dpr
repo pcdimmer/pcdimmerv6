@@ -23,6 +23,8 @@ uses
   App.StreamDeck in 'App.StreamDeck.pas',
   App.QrCode in 'App.QrCode.pas',
   App.Web in 'App.Web.pas',
+  App.Api in 'App.Api.pas',
+  App.Osc in 'App.Osc.pas',
   App.Remote in 'App.Remote.pas',
   App.RemoteDialog in 'App.RemoteDialog.pas',
   App.Flow in 'App.Flow.pas',
@@ -30,6 +32,8 @@ uses
   App.Moods in 'App.Moods.pas',
   App.Channels in 'App.Channels.pas',
   App.Calibration in 'App.Calibration.pas',
+  App.BeamDialog in 'App.BeamDialog.pas',
+  App.Stage3D in 'App.Stage3D.pas',
   App.Beat in 'App.Beat.pas',
   App.MainForm in 'App.MainForm.pas';
 

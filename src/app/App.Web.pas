@@ -586,6 +586,7 @@ var
   G: TFixtureGroup;
   D: TDeviceControl;
   T: TFixtureRange;
+  Area: TCalibration;
   Color: TRGB;
 begin
   Root := TJSONObject.Create;
@@ -654,6 +655,10 @@ begin
       O.AddPair('id', F.Id);
       O.AddPair('name', F.Name);
       O.AddPair('type', F.FixtureType.Key);
+      // So weit darf es über die Ecken der Kalibrierung hinausgehen
+      F.GetArea(Area);
+      if Area.Extra > 0 then
+        O.AddPair('extra', TJSONNumber.Create(Round(Area.Extra * 1000)));
       if TypeList.GetValue(F.FixtureType.Key) <> nil then
         Continue;
       O := TJSONObject.Create;
@@ -820,7 +825,7 @@ begin
         if O.GetValue(D.Attribute) <> nil then
           Continue;
         Value := FController.Engine.GetAttribute(F.Id, D.Attribute);
-        if Value < 0 then
+        if (Value < 0) and (FController.Engine.FindParams(F.Id, D.Attribute) = nil) then
           Continue;
         O.AddPair(D.Attribute, TJSONNumber.Create(Round(Value * 65535)));
         if FController.IsDirect(F.Id, D.Attribute) then
@@ -861,6 +866,8 @@ begin
   What := Body.Str('do');
   Id := Body.Str('id');
   Value := EnsureRange(Body.Num('v'), 0, 1);
+  if IsAimKey(Body.Str('a')) then
+    Value := ClampAim(Body.Num('v'));
   FNextLive := 0;
 
   if (What = 'press') or (What = 'release') then

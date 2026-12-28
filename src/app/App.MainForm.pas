@@ -9,7 +9,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes, System.Types,
   System.UITypes, Vcl.Controls, Vcl.Graphics, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.Menus,
   PCD.Types, PCD.Items, PCD.Project, App.Controller, App.Controls, App.StageView, App.ControlPanel, App.Dialogs, App.DeviceEditor,
-  App.Flow, App.Panel, App.Beat, App.Moods, App.Remote, App.Timeline, App.Channels, App.Calibration;
+  App.Flow, App.Panel, App.Beat, App.Moods, App.Remote, App.Timeline, App.Channels, App.Calibration, App.BeamDialog;
 
 type
   TAppMode = (amSetup, amProgram, amFlow, amShow);
@@ -51,6 +51,10 @@ type
     { Eigenschaften der ausgewählten Geräte }
     FInsTitle, FInsType, FInsWarning: TLabel;
     FInsName, FInsUniverse, FInsAddress, FInsRotation: TEdit;
+    FInsX, FInsY, FInsHeight, FStageWidth, FStageDepth, FStageHeight: TEdit;
+    FInsHeightLabel: TLabel;
+    FInsRole: TComboBox;
+    FStageBox, FAiBar: TPanel;
     FInsCurve: TComboBox;
     FInsPan, FInsTilt: TCheckBox;
     FInsEdit, FInsCalibrate: TPcdButton;
@@ -120,8 +124,11 @@ type
     procedure MoodClick(Sender: TObject);
     procedure StopAllClick(Sender: TObject);
     procedure InspectorApply(Sender: TObject);
+    procedure StageApply(Sender: TObject);
+    procedure AiStopClick(Sender: TObject);
     procedure EditTypeClick(Sender: TObject);
     procedure CalibrateClick(Sender: TObject);
+    procedure BeamClick(Sender: TObject);
     procedure ChannelsClick(Sender: TObject);
     procedure HandleException(Sender: TObject; E: Exception);
     procedure ReportMessages(const Title: string);
@@ -222,6 +229,15 @@ begin
   Bar := AddPanel(FBottom, alRight, 500, ColBack);
   FInfo := AddLabel(Bar, '', 0, 5, 488);
   FInfo.Alignment := taRightJustify;
+  FAiBar := AddPanel(FBottom, alLeft, 250, ColBack);
+  FAiBar.Visible := False;
+  with AddButton(FAiBar, Tr('KI verbunden · Trennen'), '', 8, 2, 236, AiStopClick, bsFlat) do
+  begin
+    Height := 24;
+    BackColor := ColBack;
+    Hint := Tr('Ein anderes Programm steuert mit. Klicken schaltet den Zugang aus');
+    ShowHint := True;
+  end;
   Bar := AddPanel(FBottom, alClient, 0, ColBack);
   FHint := AddLabel(Bar, '', 12, 5, 1600);
 
@@ -275,6 +291,11 @@ begin
 
   FController.Engine.Start;
   FRemote := TRemoteHub.Create(FController);
+  FRemote.Api.Api.OnNote :=
+    procedure(Text: string)
+    begin
+      Status(Text);
+    end;
   FMode := amShow; // damit SetMode wirkt
   SetMode(amSetup);
   ControllerChanged([ckProject, ckSelection, ckFile]);
@@ -347,7 +368,7 @@ begin
   X := 0;
   FStopBtn := Btn(Tr('Beenden'), IcStop, Tr('Alle laufenden Szenen und Abläufe ausblenden'), StopAllClick, bsFlat, 108);
   FOutputBtn := Btn(Tr('Ausgänge'), IcNetwork, Tr('DMX-Ausgänge einrichten'), OutputsClick, bsFlat, 170);
-  FRemoteBtn := Btn('', IcPhone, Tr('Fernbedienung: Handy, MIDI, X-Touch und Stream Deck'), RemoteClick, bsFlat, 44);
+  FRemoteBtn := Btn('', IcPhone, Tr('Fernbedienung: Handy, KI, MIDI, X-Touch, Stream Deck und OSC'), RemoteClick, bsFlat, 44);
   FChannelBtn := Btn('', IcTiles, Tr('Kanalübersicht: alle DMX-Werte der Universen (F8)'), ChannelsClick, bsFlat, 44);
   FMasterLabel := AddLabel(Side, Tr('Gesamt'), X, 18, 52);
   FMaster := TPcdSlider.Create(Self);
@@ -469,6 +490,7 @@ end;
 procedure TMainForm.BuildInspector;
 var
   C: TDimmerCurve;
+  R: TFixtureRole;
 begin
   FInspector := AddPanel(FRight, alClient, 0, ColPanel);
   FInsTitle := AddLabel(FInspector, '', 16, 14, 300, False);
@@ -485,30 +507,57 @@ begin
   FInsAddress := AddEdit(FInspector, 120, 166, 90);
   AddLabel(FInspector, Tr('Drehung (°)'), 224, 146, 90);
   FInsRotation := AddEdit(FInspector, 224, 166, 90);
-  AddLabel(FInspector, Tr('Dimmkurve'), 16, 204, 200);
+  AddLabel(FInspector, Tr('Links/rechts (m)'), 16, 204, 100);
+  FInsX := AddEdit(FInspector, 16, 224, 90);
+  AddLabel(FInspector, Tr('Hinten/vorne'), 120, 204, 100);
+  FInsY := AddEdit(FInspector, 120, 224, 90);
+  FInsHeightLabel := AddLabel(FInspector, '', 224, 204, 100);
+  FInsHeight := AddEdit(FInspector, 224, 224, 90);
+  FInsX.Hint := Tr('Abstand von der Bühnenmitte, links negativ, vom Publikum aus gesehen');
+  FInsY.Hint := Tr('Abstand von der Bühnenmitte, hinten negativ, vorne zum Publikum positiv');
+  FInsHeight.Hint := Tr('Höhe über dem Bühnenboden. Bewegtscheinwerfer über 1 m hängen, darunter stehen sie');
+  FInsX.ShowHint := True;
+  FInsY.ShowHint := True;
+  FInsHeight.ShowHint := True;
+  AddLabel(FInspector, Tr('Aufgabe'), 16, 262, 140);
+  FInsRole := TComboBox.Create(Self);
+  FInsRole.Parent := FInspector;
+  FInsRole.Style := csDropDownList;
+  FInsRole.SetBounds(16, 282, 144, 27);
+  FInsRole.StyleElements := [seBorder];
+  FInsRole.Color := ColBack;
+  for R := Low(TFixtureRole) to High(TFixtureRole) do
+    FInsRole.Items.Add(Tr(FixtureRoleNames[R]));
+  FInsRole.OnChange := InspectorApply;
+  AddLabel(FInspector, Tr('Dimmkurve'), 170, 262, 144);
   FInsCurve := TComboBox.Create(Self);
   FInsCurve.Parent := FInspector;
   FInsCurve.Style := csDropDownList;
-  FInsCurve.SetBounds(16, 224, 298, 27);
+  FInsCurve.SetBounds(170, 282, 144, 27);
   FInsCurve.StyleElements := [seBorder];
   FInsCurve.Color := ColBack;
   for C := Low(TDimmerCurve) to High(TDimmerCurve) do
     FInsCurve.Items.Add(Tr(CurveNames[C]));
-  FInsPan := AddCheck(FInspector, Tr('Pan umkehren'), 16, 266, 140);
-  FInsTilt := AddCheck(FInspector, Tr('Tilt umkehren'), 168, 266, 140);
-  AddLabel(FInspector, Tr('Bewegungsbereich'), 16, 298, 200);
+  FInsPan := AddCheck(FInspector, Tr('Pan umkehren'), 16, 322, 140);
+  FInsTilt := AddCheck(FInspector, Tr('Tilt umkehren'), 168, 322, 140);
+  AddLabel(FInspector, Tr('Bewegungsbereich'), 16, 352, 200);
   FInsArea := TComboBox.Create(Self);
   FInsArea.Parent := FInspector;
   FInsArea.Style := csDropDownList;
-  FInsArea.SetBounds(16, 319, 160, 27);
+  FInsArea.SetBounds(16, 373, 160, 27);
   FInsArea.StyleElements := [seBorder];
   FInsArea.Color := ColBack;
   FInsArea.OnChange := InspectorApply;
-  FInsCalibrate := AddButton(FInspector, Tr('Kalibrieren …'), '', 184, 315, 130, CalibrateClick);
-  FInsCalibrate.Hint := Tr('Bewegung auf vier Eckpunkte eingrenzen, der Scheinwerfer fährt dabei mit');
+  FInsCalibrate := AddButton(FInspector, Tr('Kalibrieren …'), '', 184, 369, 130, CalibrateClick);
+  FInsCalibrate.Hint := Tr('Bewegung auf fünf Punkte eingrenzen, der Scheinwerfer fährt dabei mit');
   FInsCalibrate.ShowHint := True;
-  FInsEdit := AddButton(FInspector, Tr('Gerätetyp bearbeiten'), IcEdit, 16, 362, 298, EditTypeClick);
-  FInsWarning := AddLabel(FInspector, '', 16, 404, 298);
+  FInsEdit := AddButton(FInspector, Tr('Gerätetyp bearbeiten'), IcEdit, 16, 412, 298, EditTypeClick);
+  with AddButton(FInspector, Tr('Strahl und Winkel …'), IcSettings, 16, 450, 298, BeamClick) do
+  begin
+    Hint := Tr('Richtung und Öffnungswinkel für die 3D-Ansicht und für KI-Programme genauer angeben');
+    ShowHint := True;
+  end;
+  FInsWarning := AddLabel(FInspector, '', 16, 492, 298);
   FInsWarning.Font.Color := ColWarn;
   FInsWarning.WordWrap := True;
   FInsWarning.Height := 90;
@@ -516,6 +565,24 @@ begin
   FInsUniverse.OnExit := InspectorApply;
   FInsAddress.OnExit := InspectorApply;
   FInsRotation.OnExit := InspectorApply;
+  FInsX.OnExit := InspectorApply;
+  FInsY.OnExit := InspectorApply;
+  FInsHeight.OnExit := InspectorApply;
+  // Bühnengröße, sichtbar solange kein Gerät ausgewählt ist
+  FStageBox := AddPanel(FInspector, alNone, 0, ColPanel);
+  FStageBox.SetBounds(0, 90, 330, 130);
+  AddLabel(FStageBox, Tr('Bühne'), 16, 0, 200, False).Font.Style := [fsBold];
+  AddLabel(FStageBox, Tr('Breite (m)'), 16, 26, 100);
+  FStageWidth := AddEdit(FStageBox, 16, 46, 90);
+  FStageWidth.OnExit := StageApply;
+  AddLabel(FStageBox, Tr('Tiefe (m)'), 120, 26, 100);
+  FStageDepth := AddEdit(FStageBox, 120, 46, 90);
+  FStageDepth.OnExit := StageApply;
+  AddLabel(FStageBox, Tr('Höhe (m)'), 224, 26, 90);
+  FStageHeight := AddEdit(FStageBox, 224, 46, 90);
+  FStageHeight.Hint := Tr('Höhe der Bühnendecke über dem Boden');
+  FStageHeight.ShowHint := True;
+  FStageHeight.OnExit := StageApply;
   FInsCurve.OnChange := InspectorApply;
   FInsPan.OnClick := InspectorApply;
   FInsTilt.OnClick := InspectorApply;
@@ -1168,7 +1235,11 @@ begin
   FUpdating := True;
   try
     for I := 0 to FInspector.ControlCount - 1 do
-      FInspector.Controls[I].Visible := (L <> nil) or (FInspector.Controls[I] = FInsType);
+      FInspector.Controls[I].Visible := (FInspector.Controls[I] = FInsType) or
+        ((L <> nil) <> (FInspector.Controls[I] = FStageBox));
+    FStageWidth.Text := FormatFloat('0.##', FController.Engine.Project.StageWidth);
+    FStageDepth.Text := FormatFloat('0.##', FController.Engine.Project.StageDepth);
+    FStageHeight.Text := FormatFloat('0.##', FController.Engine.Project.StageHeight);
     if L = nil then
     begin
       FInsType.Caption := Tr('Wähle ein Gerät aus, um Adresse und Eigenschaften zu ändern.');
@@ -1184,6 +1255,18 @@ begin
       SameType := SameType and (F.FixtureType = L[0].FixtureType);
     FInsEdit.Enabled := SameType;
     FInsRotation.Text := FormatFloat('0.##', L[0].Rotation);
+    FInsX.Enabled := Single;
+    FInsY.Enabled := Single;
+    FInsX.Text := '';
+    FInsY.Text := '';
+    FInsHeight.Text := FormatFloat('0.##', L[0].Z);
+    if not L[0].CanCalibrate then
+      FInsHeightLabel.Caption := Tr('Höhe (m)')
+    else if L[0].Hanging then
+      FInsHeightLabel.Caption := Tr('Höhe: hängt')
+    else
+      FInsHeightLabel.Caption := Tr('Höhe: steht');
+    FInsRole.ItemIndex := Ord(L[0].Role);
     FInsCurve.ItemIndex := Ord(L[0].Curve);
     FInsPan.Checked := L[0].InvertPan;
     FInsTilt.Checked := L[0].InvertTilt;
@@ -1192,13 +1275,20 @@ begin
       CanAim := CanAim or F.CanCalibrate;
     FInsCalibrate.Enabled := CanAim;
     // Für mehrere Geräte gilt der Platz in der Liste, beschriftet wie beim ersten
-    FInsArea.Enabled := L[0].CanCalibrate and (L[0].Calibrations <> nil);
+    FInsArea.Enabled := L[0].CanCalibrate;
     FInsArea.Items.Clear;
     FInsArea.Items.Add(Tr('ganzer Bereich'));
     if L[0].CanCalibrate then
+    begin
+      FInsArea.Items.Add(Tr('Bühnenkalibrierung'));
       for Cal in L[0].Calibrations do
         FInsArea.Items.Add(Cal.Name);
-    FInsArea.ItemIndex := EnsureRange(L[0].Calibration + 1, 0, FInsArea.Items.Count - 1);
+    end;
+    FInsArea.ItemIndex := 0;
+    if L[0].CanAim then
+      FInsArea.ItemIndex := 1
+    else if L[0].Calibration >= 0 then
+      FInsArea.ItemIndex := Min(L[0].Calibration + 2, FInsArea.Items.Count - 1);
     FInsWarning.Caption := '';
     if Single then
     begin
@@ -1207,13 +1297,15 @@ begin
         L[0].FixtureType.Footprint]);
       FInsName.Text := L[0].Name;
       FInsUniverse.Text := (L[0].Universe + 1).ToString;
+      FInsX.Text := FormatFloat('0.##', L[0].X - FController.Engine.Project.StageWidth / 2);
+      FInsY.Text := FormatFloat('0.##', L[0].Y - FController.Engine.Project.StageDepth / 2);
       FInsAddress.Text := (L[0].Address + 1).ToString;
       FInsWarning.Caption := FController.AddressConflict(L[0]);
     end
     else
     begin
       FInsTitle.Caption := Format(Tr('%d Geräte'), [Length(L)]);
-      FInsType.Caption := Tr('Drehung, Dimmkurve und Umkehrung gelten für alle ausgewählten Geräte.');
+      FInsType.Caption := Tr('Höhe, Aufgabe, Drehung, Dimmkurve und Umkehrung gelten für alle ausgewählten Geräte.');
       FInsName.Text := '';
       FInsUniverse.Text := '';
       FInsAddress.Text := '';
@@ -1243,6 +1335,11 @@ begin
   ShowCalibration(FController, Ids);
 end;
 
+procedure TMainForm.BeamClick(Sender: TObject);
+begin
+  EditBeams(FController);
+end;
+
 procedure TMainForm.ChannelsClick(Sender: TObject);
 begin
   if FChannels = nil then
@@ -1265,12 +1362,43 @@ begin
     FChannels := nil;
 end;
 
+procedure TMainForm.StageApply(Sender: TObject);
+var
+  W, D, H: Double;
+  P: TProject;
+begin
+  if FUpdating then
+    Exit;
+  P := FController.Engine.Project;
+  if not TryStrToFloat(FStageWidth.Text, W) or not TryStrToFloat(FStageDepth.Text, D) or
+    not TryStrToFloat(FStageHeight.Text, H) or not InRange(W, MinStageSize, MaxStageSize) or
+    not InRange(D, MinStageSize, MaxStageSize) or not InRange(H, MinStageSize, MaxStageSize) then
+  begin
+    Status(Format(Tr('Die Bühne kann %.0f bis %.0f Meter breit, tief und hoch sein.'), [MinStageSize, MaxStageSize]));
+    RefreshInspector;
+    Exit;
+  end;
+  if SameValue(W, P.StageWidth, 0.006) and SameValue(D, P.StageDepth, 0.006) and SameValue(H, P.StageHeight, 0.006) then
+    Exit;
+  FController.SetStageSize(W, D, H);
+  FStage.ShowAll;
+end;
+
+procedure TMainForm.AiStopClick(Sender: TObject);
+begin
+  FRemote.Settings.AiEnabled := False;
+  FRemote.ApplyAi;
+  FRemote.Save;
+  FAiBar.Visible := False;
+  Status(Tr('Der Zugang für KI und andere Programme ist ausgeschaltet.'));
+end;
+
 procedure TMainForm.InspectorApply(Sender: TObject);
 var
   L: TArray<TFixture>;
   F: TFixture;
   U, A: Integer;
-  Angle: Double;
+  Angle, X, Y: Double;
   Text, Key, Missing: string;
 begin
   L := FController.SelectedFixtures;
@@ -1314,11 +1442,44 @@ begin
       F.Rotation := Angle;
     FController.EndEdit(False);
   end
+  else if (Sender = FInsX) or (Sender = FInsY) then
+  begin
+    if (Length(L) <> 1) or not TryStrToFloat(FInsX.Text, X) or not TryStrToFloat(FInsY.Text, Y) then
+    begin
+      RefreshInspector;
+      Exit;
+    end;
+    X := EnsureRange(X, -100, 100) + FController.Engine.Project.StageWidth / 2;
+    Y := EnsureRange(Y, -100, 100) + FController.Engine.Project.StageDepth / 2;
+    // Angezeigt wird gerundet: Ohne Eingabe bleibt der genaue Ort
+    if SameValue(X, F.X, 0.006) and SameValue(Y, F.Y, 0.006) then
+      Exit;
+    FController.BeginEdit(Tr('Geräte verschieben'));
+    F.X := X;
+    F.Y := Y;
+    FController.EndEdit(False);
+  end
+  else if Sender = FInsHeight then
+  begin
+    if not TryStrToFloat(FInsHeight.Text, X) or not InRange(X, 0, 50) then
+    begin
+      RefreshInspector;
+      Exit;
+    end;
+    if not FInsHeight.Modified then
+      Exit;
+    FController.BeginEdit(Tr('Höhe ändern'));
+    for F in L do
+      F.Z := X;
+    FController.EndEdit(False);
+  end
   else
   begin
     FController.BeginEdit(Tr('Geräteeigenschaften ändern'), Key);
     for F in L do
     begin
+      if Sender = FInsRole then
+        F.Role := TFixtureRole(FInsRole.ItemIndex);
       if Sender = FInsCurve then
         F.Curve := TDimmerCurve(FInsCurve.ItemIndex);
       if Sender = FInsPan then
@@ -1326,15 +1487,22 @@ begin
       if Sender = FInsTilt then
         F.InvertTilt := FInsTilt.Checked;
       if Sender = FInsArea then
-        if FInsArea.ItemIndex <= Length(F.Calibrations) then
-          F.Calibration := FInsArea.ItemIndex - 1
+        if FInsArea.ItemIndex = 0 then
+          F.Calibration := NoArea
+        else if (FInsArea.ItemIndex = 1) and F.CanPoint then
+          F.Calibration := StageAreaIndex
+        else if (FInsArea.ItemIndex >= 2) and (FInsArea.ItemIndex - 2 <= High(F.Calibrations)) then
+          F.Calibration := FInsArea.ItemIndex - 2
         else if F.CanCalibrate then
           Missing := Missing + IfThen(Missing <> '', ', ') + F.Name;
     end;
     Text := FInsArea.Text;
     FController.EndEdit;
     if Missing <> '' then
+    begin
       Status(Format(Tr('Für diese Geräte ist "%s" noch nicht angelegt, sie bleiben unverändert: %s'), [Text, Missing]));
+      RefreshInspector;
+    end;
   end;
 end;
 
@@ -1429,6 +1597,7 @@ begin
   FClearBtn.Enabled := Direct > 0;
   FStopBtn.Enabled := Good > 0;
   FBlackoutBtn.Down := FController.Engine.Kernel.Blackout;
+  FAiBar.Visible := FRemote.Api.Connected(GetTickCount64);
   if not FMaster.IsDragging then
     FMaster.Value := FController.Engine.Kernel.GrandMaster;
   FInfo.Caption := Format(Tr('Aktiv: %d   ·   Direkt eingestellte Werte: %d   ·   Universen: %d'),
